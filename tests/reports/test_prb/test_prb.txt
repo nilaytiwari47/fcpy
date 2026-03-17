@@ -1,0 +1,187 @@
+Report on test_prb
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.196315
+
+test_prb, 0 points out of 189
+
+test_asset_options_black_, 0 points out of 21
+test_asset_options_determ_, 0 points out of 21
+test_asset_portfolio_black_, 0 points out of 10
+test_asset_portfolio_determ_, 0 points out of 10
+test_bachelier_model_determ_mpr_, 0 points out of 3
+test_bachelier_model_generator_, 0 points out of 3
+test_bachelier_model_rn_, 0 points out of 3
+test_brownian_drift_ou_generator, 0 points out of 7
+test_data_functions, 0 points out of 12
+test_exp_brownian_drift_generator, 0 points out of 9
+test_exp_brownian_generator, 0 points out of 9
+test_interest_rate_options_determ_, 0 points out of 28
+test_interest_rate_options_hull_white_, 0 points out of 28
+test_kalman_filter, 0 points out of 4
+test_multi_ou_generator, 0 points out of 8
+test_poisson_generator, 0 points out of 11
+test_stats, 0 points out of 2
+
+
+test_asset_options_black_, 0 points out of 21
+
+parameters, 0 points out of 0
+gen_asian_call, 0 points out of 2
+gen_boost, 0 points out of 3
+gen_capped_clique, 0 points out of 2
+gen_down_range_rebate_maturity, 0 points out of 3
+gen_down_up_rebate, 0 points out of 3
+gen_forward_average, 0 points out of 2
+gen_put, 0 points out of 1
+gen_straddle, 0 points out of 1
+gen_up_down_out, 0 points out of 2
+gen_variance_call, 0 points out of 2
+
+
+test_asset_options_determ_, 0 points out of 21
+
+parameters, 0 points out of 0
+gen_asian_call, 0 points out of 2
+gen_boost, 0 points out of 3
+gen_capped_clique, 0 points out of 2
+gen_down_range_rebate_maturity, 0 points out of 3
+gen_down_up_rebate, 0 points out of 3
+gen_forward_average, 0 points out of 2
+gen_put, 0 points out of 1
+gen_straddle, 0 points out of 1
+gen_up_down_out, 0 points out of 2
+gen_variance_call, 0 points out of 2
+
+
+test_asset_portfolio_black_, 0 points out of 10
+
+parameters, 0 points out of 0
+portfolio_eval_zips, 0 points out of 0
+eval_strategy1, 0 points out of 2
+eval_strategy2, 0 points out of 2
+myopic_1f_eval_strategy1, 0 points out of 2
+myopic_1f_eval_strategy2, 0 points out of 2
+eval_turnover, 0 points out of 2
+
+
+test_asset_portfolio_determ_, 0 points out of 10
+
+parameters, 0 points out of 0
+portfolio_eval_zips, 0 points out of 0
+eval_strategy1, 0 points out of 2
+eval_strategy2, 0 points out of 2
+myopic_1f_eval_strategy1, 0 points out of 2
+myopic_1f_eval_strategy2, 0 points out of 2
+eval_turnover, 0 points out of 2
+
+
+test_bachelier_model_determ_mpr_, 0 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 0 points out of 3
+
+
+test_bachelier_model_generator_, 0 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 0 points out of 3
+
+
+test_bachelier_model_rn_, 0 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 0 points out of 3
+
+
+test_brownian_drift_ou_generator, 0 points out of 7
+
+parameters, 0 points out of 0
+make_cf, 0 points out of 3
+make_generator, 0 points out of 4
+
+
+test_data_functions, 0 points out of 12
+
+make_average_ou_drift_function, 0 points out of 2
+make_multi_ou_mean_function, 0 points out of 3
+make_multi_ou_var_function, 0 points out of 3
+make_ou_mean_function, 0 points out of 2
+make_ou_var_function, 0 points out of 2
+
+
+test_exp_brownian_drift_generator, 0 points out of 9
+
+parameters, 0 points out of 0
+make_cf_log, 0 points out of 3
+make_generator, 0 points out of 3
+make_bridges_generator, 0 points out of 3
+
+
+test_exp_brownian_generator, 0 points out of 9
+
+parameters, 0 points out of 0
+make_cf_log, 0 points out of 3
+make_generator, 0 points out of 3
+make_bridges_generator, 0 points out of 3
+
+
+test_interest_rate_options_determ_, 0 points out of 28
+
+parameters, 0 points out of 0
+gen_call_average_rate, 0 points out of 2
+gen_cap_arrears, 0 points out of 2
+gen_cash_flow, 0 points out of 2
+gen_deferred_start_average_rate_swap, 0 points out of 3
+gen_forward_start_cap, 0 points out of 2
+gen_forward_start_swaption, 0 points out of 2
+gen_futures_rate, 0 points out of 2
+gen_index_amortizing_swap, 0 points out of 3
+gen_put_on_float_account, 0 points out of 2
+gen_swap_average_rate, 0 points out of 3
+gen_swaption, 0 points out of 2
+gen_target_redemption_inverse_floater, 0 points out of 3
+
+
+test_interest_rate_options_hull_white_, 0 points out of 28
+
+parameters, 0 points out of 0
+gen_call_average_rate, 0 points out of 2
+gen_cap_arrears, 0 points out of 2
+gen_cash_flow, 0 points out of 2
+gen_deferred_start_average_rate_swap, 0 points out of 3
+gen_forward_start_cap, 0 points out of 2
+gen_forward_start_swaption, 0 points out of 2
+gen_futures_rate, 0 points out of 2
+gen_index_amortizing_swap, 0 points out of 3
+gen_put_on_float_account, 0 points out of 2
+gen_swap_average_rate, 0 points out of 3
+gen_swaption, 0 points out of 2
+gen_target_redemption_inverse_floater, 0 points out of 3
+
+
+test_kalman_filter, 0 points out of 4
+
+make_kalman_stationary, 0 points out of 4
+
+
+test_multi_ou_generator, 0 points out of 8
+
+parameters, 0 points out of 0
+make_cf, 0 points out of 4
+make_generator, 0 points out of 4
+
+
+test_poisson_generator, 0 points out of 11
+
+parameters, 0 points out of 0
+make_cf, 0 points out of 3
+make_factory, 0 points out of 4
+make_bridges_factory, 0 points out of 4
+
+
+test_stats, 0 points out of 2
+
+eval_max_drawdown, 0 points out of 2
+
+

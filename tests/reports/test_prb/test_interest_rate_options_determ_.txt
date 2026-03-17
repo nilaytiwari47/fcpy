@@ -1,0 +1,173 @@
+Report on test_interest_rate_options_determ_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.195988
+
+test_interest_rate_options_determ_, 0 points out of 28
+
+parameters, 0 points out of 0
+gen_call_average_rate, 0 points out of 2
+gen_cap_arrears, 0 points out of 2
+gen_cash_flow, 0 points out of 2
+gen_deferred_start_average_rate_swap, 0 points out of 3
+gen_forward_start_cap, 0 points out of 2
+gen_forward_start_swaption, 0 points out of 2
+gen_futures_rate, 0 points out of 2
+gen_index_amortizing_swap, 0 points out of 3
+gen_put_on_float_account, 0 points out of 2
+gen_swap_average_rate, 0 points out of 3
+gen_swaption, 0 points out of 2
+gen_target_redemption_inverse_floater, 0 points out of 3
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+interest rates:
+┌                                                      ┐
+│ 0.01  0.02  0.03  0.04  0.05  0.06  0.07  0.08  0.09 │
+└                                                      ┘
+
+
+gen_call_average_rate, 0 points out of 2
+
+notional: 100.
+period: 0.25
+averaging time:
+┌                         ┐
+│ 0.5  0.75  1  1.25  1.5 │
+└                         ┘
+maturity: 1.75
+number of paths: None
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_cap_arrears, 0 points out of 2
+
+notional: 100.
+period: 0.25
+number of payments: 6
+cap rate: 0.07
+number of paths: None
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_cash_flow, 0 points out of 2
+
+number of cash flows: 3
+total amount: 250.
+number of paths: None
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_deferred_start_average_rate_swap, 0 points out of 3
+
+notional: 100.
+period: 0.25
+number of payments: 6
+fixed rate: 0.07
+number of averaging times: 2
+issue time: 1.75
+number of paths: None
+We pay float rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+We pay fixed rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_forward_start_cap, 0 points out of 2
+
+notional: 100.
+period: 0.25
+number of payments: 6
+issue time: 0.75
+number of paths: None
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_forward_start_swaption, 0 points out of 2
+
+notional: 100.
+period: 0.25
+number of payments: 6
+issue time: 0.75
+maturity: 1.75
+number of paths: None
+We pay float rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+We pay fixed rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_futures_rate, 0 points out of 2
+
+maturity: 2.25
+number of times: 8
+period: 0.25
+number of paths: None
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_index_amortizing_swap, 0 points out of 3
+
+notional: 100.
+period: 0.25
+number of payments: 6
+fixed rate: 0.07
+threshold: 0.1
+number of paths: None
+We pay float rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+We pay fixed rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_put_on_float_account, 0 points out of 2
+
+notional: 100.
+period: 0.25
+number of payments: 6
+fixed rate: 0.07
+number of paths: None
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_swap_average_rate, 0 points out of 3
+
+notional: 100.
+period: 0.25
+number of payments: 6
+fixed rate: 0.07
+number of averaging times: 3
+number of paths: None
+We pay float rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+We pay fixed rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_swaption, 0 points out of 2
+
+notional: 100.
+period: 0.25
+number of payments: 6
+fixed rate: 0.07
+maturity: 2.25
+number of paths: None
+We pay float rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+We pay fixed rate
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+
+gen_target_redemption_inverse_floater, 0 points out of 3
+
+notional: 100.
+period: 0.25
+number of payments: 6
+fixed rate: 0.07
+total coupon: 0.15
+number of paths: None
+row 0 = rate, row 1 = price, row 2 = std of price: None
+
+

@@ -1,0 +1,34 @@
+Report on test_brownian_drift_ou_generator
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.195623
+
+test_brownian_drift_ou_generator, 0 points out of 7
+
+parameters, 0 points out of 0
+make_cf, 0 points out of 3
+make_generator, 0 points out of 4
+
+
+parameters, 0 points out of 0
+
+initial time: 1.5
+initial value: 0.5
+drift initial value: 0.1
+drift rate: 0.05
+drift level: 0.15
+drift volatility: 0.1
+volatility: 0.2
+correlation: 0.6
+
+
+make_cf, 0 points out of 3
+
+result: None
+
+
+make_generator, 0 points out of 4
+
+result: None
+
+

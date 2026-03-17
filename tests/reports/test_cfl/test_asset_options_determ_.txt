@@ -1,0 +1,126 @@
+Report on test_asset_options_determ_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.147138
+
+test_asset_options_determ_, 15 points out of 15
+
+parameters, 0 points out of 0
+gen_asset_flow, 2 points out of 2
+gen_call, 1 points out of 1
+gen_clique, 3 points out of 3
+gen_down_range_rebate, 2 points out of 2
+gen_lookback_call, 2 points out of 2
+gen_ratchet, 3 points out of 3
+gen_square_strike_variance_swap, 2 points out of 2
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+spot prices:
+┌                                                 ┐
+│ 90  92.5  95  97.5  100  102.5  105  107.5  110 │
+└                                                 ┘
+carry rate: 0.02
+interest rate: 0.07
+
+
+gen_asset_flow, 2 points out of 2
+
+number of flows: 2
+total quantity: 1.5
+number of paths: 2
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                               ┐
+│  90    92.5    95    97.5    100   102.5   105   107.5   110  │
+│ 130.6  134.2  137.8  141.5  145.1  148.7  152.3   156   159.6 │
+│   0      0      0      0      0      0      0      0      0   │
+└                                                               ┘
+
+
+gen_call, 1 points out of 1
+
+strike: 100
+maturity: 1.25
+number of paths: 2
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                     ┐
+│ 90  92.5  95  97.5   100   102.5  105   107.5  110  │
+│ 0    0    0    0    1.884  4.262  6.64  9.018  11.4 │
+│ 0    0    0    0      0      0     0      0     0   │
+└                                                     ┘
+
+
+gen_clique, 3 points out of 3
+
+strike: 100
+number of reset times: 2
+number of averaging times: 4
+maturity: 1.75
+number of paths: 2
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                                     ┐
+│   90     92.5     95     97.5    100    102.5    105   107.5   110  │
+│ 0.2668  0.2742  0.2816  0.2891  0.4093  0.9822  1.555  2.128  2.701 │
+│   0       0       0       0       0       0       0      0      0   │
+└                                                                     ┘
+
+
+gen_down_range_rebate, 2 points out of 2
+
+lower barrier: 90.
+number of barrier times: 6
+required consecutive events: 3
+rebate: 50.
+number of paths: 2
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                 ┐
+│ 90  92.5  95  97.5  100  102.5  105  107.5  110 │
+│ 0    0    0    0     0     0     0     0     0  │
+│ 0    0    0    0     0     0     0     0     0  │
+└                                                 ┘
+
+
+gen_lookback_call, 2 points out of 2
+
+strike: 100
+number of reset times: 3
+maturity: 1.25
+number of paths: 2
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                       ┐
+│ 90  92.5  95  97.5   100   102.5   105   107.5   110  │
+│ 0    0    0    0    1.409  3.775  6.142  8.508  10.87 │
+│ 0    0    0    0      0      0      0      0      0   │
+└                                                       ┘
+
+
+gen_ratchet, 3 points out of 3
+
+strike: 100
+strike spread: 2.
+number of reset times: 2
+number of payment times: 4
+number of paths: 2
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                       ┐
+│ 90  92.5  95  97.5   100    102.5  105   107.5   110  │
+│ 0    0    0    0    0.4926  2.962  5.43  7.899  10.37 │
+│ 0    0    0    0      0       0     0      0      0   │
+└                                                       ┘
+
+
+gen_square_strike_variance_swap, 2 points out of 2
+
+maturity: 1.25
+number of periods: 8
+number of paths: 2
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                               ┐
+│  90    92.5    95    97.5    100   102.5   105   107.5   110  │
+│ 5e-05  5e-05  5e-05  5e-05  5e-05  5e-05  5e-05  5e-05  5e-05 │
+│   0      0      0      0      0      0      0      0      0   │
+└                                                               ┘
+
+

@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.12, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/nilaytiwari/fcpy/fcpy
+configfile: pytest.ini
+plugins: regressions-2.10.0, datadir-1.8.0, cov-7.0.0
+collected 107 items
+
+tests/test_cfl/test_asset_model.py ...                                   [  2%]
+tests/test_cfl/test_asset_options.py ....................                [ 21%]
+tests/test_cfl/test_black_model.py .........                             [ 29%]
+tests/test_cfl/test_brownian_drift_generator.py .....                    [ 34%]
+tests/test_cfl/test_brownian_generator.py .....                          [ 39%]
+tests/test_cfl/test_data_functions.py ....                               [ 42%]
+tests/test_cfl/test_hull_white_model.py .........                        [ 51%]
+tests/test_cfl/test_interest_rate_model.py ...                           [ 54%]
+tests/test_cfl/test_interest_rate_options.py ........................    [ 76%]
+tests/test_cfl/test_interest_rate_portfolio.py ............              [ 87%]
+tests/test_cfl/test_multi_brownian_generator.py .....                    [ 92%]
+tests/test_cfl/test_ou_generator.py .....                                [ 97%]
+tests/test_cfl/test_stats.py ...                                         [100%]
+
+============================= 107 passed in 12.87s =============================

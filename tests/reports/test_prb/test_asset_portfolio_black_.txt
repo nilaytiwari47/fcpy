@@ -1,0 +1,77 @@
+Report on test_asset_portfolio_black_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.195311
+
+test_asset_portfolio_black_, 0 points out of 10
+
+parameters, 0 points out of 0
+portfolio_eval_zips, 0 points out of 0
+eval_strategy1, 0 points out of 2
+eval_strategy2, 0 points out of 2
+myopic_1f_eval_strategy1, 0 points out of 2
+myopic_1f_eval_strategy2, 0 points out of 2
+eval_turnover, 0 points out of 2
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+spot prices: 100
+carry rate: 0.02
+interest rate: 0.07
+mean reversion: 0.05
+volatility: 0.1
+market price of risk: 0.1
+seed: 2026
+
+
+portfolio_eval_zips, 0 points out of 0
+
+event times:
+┌                          ┐
+│ 0.25  1.917  3.583  5.25 │
+└                          ┘
+index of event time: 2
+event time: 3.5833
+bonds:
+┌         ┐
+│ 0.25  0 │
+└         ┘
+zips:
+┌               ┐
+│ 3.583  -13.33 │
+│ 3.833  61.36  │
+│ 4.083  99.33  │
+│ 4.333  77.85  │
+│ 4.583  9.776  │
+│ 4.833  -64.15 │
+└               ┘
+value of zips: 16909.3278
+
+
+eval_strategy1, 0 points out of 2
+
+result: None
+
+
+eval_strategy2, 0 points out of 2
+
+result: None
+
+
+myopic_1f_eval_strategy1, 0 points out of 2
+
+result: None
+
+
+myopic_1f_eval_strategy2, 0 points out of 2
+
+result: None
+
+
+eval_turnover, 0 points out of 2
+
+result: None
+
+

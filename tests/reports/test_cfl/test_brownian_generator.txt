@@ -1,0 +1,87 @@
+Report on test_brownian_generator
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.147820
+
+test_brownian_generator, 9 points out of 9
+
+parameters, 0 points out of 0
+make_cf, 3 points out of 3
+make_factory, 3 points out of 3
+make_bridges_factory, 3 points out of 3
+
+
+parameters, 0 points out of 0
+
+initial time: 1.5
+initial value: 0.5
+mean reversion rate: 0.05
+volatility: 0.2
+
+
+make_cf, 3 points out of 3
+
+times:
+┌                                                                  ┐
+│ 1.5  1.611  1.722  1.833  1.944  2.056  2.167  2.278  2.389  2.5 │
+└                                                                  ┘
+powers:
+┌                                                                    ┐
+│ 0.1  0.3111  0.5222  0.7333  0.9444  1.156  1.367  1.578  1.789  2 │
+└                                                                    ┘
+cf (real,imag):
+┌                 ┐
+│ 0.1502  -0.2519 │
+└                 ┘
+
+
+make_factory, 3 points out of 3
+
+number of paths: 10000
+times:
+┌                                                                  ┐
+│ 1.5  1.611  1.722  1.833  1.944  2.056  2.167  2.278  2.389  2.5 │
+└                                                                  ┘
+powers:
+┌                                                                    ┐
+│ 0.1  0.3111  0.5222  0.7333  0.9444  1.156  1.367  1.578  1.789  2 │
+└                                                                    ┘
+exact cf (real,imag):
+┌                 ┐
+│ 0.1502  -0.2519 │
+└                 ┘
+exact std: 0.0096
+estimated cf (real,imag):
+┌                 ┐
+│ 0.1607  -0.2438 │
+└                 ┘
+estimated std: 0.0096
+mean error in stds: 1.3915
+std relative error: 0.0008
+
+
+make_bridges_factory, 3 points out of 3
+
+number of paths: 10000
+times:
+┌                                                                  ┐
+│ 1.5  1.611  1.722  1.833  1.944  2.056  2.167  2.278  2.389  2.5 │
+└                                                                  ┘
+powers:
+┌                                                                    ┐
+│ 0.1  0.3111  0.5222  0.7333  0.9444  1.156  1.367  1.578  1.789  2 │
+└                                                                    ┘
+exact cf (real,imag):
+┌                 ┐
+│ 0.1502  -0.2519 │
+└                 ┘
+exact std: 0.0096
+estimated cf (real,imag):
+┌                ┐
+│ 0.1447  -0.252 │
+└                ┘
+estimated std: 0.0096
+mean error in stds: 0.5709
+std relative error: 0.0017
+
+

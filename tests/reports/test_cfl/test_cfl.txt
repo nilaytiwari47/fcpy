@@ -1,0 +1,194 @@
+Report on test_cfl
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.148825
+
+test_cfl, 166 points out of 166
+
+test_asset_model, 3 points out of 3
+test_asset_options_black_, 15 points out of 15
+test_asset_options_determ_, 15 points out of 15
+test_black_model_determ_mpr_, 3 points out of 3
+test_black_model_generator_, 3 points out of 3
+test_black_model_rn_, 3 points out of 3
+test_brownian_drift_generator, 9 points out of 9
+test_brownian_generator, 9 points out of 9
+test_data_functions, 7 points out of 7
+test_hull_white_model_determ_mpr_, 3 points out of 3
+test_hull_white_model_generator_, 3 points out of 3
+test_hull_white_model_rn_, 3 points out of 3
+test_interest_rate_model, 3 points out of 3
+test_interest_rate_options_determ_, 23 points out of 23
+test_interest_rate_options_hull_white_, 23 points out of 23
+test_interest_rate_portfolio_determ_, 7 points out of 7
+test_interest_rate_portfolio_hull_white_, 7 points out of 7
+test_multi_brownian_generator, 12 points out of 12
+test_ou_generator, 11 points out of 11
+test_stats, 4 points out of 4
+
+
+test_asset_model, 3 points out of 3
+
+determ_parameters, 0 points out of 0
+make_determ_generator, 3 points out of 3
+
+
+test_asset_options_black_, 15 points out of 15
+
+parameters, 0 points out of 0
+gen_asset_flow, 2 points out of 2
+gen_call, 1 points out of 1
+gen_clique, 3 points out of 3
+gen_down_range_rebate, 2 points out of 2
+gen_lookback_call, 2 points out of 2
+gen_ratchet, 3 points out of 3
+gen_square_strike_variance_swap, 2 points out of 2
+
+
+test_asset_options_determ_, 15 points out of 15
+
+parameters, 0 points out of 0
+gen_asset_flow, 2 points out of 2
+gen_call, 1 points out of 1
+gen_clique, 3 points out of 3
+gen_down_range_rebate, 2 points out of 2
+gen_lookback_call, 2 points out of 2
+gen_ratchet, 3 points out of 3
+gen_square_strike_variance_swap, 2 points out of 2
+
+
+test_black_model_determ_mpr_, 3 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 3 points out of 3
+
+
+test_black_model_generator_, 3 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 3 points out of 3
+
+
+test_black_model_rn_, 3 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 3 points out of 3
+
+
+test_brownian_drift_generator, 9 points out of 9
+
+parameters, 0 points out of 0
+make_cf, 3 points out of 3
+make_generator, 3 points out of 3
+make_bridges_generator, 3 points out of 3
+
+
+test_brownian_generator, 9 points out of 9
+
+parameters, 0 points out of 0
+make_cf, 3 points out of 3
+make_factory, 3 points out of 3
+make_bridges_factory, 3 points out of 3
+
+
+test_data_functions, 7 points out of 7
+
+make_average_covariance_function, 3 points out of 3
+make_average_variance_function, 2 points out of 2
+make_average_drift_function, 2 points out of 2
+
+
+test_hull_white_model_determ_mpr_, 3 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 3 points out of 3
+
+
+test_hull_white_model_generator_, 3 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 3 points out of 3
+
+
+test_hull_white_model_rn_, 3 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 3 points out of 3
+
+
+test_interest_rate_model, 3 points out of 3
+
+determ_parameters, 0 points out of 0
+make_determ_generator, 3 points out of 3
+
+
+test_interest_rate_options_determ_, 23 points out of 23
+
+parameters, 0 points out of 0
+gen_cap, 2 points out of 2
+gen_cap_average_rate, 3 points out of 3
+gen_cash_flow_diff, 2 points out of 2
+gen_coupon_bond, 2 points out of 2
+gen_coupon_bond_diff, 2 points out of 2
+gen_futures_average_rate, 2 points out of 2
+gen_ratchet_inverse_floater, 3 points out of 3
+gen_reset_cap, 3 points out of 3
+gen_swap, 2 points out of 2
+gen_swap_diff, 2 points out of 2
+
+
+test_interest_rate_options_hull_white_, 23 points out of 23
+
+parameters, 0 points out of 0
+gen_cap, 2 points out of 2
+gen_cap_average_rate, 3 points out of 3
+gen_cash_flow_diff, 2 points out of 2
+gen_coupon_bond, 2 points out of 2
+gen_coupon_bond_diff, 2 points out of 2
+gen_futures_average_rate, 2 points out of 2
+gen_ratchet_inverse_floater, 3 points out of 3
+gen_reset_cap, 3 points out of 3
+gen_swap, 2 points out of 2
+gen_swap_diff, 2 points out of 2
+
+
+test_interest_rate_portfolio_determ_, 7 points out of 7
+
+parameters, 0 points out of 0
+portfolio_eval_bonds, 1 points out of 1
+eval_strategy1, 2 points out of 2
+eval_strategy2, 2 points out of 2
+eval_turnover, 2 points out of 2
+
+
+test_interest_rate_portfolio_hull_white_, 7 points out of 7
+
+parameters, 0 points out of 0
+portfolio_eval_bonds, 1 points out of 1
+eval_strategy1, 2 points out of 2
+eval_strategy2, 2 points out of 2
+eval_turnover, 2 points out of 2
+
+
+test_multi_brownian_generator, 12 points out of 12
+
+parameters, 0 points out of 0
+make_cf, 4 points out of 4
+make_factory, 4 points out of 4
+make_independent_generator, 4 points out of 4
+
+
+test_ou_generator, 11 points out of 11
+
+parameters, 0 points out of 0
+make_cf, 3 points out of 3
+make_generator, 4 points out of 4
+make_bridges_generator, 4 points out of 4
+
+
+test_stats, 4 points out of 4
+
+eval_mean, 2 points out of 2
+eval_mean_var, 2 points out of 2
+
+

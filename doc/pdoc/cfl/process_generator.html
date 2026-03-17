@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>cfl.process_generator API documentation</title>
+<meta name="description" content="An interface for a generator of a stochastic process …">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>cfl.process_generator</code></h1>
+</header>
+<section id="section-intro">
+<p>An interface for a generator of a stochastic process.</p>
+<p>This module defines the <code><a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a></code> abstract base class, which serves as
+a blueprint for generating stochastic processes.
+The module also provides the
+<code><a title="cfl.process_generator.transform" href="#cfl.process_generator.transform">transform()</a></code> utility function for making new process
+generators and <code><a title="cfl.process_generator.eval_cf" href="#cfl.process_generator.eval_cf">eval_cf()</a></code> function for estimation of full characteristic
+functions using Monte Carlo method.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="cfl.process_generator.eval_cf"><code class="name flex">
+<span>def <span class="ident">eval_cf</span></span>(<span>generator: <a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a>,<br>times: Array,<br>powers: Array) ‑> tuple[complex, float, int]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_cf(
+    generator: Generator, times: ut.Array, powers: ut.Array
+) -&gt; tuple[complex, float, int]:
+    r&#34;&#34;&#34;Estimate the characteristic function of a process from its generator.
+
+    The characteristic function of a $d$-dimensional stochastic process $X$
+    has the form:
+    $$
+     \phi((t_k),(\lambda_{kl})) =
+     \mathbb{E}\left[\exp\left(i \sum_{kl} \lambda_{kl} X_l(t_k)\right)\right]
+    $$
+    The function can be used for testing of generators for stochastic processes
+    with known characteristic functions.
+
+    Args:
+        generator (Generator): A generator for a $d$-dimensional process $X$.
+        times (ut.Array): A strictly increasing NumPy array of times $(t_k)$ of
+            shape `(ntimes,)`. We should have
+            `times[0]&gt;=generator.initial_time`.
+        powers (ut.Array): A Numpy array of powers $(\lambda_{kl})$ for
+            characteristic function of shape `(ntimes,)` if $d=1$ and
+            `(ntimes,d)` if $d&gt;1$.`
+
+    Returns:
+        tuple[complex, float, int]: The tuple containing
+
+             1. The MC estimate $\widehat{\phi}$ of the characteristic function
+             $\phi$.
+             2. The MC estimate  $\widehat{\sigma}$ of the standard deviation of
+             $|\widehat{\phi}-\phi|$. We use the formula:
+             $$
+               \widehat{\sigma}^2 = \frac{1 - |\widehat{\phi}|^2}{n}.
+             $$
+             3. The number of paths $n$ produced by the generator.
+
+    &#34;&#34;&#34;
+    assert times[0] &gt;= generator.initial_time
+    assert np.all(np.diff(times) &gt; 0)
+    idx = 0
+    if times[0] &gt; generator.initial_time:
+        times = np.insert(times, 0, generator.initial_time)
+        idx = 1
+
+    path_iter = generator.generate(times)
+    first_path = next(path_iter)
+    powers_view = powers.reshape(first_path.shape)
+    sum_val = 0j
+    count = 0
+
+    for path in itertools.chain([first_path], path_iter):
+        sum_val += np.exp(1j * np.sum(powers_view * path[idx:]))
+        count += 1
+
+    mean_val = sum_val / count
+    std_val = np.sqrt(np.abs((1.0 - np.abs(mean_val) ** 2) / count))
+    return (mean_val, std_val, count)</code></pre>
+</details>
+<div class="desc"><p>Estimate the characteristic function of a process from its generator.</p>
+<p>The characteristic function of a $d$-dimensional stochastic process $X$
+has the form:
+<span><span class="MathJax_Preview">
+\phi((t_k),(\lambda_{kl})) =
+\mathbb{E}\left[\exp\left(i \sum_{kl} \lambda_{kl} X_l(t_k)\right)\right]
+</span><script type="math/tex; mode=display">
+\phi((t_k),(\lambda_{kl})) =
+\mathbb{E}\left[\exp\left(i \sum_{kl} \lambda_{kl} X_l(t_k)\right)\right]
+</script></span>
+The function can be used for testing of generators for stochastic processes
+with known characteristic functions.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>generator</code></strong> :&ensp;<code><a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a></code></dt>
+<dd>A generator for a $d$-dimensional process $X$.</dd>
+<dt><strong><code>times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>A strictly increasing NumPy array of times $(t_k)$ of
+shape <code>(ntimes,)</code>. We should have
+<code>times[0]&gt;=generator.initial_time</code>.</dd>
+<dt><strong><code>powers</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>A Numpy array of powers $(\lambda_{kl})$ for
+characteristic function of shape <code>(ntimes,)</code> if $d=1$ and
+<code>(ntimes,d)</code> if $d&gt;1$.`</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>tuple[complex, float, int]</code></dt>
+<dd>
+<p>The tuple containing</p>
+<ol>
+<li>The MC estimate $\widehat{\phi}$ of the characteristic function
+$\phi$.</li>
+<li>The MC estimate
+$\widehat{\sigma}$ of the standard deviation of
+$|\widehat{\phi}-\phi|$. We use the formula:
+<span><span class="MathJax_Preview">
+\widehat{\sigma}^2 = \frac{1 - |\widehat{\phi}|^2}{n}.
+</span><script type="math/tex; mode=display">
+\widehat{\sigma}^2 = \frac{1 - |\widehat{\phi}|^2}{n}.
+</script></span></li>
+<li>The number of paths $n$ produced by the generator.</li>
+</ol>
+</dd>
+</dl></div>
+</dd>
+<dt id="cfl.process_generator.transform"><code class="name flex">
+<span>def <span class="ident">transform</span></span>(<span>generators: Sequence[<a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a>],<br>inner_time_func: ArrayFunction | None,<br>outer_ufunc: ArrayFunction) ‑> <a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a></span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def transform(
+    generators: collections.abc.Sequence[Generator],
+    inner_time_func: ut.ArrayFunction | None,
+    outer_ufunc: ut.ArrayFunction,
+) -&gt; Generator:
+    &#34;&#34;&#34;Creates a new process generator by transforming existing generators.
+
+    This function acts as a factory, creating a new `Generator` that combines
+    and transforms the outputs of one or more input generators.  The
+    transformation consists of two steps:
+
+    1. The deterministic time-dependent columns are constructed by
+          `inner_time_func`.
+
+    2. The deterministic columns of the first step and new paths from
+          `generators` are transformed into the new path by `outer_ufunc`.  For
+          maximal efficiency this `outer_ufunc` needs to be implemented using
+          NumPy universal functions.
+
+    The input to `outer_ufunc` is structured as a 2D array with columns:
+
+    - `[time_cols | gen0_cols | gen1_cols | ...]` if `inner_time_func` is
+      provided.
+
+    - `[gen0_cols | gen1_cols | ...]`, otherwise.
+
+    The `time_cols` contain static time-dependent values, and `gen*_cols` hold
+    the dynamic paths from each generator in sequence.
+
+    Args:
+        generators (collections.abc.Sequence[Generator]): A sequence of process
+            generators to transform. All generators must have the same
+            `initial_time`.
+        inner_time_func (ut.ArrayFunction | None): An optional callable that
+            produces deterministic, path-independent data. It receives the
+            `event_times` array of shape `(ntimes,)` and returns a 2D NumPy
+            array of shape `(ntimes, d_inner)`. This data is computed only once
+            and concatenated with the paths from the input `generators`. If
+            `None`, then no deterministic data is added.
+        outer_ufunc (ut.ArrayFunction): A callable that computes a new process
+            path from a table of inputs. The table consists of columns from
+            `inner_time_func` (if any) and columns from the paths of the input
+            `generators`. This function should ideally be implemented using
+            only NumPy universal functions (ufunc) for performance.
+
+    Returns:
+        Generator: A new `Generator` that combines paths from multiple process
+           generators and applies a transformation function to produce new
+           process paths.
+
+    &#34;&#34;&#34;
+    if not generators:
+        raise ValueError(&#34;The `generators` sequence must not be empty.&#34;)
+
+    initial_time = generators[0].initial_time
+    if not all(
+        generator.initial_time == initial_time for generator in generators[1:]
+    ):
+        raise ValueError(&#34;All generators must have the same `initial_time`.&#34;)
+
+    return _TransformGenerators(
+        initial_time=initial_time,
+        generators=generators,
+        inner_time_func=inner_time_func,
+        outer_ufunc=outer_ufunc,
+    )</code></pre>
+</details>
+<div class="desc"><p>Creates a new process generator by transforming existing generators.</p>
+<p>This function acts as a factory, creating a new <code><a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a></code> that combines
+and transforms the outputs of one or more input generators.
+The
+transformation consists of two steps:</p>
+<ol>
+<li>
+<p>The deterministic time-dependent columns are constructed by
+<code>inner_time_func</code>.</p>
+</li>
+<li>
+<p>The deterministic columns of the first step and new paths from
+<code>generators</code> are transformed into the new path by <code>outer_ufunc</code>.
+For
+maximal efficiency this <code>outer_ufunc</code> needs to be implemented using
+NumPy universal functions.</p>
+</li>
+</ol>
+<p>The input to <code>outer_ufunc</code> is structured as a 2D array with columns:</p>
+<ul>
+<li>
+<p><code>[time_cols | gen0_cols | gen1_cols | ...]</code> if <code>inner_time_func</code> is
+provided.</p>
+</li>
+<li>
+<p><code>[gen0_cols | gen1_cols | ...]</code>, otherwise.</p>
+</li>
+</ul>
+<p>The <code>time_cols</code> contain static time-dependent values, and <code>gen*_cols</code> hold
+the dynamic paths from each generator in sequence.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>generators</code></strong> :&ensp;<code>collections.abc.Sequence[<a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a>]</code></dt>
+<dd>A sequence of process
+generators to transform. All generators must have the same
+<code>initial_time</code>.</dd>
+<dt><strong><code>inner_time_func</code></strong> :&ensp;<code>ut.ArrayFunction | None</code></dt>
+<dd>An optional callable that
+produces deterministic, path-independent data. It receives the
+<code>event_times</code> array of shape <code>(ntimes,)</code> and returns a 2D NumPy
+array of shape <code>(ntimes, d_inner)</code>. This data is computed only once
+and concatenated with the paths from the input <code>generators</code>. If
+<code>None</code>, then no deterministic data is added.</dd>
+<dt><strong><code>outer_ufunc</code></strong> :&ensp;<code>ut.ArrayFunction</code></dt>
+<dd>A callable that computes a new process
+path from a table of inputs. The table consists of columns from
+<code>inner_time_func</code> (if any) and columns from the paths of the input
+<code>generators</code>. This function should ideally be implemented using
+only NumPy universal functions (ufunc) for performance.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code><a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a></code></dt>
+<dd>A new <code><a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a></code> that combines paths from multiple process
+generators and applies a transformation function to produce new
+process paths.</dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="cfl.process_generator.Generator"><code class="flex name class">
+<span>class <span class="ident">Generator</span></span>
+<span>(</span><span>initial_time: float)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclass(frozen=True)
+class Generator(abc.ABC):
+    &#34;&#34;&#34;Abstract base class for a stochastic process generator.&#34;&#34;&#34;
+
+    initial_time: float
+    &#34;&#34;&#34; The initial time of the process. It needs to match the first element of
+    any vector of `event_times` passed to the `generate` function.  &#34;&#34;&#34;
+
+    @abc.abstractmethod
+    def generate(
+        self, event_times: ut.Array
+    ) -&gt; collections.abc.Iterator[ut.Array]:
+        &#34;&#34;&#34;Generate process paths for given event times.
+
+        Args:
+            event_times (ut.Array): Strictly increasing sequence of
+                times at which to generate process values. The first element
+                should equal `self.initial_time`.
+
+        Yields:
+            ut.Array: Array with shape `(ntimes,)` if $d=1$ and shape`(ntimes,
+                d)` if $d&gt;1$, where `ntimes = len(event_times)` and `d` is the
+                process dimension. Each yielded path represents one simulated
+                trajectory.
+
+        Notes:
+            For efficiency, implementations typically yield paths that refer to
+            the same underlying NumPy array. If you want to work with several
+            paths (e.g., by creating a list), you should make a deep copy of
+            each yielded path.
+
+        &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Abstract base class for a stochastic process generator.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>abc.ABC</li>
+</ul>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li>cfl.process_generator._TransformGenerators</li>
+</ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.process_generator.Generator.initial_time"><code class="name">var <span class="ident">initial_time</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The initial time of the process. It needs to match the first element of
+any vector of <code>event_times</code> passed to the <code>generate</code> function.</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="cfl.process_generator.Generator.generate"><code class="name flex">
+<span>def <span class="ident">generate</span></span>(<span>self, event_times: Array) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abc.abstractmethod
+def generate(
+    self, event_times: ut.Array
+) -&gt; collections.abc.Iterator[ut.Array]:
+    &#34;&#34;&#34;Generate process paths for given event times.
+
+    Args:
+        event_times (ut.Array): Strictly increasing sequence of
+            times at which to generate process values. The first element
+            should equal `self.initial_time`.
+
+    Yields:
+        ut.Array: Array with shape `(ntimes,)` if $d=1$ and shape`(ntimes,
+            d)` if $d&gt;1$, where `ntimes = len(event_times)` and `d` is the
+            process dimension. Each yielded path represents one simulated
+            trajectory.
+
+    Notes:
+        For efficiency, implementations typically yield paths that refer to
+        the same underlying NumPy array. If you want to work with several
+        paths (e.g., by creating a list), you should make a deep copy of
+        each yielded path.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate process paths for given event times.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>event_times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>Strictly increasing sequence of
+times at which to generate process values. The first element
+should equal <code>self.initial_time</code>.</dd>
+</dl>
+<h2 id="yields">Yields</h2>
+<dl>
+<dt><code>ut.Array</code></dt>
+<dd>Array with shape <code>(ntimes,)</code> if $d=1$ and shape<code>(ntimes,
+d)</code> if $d&gt;1$, where <code>ntimes = len(event_times)&lt;code&gt; and &lt;/code&gt;d</code> is the
+process dimension. Each yielded path represents one simulated
+trajectory.</dd>
+</dl>
+<h2 id="notes">Notes</h2>
+<p>For efficiency, implementations typically yield paths that refer to
+the same underlying NumPy array. If you want to work with several
+paths (e.g., by creating a list), you should make a deep copy of
+each yielded path.</p></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="cfl" href="index.html">cfl</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="cfl.process_generator.eval_cf" href="#cfl.process_generator.eval_cf">eval_cf</a></code></li>
+<li><code><a title="cfl.process_generator.transform" href="#cfl.process_generator.transform">transform</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="cfl.process_generator.Generator" href="#cfl.process_generator.Generator">Generator</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.process_generator.Generator.generate" href="#cfl.process_generator.Generator.generate">generate</a></code></li>
+<li><code><a title="cfl.process_generator.Generator.initial_time" href="#cfl.process_generator.Generator.initial_time">initial_time</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>cfl.hull_white_model API documentation</title>
+<meta name="description" content="A family of generators for Hull-White-like models on interest rates …">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>cfl.hull_white_model</code></h1>
+</header>
+<section id="section-intro">
+<p>A family of generators for Hull-White-like models on interest rates.</p>
+<p>We denote</p>
+<ul>
+<li>$D(t,T)$ the discount factor computed at $t$ for maturity $T$,</li>
+<li>$F(t,T,U) = D(t,U)/D(t,T)$ the forward price computed at $t$ in the contract
+expiring at $T$ and written on the discount factor with maturity $U\geq T$.</li>
+</ul>
+<p>The forward prices evolve as
+<span><span class="MathJax_Preview">
+dF(t,T,U) = F(t,T,U)\left(e^{-\lambda (U-t_0)} - e^{-\lambda (T-t_0)}\right)
+dX^T_t \\
+= F(t,T,U)\left(e^{-\lambda (U-t)}-e^{-\lambda (T-t)}\right) \sigma(t)
+(\alpha^T dt + dB(t)),
+</span><script type="math/tex; mode=display">
+dF(t,T,U) = F(t,T,U)\left(e^{-\lambda (U-t_0)} - e^{-\lambda (T-t_0)}\right)
+dX^T_t \\
+= F(t,T,U)\left(e^{-\lambda (U-t)}-e^{-\lambda (T-t)}\right) \sigma(t)
+(\alpha^T dt + dB(t)),
+</script></span>
+where</p>
+<ul>
+<li>$t_0$ is the initial time.</li>
+<li>$\lambda\geq 0$ is the mean-reversion rate.</li>
+<li>
+<p>$X^T$ is the state process for maturity $T$ given by
+<span><span class="MathJax_Preview">
+X^T_t = \int_{t_0}^t e^{\lambda (s-t_0)}\sigma(s)(\alpha^T_s ds + dB(s)).
+</span><script type="math/tex; mode=display">
+X^T_t = \int_{t_0}^t e^{\lambda (s-t_0)}\sigma(s)(\alpha^T_s ds + dB(s)).
+</script></span></p>
+</li>
+<li>
+<p>$\sigma$ is a deterministic volatility function of the short-term interest
+rate. </p>
+</li>
+<li>$B$ is the standard Brownian motion.</li>
+<li>$\alpha^T$ is a deterministic or stochastic process of the market price of
+risk for maturity $T$. This process determines the type of a Hull-White-like
+model. For the risk-neutral version, used in the valuation of derivatives,
+$\alpha^T = 0$.</li>
+</ul>
+<p>The equation for $F(t,T,U)$ also holds if $t\leq U\leq T$ if we interpret
+$F(t,T,U)$ as the ratio $F(t,T,U) = D(t,U)/D(t,T)$ of the discount factors.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="cfl.hull_white_model.make_generator"><code class="name flex">
+<span>def <span class="ident">make_generator</span></span>(<span>params: <a title="cfl.hull_white_model.Parameters" href="#cfl.hull_white_model.Parameters">Parameters</a>,<br>model_maturity: float,<br>state_generator: fcpy.cfl.process_generator.Generator) ‑> fcpy.cfl.interest_rate_model.Generator</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_generator(
+    params: Parameters,
+    model_maturity: float,
+    state_generator: pg.Generator,
+) -&gt; irm.Generator:
+    r&#34;&#34;&#34;Make a generator of a Hull-White-like model on interest rates.
+
+    Args:
+        params (Parameters): Parameters of the Hull-White model.
+        model_maturity (float): The maturity $T$ that defines the state process.
+            Every event time used by the `generate` function in the returned
+            generator must be less than or equal to $T$.
+        state_generator (pg.Generator): Factory function that creates generators
+            for the state process $X^T$ associated with the model maturity $T$:
+           $$
+             X^T_t = \int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s)
+               (\alpha^T_s ds + dB(s)).
+           $$
+
+    Returns:
+        irm.Generator: A generator yielding paths of a Hull-White-like model.
+
+    &#34;&#34;&#34;
+    return _Generator(
+        initial_time=params.initial_time,
+        params=params,
+        model_maturity=model_maturity,
+        state_generator=state_generator,
+    )</code></pre>
+</details>
+<div class="desc"><p>Make a generator of a Hull-White-like model on interest rates.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code><a title="cfl.hull_white_model.Parameters" href="#cfl.hull_white_model.Parameters">Parameters</a></code></dt>
+<dd>Parameters of the Hull-White model.</dd>
+<dt><strong><code>model_maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$ that defines the state process.
+Every event time used by the <code>generate</code> function in the returned
+generator must be less than or equal to $T$.</dd>
+<dt><strong><code>state_generator</code></strong> :&ensp;<code>pg.Generator</code></dt>
+<dd>Factory function that creates generators
+for the state process $X^T$ associated with the model maturity $T$:
+<span><span class="MathJax_Preview">
+X^T_t = \int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s)
+(\alpha^T_s ds + dB(s)).
+</span><script type="math/tex; mode=display">
+X^T_t = \int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s)
+(\alpha^T_s ds + dB(s)).
+</script></span></dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>irm.Generator</code></dt>
+<dd>A generator yielding paths of a Hull-White-like model.</dd>
+</dl></div>
+</dd>
+<dt id="cfl.hull_white_model.make_generator_determ_mpr"><code class="name flex">
+<span>def <span class="ident">make_generator_determ_mpr</span></span>(<span>params: <a title="cfl.hull_white_model.Parameters" href="#cfl.hull_white_model.Parameters">Parameters</a>,<br>model_maturity: float,<br>average_drift_curve: FloatArrayFunction,<br>brownian_factory: Factory) ‑> fcpy.cfl.interest_rate_model.Generator</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_generator_determ_mpr(
+    params: Parameters,
+    model_maturity: float,
+    average_drift_curve: ut.FloatArrayFunction,
+    brownian_factory: bg.Factory,
+) -&gt; irm.Generator:
+    r&#34;&#34;&#34;Make a generator of HW model with deterministic market price of risk.
+
+    Args:
+        params (Parameters): Parameters of the Hull-White
+            model.
+        model_maturity (float): The maturity $T$ that defines the state process.
+            Every event time used by the `generate` function in the returned
+            generator must be less than or equal to $T$.
+        average_drift_curve (ut.FloatArrayFunction): The deterministic function
+            describing the average drift of the state process $X^T$:
+            $$
+              A^T(t) = \frac1{t-t_0} \int_{t_0}^t e^{\lambda (s-t_0)}
+              \sigma(s)\alpha^T(s) ds.
+            $$
+        brownian_factory (bg.Factory): Factory function that creates
+            generators for 1D Brownian motions. It is used to create the state
+            process $X^T$ associated with the model maturity $T$:
+            $$
+              X^T_t =  \int_{t_0}^t e^{\lambda (s-t_0)}
+                  \sigma(s)(\alpha^T(s) ds  + dB(s))
+                = A^T(t)(t-t_0)
+                + \int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s) dB(s)
+            $$
+
+    Returns:
+        irm.Generator: A generator yielding paths of the Hull-White model with
+            deterministic market price of risk.
+
+    Notice:
+        The market price of risk process $\alpha^T$ remains deterministic for
+        every model maturity $T$.
+
+    &#34;&#34;&#34;
+    state_parameters = bdg.Parameters(
+        initial_time=params.initial_time,
+        initial_value=0.0,
+        average_variance_function=params.average_variance_curve,
+        average_drift_function=average_drift_curve,
+    )
+    state_generator = bdg.make_generator(state_parameters, brownian_factory)
+    return make_generator(params, model_maturity, state_generator)</code></pre>
+</details>
+<div class="desc"><p>Make a generator of HW model with deterministic market price of risk.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code><a title="cfl.hull_white_model.Parameters" href="#cfl.hull_white_model.Parameters">Parameters</a></code></dt>
+<dd>Parameters of the Hull-White
+model.</dd>
+<dt><strong><code>model_maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$ that defines the state process.
+Every event time used by the <code>generate</code> function in the returned
+generator must be less than or equal to $T$.</dd>
+<dt><strong><code>average_drift_curve</code></strong> :&ensp;<code>ut.FloatArrayFunction</code></dt>
+<dd>The deterministic function
+describing the average drift of the state process $X^T$:
+<span><span class="MathJax_Preview">
+A^T(t) = \frac1{t-t_0} \int_{t_0}^t e^{\lambda (s-t_0)}
+\sigma(s)\alpha^T(s) ds.
+</span><script type="math/tex; mode=display">
+A^T(t) = \frac1{t-t_0} \int_{t_0}^t e^{\lambda (s-t_0)}
+\sigma(s)\alpha^T(s) ds.
+</script></span></dd>
+<dt><strong><code>brownian_factory</code></strong> :&ensp;<code>bg.Factory</code></dt>
+<dd>Factory function that creates
+generators for 1D Brownian motions. It is used to create the state
+process $X^T$ associated with the model maturity $T$:
+<span><span class="MathJax_Preview">
+X^T_t =
+\int_{t_0}^t e^{\lambda (s-t_0)}
+\sigma(s)(\alpha^T(s) ds
++ dB(s))
+= A^T(t)(t-t_0)
++ \int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s) dB(s)
+</span><script type="math/tex; mode=display">
+X^T_t =
+\int_{t_0}^t e^{\lambda (s-t_0)}
+\sigma(s)(\alpha^T(s) ds
++ dB(s))
+= A^T(t)(t-t_0)
++ \int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s) dB(s)
+</script></span></dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>irm.Generator</code></dt>
+<dd>A generator yielding paths of the Hull-White model with
+deterministic market price of risk.</dd>
+</dl>
+<h2 id="notice">Notice</h2>
+<p>The market price of risk process $\alpha^T$ remains deterministic for
+every model maturity $T$.</p></div>
+</dd>
+<dt id="cfl.hull_white_model.make_generator_risk_neutral"><code class="name flex">
+<span>def <span class="ident">make_generator_risk_neutral</span></span>(<span>params: <a title="cfl.hull_white_model.Parameters" href="#cfl.hull_white_model.Parameters">Parameters</a>,<br>brownian_factory: Factory) ‑> fcpy.cfl.interest_rate_model.Generator</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_generator_risk_neutral(
+    params: Parameters,
+    brownian_factory: bg.Factory,
+) -&gt; irm.Generator:
+    r&#34;&#34;&#34;Make a generator of a risk-neutral Hull-White model.
+
+    The generator will produce model paths under the forward martingale measure
+    $\mathbb{P}^{T}$ associated with the last event time $T$ used in the
+    `generate` function.
+
+    Args:
+        params (Parameters): Parameters of the Hull-White
+            model.
+        brownian_factory (bg.Factory): Factory function that creates
+            generators for 1D Brownian motions. It is used to create the state
+            process
+            $$
+              X^T_t =  \int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s) dB^T_s,
+            $$
+            where $T$ is the last event time used in the `generate` function
+            of the returned generator and $B^T$ is the standard Brownian motion
+            under the forward martingale measure $\mathbb{P}^T$ associated with
+            $T$.
+
+    Returns:
+        irm.Generator: A generator yielding paths of the the Hull-White model
+            under the forward martingale measure associated with the last event
+            time.
+
+    &#34;&#34;&#34;
+    return _RiskNeutralGenerator(
+        initial_time=params.initial_time,
+        params=params,
+        brownian_factory=brownian_factory,
+    )</code></pre>
+</details>
+<div class="desc"><p>Make a generator of a risk-neutral Hull-White model.</p>
+<p>The generator will produce model paths under the forward martingale measure
+$\mathbb{P}^{T}$ associated with the last event time $T$ used in the
+<code>generate</code> function.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code><a title="cfl.hull_white_model.Parameters" href="#cfl.hull_white_model.Parameters">Parameters</a></code></dt>
+<dd>Parameters of the Hull-White
+model.</dd>
+<dt><strong><code>brownian_factory</code></strong> :&ensp;<code>bg.Factory</code></dt>
+<dd>Factory function that creates
+generators for 1D Brownian motions. It is used to create the state
+process
+<span><span class="MathJax_Preview">
+X^T_t =
+\int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s) dB^T_s,
+</span><script type="math/tex; mode=display">
+X^T_t =
+\int_{t_0}^t e^{\lambda (s-t_0)} \sigma(s) dB^T_s,
+</script></span>
+where $T$ is the last event time used in the <code>generate</code> function
+of the returned generator and $B^T$ is the standard Brownian motion
+under the forward martingale measure $\mathbb{P}^T$ associated with
+$T$.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>irm.Generator</code></dt>
+<dd>A generator yielding paths of the the Hull-White model
+under the forward martingale measure associated with the last event
+time.</dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="cfl.hull_white_model.Parameters"><code class="flex name class">
+<span>class <span class="ident">Parameters</span></span>
+<span>(</span><span>initial_time: float,<br>discount_curve: FloatArrayFunction,<br>mean_reversion: float,<br>average_variance_curve: FloatArrayFunction)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class Parameters(irm.Parameters):
+    r&#34;&#34;&#34;The parameters of the risk-neutral Hull-White model.
+
+    Under the forward martingale measure $\mathbb{P}^T$ associated with maturity
+    $T$, the forward prices $F(t,T,U)$ computed at $t$ in the contract expiring
+    at $T$ and written on the discount factor with maturity $U&gt;T$ evolve as
+    $$
+      dF(t,T,U) = F(t,T,U) \left(e^{-\lambda (U-t)}-e^{-\lambda (T-t)}\right)
+      \sigma(t) dB^T_t,
+    $$
+    where $B^T$ is a standard Brownian motion under $\mathbb{P}^T$,
+    $\sigma(t)&gt;0$ is the spot volatility, and $\lambda \geq 0$ is the
+    mean-reversion rate. In this case, the state process $X^T$ associated with
+    $T$ is a time-dependent Brownian motion under $\mathbb{P}^T$:
+    $$
+      X^T_t = \int_{t_0}^t e^{\lambda (s-t_0)}\sigma(s) dB^T_s.
+    $$
+
+    Notice:
+        The parameters do not depend on maturity $T$.
+
+    &#34;&#34;&#34;
+
+    mean_reversion: float
+    r&#34;&#34;&#34;The mean-reversion rate $\lambda\geq 0$.&#34;&#34;&#34;
+
+    average_variance_curve: ut.FloatArrayFunction
+    r&#34;&#34;&#34;The average quadratic variation of the state process:    
+    $$
+      \Sigma^2(t) = \frac1{t-t_0} \int_{t_0}^t e^{2\lambda (s-t_0)}
+      \sigma^2(s) ds
+    $$   
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>The parameters of the risk-neutral Hull-White model.</p>
+<p>Under the forward martingale measure $\mathbb{P}^T$ associated with maturity
+$T$, the forward prices $F(t,T,U)$ computed at $t$ in the contract expiring
+at $T$ and written on the discount factor with maturity $U&gt;T$ evolve as
+<span><span class="MathJax_Preview">
+dF(t,T,U) = F(t,T,U) \left(e^{-\lambda (U-t)}-e^{-\lambda (T-t)}\right)
+\sigma(t) dB^T_t,
+</span><script type="math/tex; mode=display">
+dF(t,T,U) = F(t,T,U) \left(e^{-\lambda (U-t)}-e^{-\lambda (T-t)}\right)
+\sigma(t) dB^T_t,
+</script></span>
+where $B^T$ is a standard Brownian motion under $\mathbb{P}^T$,
+$\sigma(t)&gt;0$ is the spot volatility, and $\lambda \geq 0$ is the
+mean-reversion rate. In this case, the state process $X^T$ associated with
+$T$ is a time-dependent Brownian motion under $\mathbb{P}^T$:
+<span><span class="MathJax_Preview">
+X^T_t = \int_{t_0}^t e^{\lambda (s-t_0)}\sigma(s) dB^T_s.
+</span><script type="math/tex; mode=display">
+X^T_t = \int_{t_0}^t e^{\lambda (s-t_0)}\sigma(s) dB^T_s.
+</script></span></p>
+<h2 id="notice">Notice</h2>
+<p>The parameters do not depend on maturity $T$.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>fcpy.cfl.interest_rate_model.Parameters</li>
+</ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.hull_white_model.Parameters.average_variance_curve"><code class="name">var <span class="ident">average_variance_curve</span> : FloatArrayFunction</code></dt>
+<dd>
+<div class="desc"><p>The average quadratic variation of the state process:
+<br>
+<span><span class="MathJax_Preview">
+\Sigma^2(t) = \frac1{t-t_0} \int_{t_0}^t e^{2\lambda (s-t_0)}
+\sigma^2(s) ds
+</span><script type="math/tex; mode=display">
+\Sigma^2(t) = \frac1{t-t_0} \int_{t_0}^t e^{2\lambda (s-t_0)}
+\sigma^2(s) ds
+</script></span></p></div>
+</dd>
+<dt id="cfl.hull_white_model.Parameters.mean_reversion"><code class="name">var <span class="ident">mean_reversion</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The mean-reversion rate $\lambda\geq 0$.</p></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="cfl" href="index.html">cfl</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="cfl.hull_white_model.make_generator" href="#cfl.hull_white_model.make_generator">make_generator</a></code></li>
+<li><code><a title="cfl.hull_white_model.make_generator_determ_mpr" href="#cfl.hull_white_model.make_generator_determ_mpr">make_generator_determ_mpr</a></code></li>
+<li><code><a title="cfl.hull_white_model.make_generator_risk_neutral" href="#cfl.hull_white_model.make_generator_risk_neutral">make_generator_risk_neutral</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="cfl.hull_white_model.Parameters" href="#cfl.hull_white_model.Parameters">Parameters</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.hull_white_model.Parameters.average_variance_curve" href="#cfl.hull_white_model.Parameters.average_variance_curve">average_variance_curve</a></code></li>
+<li><code><a title="cfl.hull_white_model.Parameters.mean_reversion" href="#cfl.hull_white_model.Parameters.mean_reversion">mean_reversion</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

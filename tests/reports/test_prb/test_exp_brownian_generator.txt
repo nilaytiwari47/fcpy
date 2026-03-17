@@ -1,0 +1,36 @@
+Report on test_exp_brownian_generator
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.195939
+
+test_exp_brownian_generator, 0 points out of 9
+
+parameters, 0 points out of 0
+make_cf_log, 0 points out of 3
+make_generator, 0 points out of 3
+make_bridges_generator, 0 points out of 3
+
+
+parameters, 0 points out of 0
+
+initial time: 1.5
+initial value: 1.6487
+mean reversion rate: 0.05
+volatility: 0.2
+
+
+make_cf_log, 0 points out of 3
+
+result: None
+
+
+make_generator, 0 points out of 3
+
+result: None
+
+
+make_bridges_generator, 0 points out of 3
+
+result: None
+
+

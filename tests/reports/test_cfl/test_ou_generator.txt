@@ -1,0 +1,88 @@
+Report on test_ou_generator
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.148716
+
+test_ou_generator, 11 points out of 11
+
+parameters, 0 points out of 0
+make_cf, 3 points out of 3
+make_generator, 4 points out of 4
+make_bridges_generator, 4 points out of 4
+
+
+parameters, 0 points out of 0
+
+initial time: 1.5
+initial value: 0.5
+mean reversion rate: 0.05
+mean reversion level: 0.55
+volatility: 0.2
+
+
+make_cf, 3 points out of 3
+
+times:
+┌                                                                  ┐
+│ 1.5  1.611  1.722  1.833  1.944  2.056  2.167  2.278  2.389  2.5 │
+└                                                                  ┘
+powers:
+┌                                                                    ┐
+│ 0.1  0.3111  0.5222  0.7333  0.9444  1.156  1.367  1.578  1.789  2 │
+└                                                                    ┘
+cf (real,imag):
+┌                 ┐
+│ 0.1691  -0.2726 │
+└                 ┘
+
+
+make_generator, 4 points out of 4
+
+number of paths: 10000
+times:
+┌                                                                  ┐
+│ 1.5  1.611  1.722  1.833  1.944  2.056  2.167  2.278  2.389  2.5 │
+└                                                                  ┘
+powers:
+┌                                                                    ┐
+│ 0.1  0.3111  0.5222  0.7333  0.9444  1.156  1.367  1.578  1.789  2 │
+└                                                                    ┘
+exact cf (real,imag):
+┌                 ┐
+│ 0.1691  -0.2726 │
+└                 ┘
+exact std: 0.0095
+estimated cf (real,imag):
+┌                 ┐
+│ 0.1591  -0.2637 │
+└                 ┘
+estimated std: 0.0095
+mean error in stds: 1.4175
+std relative error: 0.009
+
+
+make_bridges_generator, 4 points out of 4
+
+number of paths: 10000
+times:
+┌                                                                  ┐
+│ 1.5  1.611  1.722  1.833  1.944  2.056  2.167  2.278  2.389  2.5 │
+└                                                                  ┘
+powers:
+┌                                                                    ┐
+│ 0.1  0.3111  0.5222  0.7333  0.9444  1.156  1.367  1.578  1.789  2 │
+└                                                                    ┘
+exact cf (real,imag):
+┌                 ┐
+│ 0.1691  -0.2726 │
+└                 ┘
+exact std: 0.0095
+estimated cf (real,imag):
+┌                ┐
+│ 0.1776  -0.281 │
+└                ┘
+estimated std: 0.0094
+mean error in stds: 1.2626
+std relative error: 0.0085
+
+

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>cfl.data_functions API documentation</title>
+<meta name="description" content="Data curves.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>cfl.data_functions</code></h1>
+</header>
+<section id="section-intro">
+<p>Data curves.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="cfl.data_functions.make_average_covariance_function"><code class="name flex">
+<span>def <span class="ident">make_average_covariance_function</span></span>(<span>initial_time: float, rates: Array, covariances: Array) ‑> FloatArrayFunction</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_average_covariance_function(
+    initial_time: float,
+    rates: ut.Array,
+    covariances: ut.Array,
+) -&gt; ut.FloatArrayFunction:
+    r&#34;&#34;&#34;Make a function computing average covariance matrices.
+
+    The $(i,j)$ element of the matrix has the form
+    $$
+        C_{ij}(t) = C_{ij}(t_0) \frac{1}{(\lambda_i+\lambda_j)(t-t_0)}
+            \left(e^{(\lambda_i + \lambda_j)(t-t_0)}-1\right).
+    $$
+    It is the average covariance matrix of the time-dependent $d$-dimensional
+    Brownian motion
+    $$
+        X(t) = X(t_0) + \int_{t_0}^t e^{\Lambda(s-t_0)} \Sigma dB(s)
+    $$
+    where $\Lambda = \mathop{\rm Diag}(\lambda)$ is a diagonal matrix whose
+    diagonal elements $\lambda = (\lambda_1,\dots, \lambda_d)$ are positive mean
+    reversion rates, $B$ is a $d$-dimensional standard Brownian motion, and
+    $\Sigma$ is a $d \times d$ constant volatility matrix. The spot covariance
+    matrix is $C(t_0) = \Sigma \Sigma^T$.
+
+    Args:
+        initial_time (float): The initial time $t_0$.
+        rates (ut.Array): Positive mean-reversion rates
+            $\lambda = (\lambda_1,\dots,\lambda_d)$ given as 1D NumPy array
+            of shape `(d,)`.
+        covariances (ut.Array): The spot covariance matrix $C(t_0)$ given as
+            as a 2D NumPy array of shape `(d,d)`.
+
+    Returns:
+        ut.FloatArrayFunction: A function that returns average covariance
+            matrices $C(t)$ for times $t$ such that $t\geq t_0$. If $t$ is a
+            vector of length `ntimes`, then the returned array has shape
+            `(ntimes,d,d)`.
+
+    &#34;&#34;&#34;
+    assert np.all(rates &gt;= 0.0)
+    assert np.allclose(covariances, covariances.T)
+    assert np.all(np.linalg.eigvalsh(covariances) &gt;= -1e-7)
+
+    return functools.partial(
+        _compute_average_covariance,
+        initial_time=initial_time,
+        rates=rates,
+        covariances=covariances,
+    )</code></pre>
+</details>
+<div class="desc"><p>Make a function computing average covariance matrices.</p>
+<p>The $(i,j)$ element of the matrix has the form
+<span><span class="MathJax_Preview">
+C_{ij}(t) = C_{ij}(t_0) \frac{1}{(\lambda_i+\lambda_j)(t-t_0)}
+\left(e^{(\lambda_i + \lambda_j)(t-t_0)}-1\right).
+</span><script type="math/tex; mode=display">
+C_{ij}(t) = C_{ij}(t_0) \frac{1}{(\lambda_i+\lambda_j)(t-t_0)}
+\left(e^{(\lambda_i + \lambda_j)(t-t_0)}-1\right).
+</script></span>
+It is the average covariance matrix of the time-dependent $d$-dimensional
+Brownian motion
+<span><span class="MathJax_Preview">
+X(t) = X(t_0) + \int_{t_0}^t e^{\Lambda(s-t_0)} \Sigma dB(s)
+</span><script type="math/tex; mode=display">
+X(t) = X(t_0) + \int_{t_0}^t e^{\Lambda(s-t_0)} \Sigma dB(s)
+</script></span>
+where $\Lambda = \mathop{\rm Diag}(\lambda)$ is a diagonal matrix whose
+diagonal elements $\lambda = (\lambda_1,\dots, \lambda_d)$ are positive mean
+reversion rates, $B$ is a $d$-dimensional standard Brownian motion, and
+$\Sigma$ is a $d \times d$ constant volatility matrix. The spot covariance
+matrix is $C(t_0) = \Sigma \Sigma^T$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>initial_time</code></strong> :&ensp;<code>float</code></dt>
+<dd>The initial time $t_0$.</dd>
+<dt><strong><code>rates</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>Positive mean-reversion rates
+$\lambda = (\lambda_1,\dots,\lambda_d)$ given as 1D NumPy array
+of shape <code>(d,)</code>.</dd>
+<dt><strong><code>covariances</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>The spot covariance matrix $C(t_0)$ given as
+as a 2D NumPy array of shape <code>(d,d)</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.FloatArrayFunction</code></dt>
+<dd>A function that returns average covariance
+matrices $C(t)$ for times $t$ such that $t\geq t_0$. If $t$ is a
+vector of length <code>ntimes</code>, then the returned array has shape
+<code>(ntimes,d,d)</code>.</dd>
+</dl></div>
+</dd>
+<dt id="cfl.data_functions.make_average_drift_function"><code class="name flex">
+<span>def <span class="ident">make_average_drift_function</span></span>(<span>initial_time: float, rate: float, drift: float) ‑> FloatArrayFunction</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_average_drift_function(
+    initial_time: float,
+    rate: float,
+    drift: float,
+) -&gt; ut.FloatArrayFunction:
+    r&#34;&#34;&#34;Make a function computing average drifts.
+
+    The average drift function has the form
+
+    $$
+        A(t) = \frac1{t-t_0}\int_{t_0}^t e^{\lambda(s-t_0)} \mu ds
+             = \mu \frac{e^{\lambda(t-t_0)}-1}{\lambda(t-t_0)},
+             \quad t\geq t_0.
+    $$
+
+    If the rate $\lambda = 0$, the formula simplifies to $A(t) = \mu$.  The
+    implementation is numerically stable for small values of $\lambda(t-t_0)$.
+
+    Args:
+        initial_time (float): The initial time $t_0$.
+        rate (float): The mean-reversion rate $\lambda \geq 0$.
+        drift (float): The spot drift $\mu$.
+
+    Returns:
+        ut.FloatArrayFunction: A function that returns average drifts $A(t)$
+            for times $t$ such that $t\geq t_0$.
+
+    &#34;&#34;&#34;
+    assert rate &gt;= 0.0
+
+    return functools.partial(
+        _compute_average_drift,
+        initial_time=initial_time,
+        rate=rate,
+        drift=drift,
+    )</code></pre>
+</details>
+<div class="desc"><p>Make a function computing average drifts.</p>
+<p>The average drift function has the form</p>
+<p><span><span class="MathJax_Preview">
+A(t) = \frac1{t-t_0}\int_{t_0}^t e^{\lambda(s-t_0)} \mu ds
+= \mu \frac{e^{\lambda(t-t_0)}-1}{\lambda(t-t_0)},
+\quad t\geq t_0.
+</span><script type="math/tex; mode=display">
+A(t) = \frac1{t-t_0}\int_{t_0}^t e^{\lambda(s-t_0)} \mu ds
+= \mu \frac{e^{\lambda(t-t_0)}-1}{\lambda(t-t_0)},
+\quad t\geq t_0.
+</script></span></p>
+<p>If the rate $\lambda = 0$, the formula simplifies to $A(t) = \mu$.
+The
+implementation is numerically stable for small values of $\lambda(t-t_0)$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>initial_time</code></strong> :&ensp;<code>float</code></dt>
+<dd>The initial time $t_0$.</dd>
+<dt><strong><code>rate</code></strong> :&ensp;<code>float</code></dt>
+<dd>The mean-reversion rate $\lambda \geq 0$.</dd>
+<dt><strong><code>drift</code></strong> :&ensp;<code>float</code></dt>
+<dd>The spot drift $\mu$.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.FloatArrayFunction</code></dt>
+<dd>A function that returns average drifts $A(t)$
+for times $t$ such that $t\geq t_0$.</dd>
+</dl></div>
+</dd>
+<dt id="cfl.data_functions.make_average_variance_function"><code class="name flex">
+<span>def <span class="ident">make_average_variance_function</span></span>(<span>initial_time: float, rate: float, volatility: float) ‑> FloatArrayFunction</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_average_variance_function(
+    initial_time: float,
+    rate: float,
+    volatility: float,
+) -&gt; ut.FloatArrayFunction:
+    r&#34;&#34;&#34;Make a function computing average variances.
+
+    The average variance function has the form
+    $$
+        V(t) = \sigma^2 \frac{e^{2\lambda(t-t_0)}-1}{2\lambda(t-t_0)},
+        \quad t\geq t_0.
+    $$
+    This is the average variance for the time-dependent Brownian motion
+    $$
+        X(t) = X(t_0) + \sigma \int_{t_0}^t e^{\lambda(s-t_0)} dB(s),
+    $$
+    where $t_0$ is the initial time, $\lambda$ is the mean-reversion rate,
+    $\sigma$ is the volatility, and $B$ is a standard Brownian motion. If the
+    rate $\lambda = 0$, the formula simplifies to $V(t) = \sigma^2$.  The
+    implementation is numerically stable for small values of $\lambda(t-t_0)$.
+
+    Args:
+        initial_time (float): The initial time $t_0$.
+        rate (float): The mean-reversion rate $\lambda \geq 0$.
+        volatility (float): The spot volatility $\sigma \geq 0$.
+
+    Returns:
+        ut.FloatArrayFunction: A function that returns average variances $V(t)$
+            for times $t$ such that $t\geq t_0$.
+
+    &#34;&#34;&#34;
+    assert rate &gt;= 0.0
+    assert volatility &gt;= 0.0
+
+    return functools.partial(
+        _compute_average_variance,
+        initial_time=initial_time,
+        rate=rate,
+        volatility=volatility,
+    )</code></pre>
+</details>
+<div class="desc"><p>Make a function computing average variances.</p>
+<p>The average variance function has the form
+<span><span class="MathJax_Preview">
+V(t) = \sigma^2 \frac{e^{2\lambda(t-t_0)}-1}{2\lambda(t-t_0)},
+\quad t\geq t_0.
+</span><script type="math/tex; mode=display">
+V(t) = \sigma^2 \frac{e^{2\lambda(t-t_0)}-1}{2\lambda(t-t_0)},
+\quad t\geq t_0.
+</script></span>
+This is the average variance for the time-dependent Brownian motion
+<span><span class="MathJax_Preview">
+X(t) = X(t_0) + \sigma \int_{t_0}^t e^{\lambda(s-t_0)} dB(s),
+</span><script type="math/tex; mode=display">
+X(t) = X(t_0) + \sigma \int_{t_0}^t e^{\lambda(s-t_0)} dB(s),
+</script></span>
+where $t_0$ is the initial time, $\lambda$ is the mean-reversion rate,
+$\sigma$ is the volatility, and $B$ is a standard Brownian motion. If the
+rate $\lambda = 0$, the formula simplifies to $V(t) = \sigma^2$.
+The
+implementation is numerically stable for small values of $\lambda(t-t_0)$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>initial_time</code></strong> :&ensp;<code>float</code></dt>
+<dd>The initial time $t_0$.</dd>
+<dt><strong><code>rate</code></strong> :&ensp;<code>float</code></dt>
+<dd>The mean-reversion rate $\lambda \geq 0$.</dd>
+<dt><strong><code>volatility</code></strong> :&ensp;<code>float</code></dt>
+<dd>The spot volatility $\sigma \geq 0$.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.FloatArrayFunction</code></dt>
+<dd>A function that returns average variances $V(t)$
+for times $t$ such that $t\geq t_0$.</dd>
+</dl></div>
+</dd>
+<dt id="cfl.data_functions.make_swap_params"><code class="name flex">
+<span>def <span class="ident">make_swap_params</span></span>(<span>cash_flow: <a title="cfl.data_functions.CashFlow" href="#cfl.data_functions.CashFlow">CashFlow</a>,<br>pay_float: bool) ‑> <a title="cfl.data_functions.Swap" href="#cfl.data_functions.Swap">Swap</a></span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_swap_params(cash_flow: CashFlow, pay_float: bool) -&gt; Swap:
+    &#34;&#34;&#34;Compute swap parameters from `cash_flow`.&#34;&#34;&#34;
+    return Swap(
+        notional=cash_flow.notional,
+        rate=cash_flow.rate,
+        period=cash_flow.period,
+        npayments=cash_flow.npayments,
+        pay_float=pay_float,
+    )</code></pre>
+</details>
+<div class="desc"><p>Compute swap parameters from <code>cash_flow</code>.</p></div>
+</dd>
+</dl>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="cfl.data_functions.CashFlow"><code class="flex name class">
+<span>class <span class="ident">CashFlow</span></span>
+<span>(</span><span>notional: float, rate: float, period: float, npayments: int)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class CashFlow:
+    r&#34;&#34;&#34;Cash flow at fixed rate over regular time intervals.
+
+    This class describes the constant cash flow taking place at the fixed rate
+    $r$ over $M$ periods. The value of the coupon is $N r \delta t$.
+
+    &#34;&#34;&#34;
+
+    notional: float
+    &#34;&#34;&#34;A notional amount $N$.&#34;&#34;&#34;
+
+    rate: float
+    &#34;&#34;&#34;A fixed interest rate $r$.&#34;&#34;&#34;
+
+    period: float
+    r&#34;&#34;&#34;The interval $\delta t$ between two payments as year fraction.&#34;&#34;&#34;
+
+    npayments: int
+    &#34;&#34;&#34;The total number of payments $M$.&#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Cash flow at fixed rate over regular time intervals.</p>
+<p>This class describes the constant cash flow taking place at the fixed rate
+$r$ over $M$ periods. The value of the coupon is $N r \delta t$.</p></div>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li><a title="cfl.data_functions.Swap" href="#cfl.data_functions.Swap">Swap</a></li>
+</ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.data_functions.CashFlow.notional"><code class="name">var <span class="ident">notional</span> : float</code></dt>
+<dd>
+<div class="desc"><p>A notional amount $N$.</p></div>
+</dd>
+<dt id="cfl.data_functions.CashFlow.npayments"><code class="name">var <span class="ident">npayments</span> : int</code></dt>
+<dd>
+<div class="desc"><p>The total number of payments $M$.</p></div>
+</dd>
+<dt id="cfl.data_functions.CashFlow.period"><code class="name">var <span class="ident">period</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The interval $\delta t$ between two payments as year fraction.</p></div>
+</dd>
+<dt id="cfl.data_functions.CashFlow.rate"><code class="name">var <span class="ident">rate</span> : float</code></dt>
+<dd>
+<div class="desc"><p>A fixed interest rate $r$.</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="cfl.data_functions.Swap"><code class="flex name class">
+<span>class <span class="ident">Swap</span></span>
+<span>(</span><span>notional: float, rate: float, period: float, npayments: int, pay_float: bool)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class Swap(CashFlow):
+    r&#34;&#34;&#34;Interest rate swap.
+
+    This class describes the parameters of interest rate swap. One side makes
+    fixed payments according to simple fixed `CashFlow` and another side makes
+    float payments according to the market float interest rate.
+    &#34;&#34;&#34;
+
+    pay_float: bool
+    &#34;&#34;&#34; The side of the contract. If True, then we pay float and receive
+    fixed. If False, then we pay fixed and receive float.&#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Interest rate swap.</p>
+<p>This class describes the parameters of interest rate swap. One side makes
+fixed payments according to simple fixed <code><a title="cfl.data_functions.CashFlow" href="#cfl.data_functions.CashFlow">CashFlow</a></code> and another side makes
+float payments according to the market float interest rate.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="cfl.data_functions.CashFlow" href="#cfl.data_functions.CashFlow">CashFlow</a></li>
+</ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.data_functions.Swap.pay_float"><code class="name">var <span class="ident">pay_float</span> : bool</code></dt>
+<dd>
+<div class="desc"><p>The side of the contract. If True, then we pay float and receive
+fixed. If False, then we pay fixed and receive float.</p></div>
+</dd>
+</dl>
+<h3>Inherited members</h3>
+<ul class="hlist">
+<li><code><b><a title="cfl.data_functions.CashFlow" href="#cfl.data_functions.CashFlow">CashFlow</a></b></code>:
+<ul class="hlist">
+<li><code><a title="cfl.data_functions.CashFlow.notional" href="#cfl.data_functions.CashFlow.notional">notional</a></code></li>
+<li><code><a title="cfl.data_functions.CashFlow.npayments" href="#cfl.data_functions.CashFlow.npayments">npayments</a></code></li>
+<li><code><a title="cfl.data_functions.CashFlow.period" href="#cfl.data_functions.CashFlow.period">period</a></code></li>
+<li><code><a title="cfl.data_functions.CashFlow.rate" href="#cfl.data_functions.CashFlow.rate">rate</a></code></li>
+</ul>
+</li>
+</ul>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="cfl" href="index.html">cfl</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="cfl.data_functions.make_average_covariance_function" href="#cfl.data_functions.make_average_covariance_function">make_average_covariance_function</a></code></li>
+<li><code><a title="cfl.data_functions.make_average_drift_function" href="#cfl.data_functions.make_average_drift_function">make_average_drift_function</a></code></li>
+<li><code><a title="cfl.data_functions.make_average_variance_function" href="#cfl.data_functions.make_average_variance_function">make_average_variance_function</a></code></li>
+<li><code><a title="cfl.data_functions.make_swap_params" href="#cfl.data_functions.make_swap_params">make_swap_params</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="cfl.data_functions.CashFlow" href="#cfl.data_functions.CashFlow">CashFlow</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.data_functions.CashFlow.notional" href="#cfl.data_functions.CashFlow.notional">notional</a></code></li>
+<li><code><a title="cfl.data_functions.CashFlow.npayments" href="#cfl.data_functions.CashFlow.npayments">npayments</a></code></li>
+<li><code><a title="cfl.data_functions.CashFlow.period" href="#cfl.data_functions.CashFlow.period">period</a></code></li>
+<li><code><a title="cfl.data_functions.CashFlow.rate" href="#cfl.data_functions.CashFlow.rate">rate</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="cfl.data_functions.Swap" href="#cfl.data_functions.Swap">Swap</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.data_functions.Swap.pay_float" href="#cfl.data_functions.Swap.pay_float">pay_float</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>cfl.interest_rate_portfolio API documentation</title>
+<meta name="description" content="Trading strategies in interest rate models …">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>cfl.interest_rate_portfolio</code></h1>
+</header>
+<section id="section-intro">
+<p>Trading strategies in interest rate models.</p>
+<p>At every time $t$, a <strong>strategy</strong> is a portfolio $(a(t,T_k))_{k=0,\dots,K-1}$ of
+zero-coupon bonds, where $a(t,T_k)$ is the number of zero-coupon bonds expiring
+at $T_k$. The wealth of the strategy is
+<span><span class="MathJax_Preview">
+V(t) = \sum_{k=0}^{K-1} a(t,T_k)D(t,T_k),
+</span><script type="math/tex; mode=display">
+V(t) = \sum_{k=0}^{K-1} a(t,T_k)D(t,T_k),
+</script></span>
+where $D(t,T_k)$ is the discount factor (=price of zero-coupon bond) for
+maturity $T_k$.
+The strategy is <em>self-financing</em>, if its wealth evolves as
+<span><span class="MathJax_Preview">
+dV(t) = \sum_{k=0}^{K-1} a(t,T_k) dD(t,T_k).
+</span><script type="math/tex; mode=display">
+dV(t) = \sum_{k=0}^{K-1} a(t,T_k) dD(t,T_k).
+</script></span></p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="cfl.interest_rate_portfolio.eval_strategy1"><code class="name flex">
+<span>def <span class="ident">eval_strategy1</span></span>(<span>initial_wealth: float,<br>short_proportion: float,<br>maturity: float,<br>model: fcpy.cfl.interest_rate_model.Model,<br>show_portfolio: bool = False) ‑> Array | tuple[Array, list[<a title="cfl.interest_rate_portfolio.Portfolio" href="#cfl.interest_rate_portfolio.Portfolio">Portfolio</a>]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_strategy1(
+    initial_wealth: float,
+    short_proportion: float,
+    maturity: float,
+    model: irm.Model,
+    show_portfolio: bool = False,
+) -&gt; ut.Array | tuple[ut.Array, list[Portfolio]]:
+    r&#34;&#34;&#34;Evaluates a self-financing strategy with short and long bonds.
+
+    After a trade at event time $t_m$, the portfolio contains zero-coupon bonds
+    that expire at the next event time $t_{m+1}$ and at the last event time
+    $T=t_M$. The proportion of the portfolio wealth invested into
+    $D(t_m,t_{m+1})$ equals `short_proportion`.
+
+    Args:
+        initial_wealth (float): The initial wealth $V(t_0)$ of the strategy.
+        short_proportion (float): The proportion of the portfolio wealth
+            invested into the short bond that expires at the next event time.
+        maturity (float): The maturity $T$ of the long bond. This value needs to
+            be strictly greater than the last event time $t_M$ in the `model`.
+        model (irm.Model): An interest rate model with event times
+            $(t_0,\dots,t_{M})$. The last event time is the horizon of the
+            investment strategy. The model has 1D path.
+
+        show_portfolio (bool): The boolean controlling the output. If `True`,
+            then both wealth and portfolio (family of bonds) evolutions are
+            shown. If `False` (default), then only wealth evolution is shown.
+
+    Returns:
+          ut.Array | tuple[ut.Array, list[Portfolio]]: If `show_portfolio =
+            False`, then the function returns the portfolio values
+            $(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+            `(ntimes,)`.
+
+            If `show_portfolio = True`, then the function also returns a list of
+                `Portfolio` classes at times $(t_m)_{m=0,\dots,M-1}$. The
+            number of elements in the list equals `ntimes-1`.
+
+            The element of the list with index $m$ shows the composition of the
+            portfolio, that is, the number of zero-coupon bonds *between* event
+            times $t_m$ and $t_{m+1}$.
+
+    &#34;&#34;&#34;
+    times = model.event_times
+    indices = np.arange(times.size)
+
+    assert maturity &gt; times[-1]
+    assert initial_wealth &gt; 0
+
+    short_bonds = model.get_discount(indices[:-1], times[1:])
+    long_bonds = model.get_discount(indices, maturity)
+    short_growth = 1.0 / short_bonds
+    long_growth = long_bonds[1:] / long_bonds[:-1]
+    portfolio_growth = (
+        long_growth * (1.0 - short_proportion) + short_growth * short_proportion
+    )
+    portfolio_growth = np.insert(portfolio_growth, 0, 1.0)
+    portfolio_values = np.cumprod(portfolio_growth) * initial_wealth
+
+    if not show_portfolio:
+        return portfolio_values
+
+    short_values = portfolio_values[:-1] * short_proportion
+    long_values = portfolio_values[:-1] - short_values
+    short_amounts = short_values / short_bonds
+    long_amounts = long_values / long_bonds[:-1]
+
+    portfolios = [
+        Portfolio(
+            bonds=np.array([[time, short_amount], [maturity, long_amount]]),
+        )
+        for time, short_amount, long_amount in zip(
+            times[1:], short_amounts, long_amounts
+        )
+    ]
+
+    return (portfolio_values, portfolios)</code></pre>
+</details>
+<div class="desc"><p>Evaluates a self-financing strategy with short and long bonds.</p>
+<p>After a trade at event time $t_m$, the portfolio contains zero-coupon bonds
+that expire at the next event time $t_{m+1}$ and at the last event time
+$T=t_M$. The proportion of the portfolio wealth invested into
+$D(t_m,t_{m+1})$ equals <code>short_proportion</code>.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>initial_wealth</code></strong> :&ensp;<code>float</code></dt>
+<dd>The initial wealth $V(t_0)$ of the strategy.</dd>
+<dt><strong><code>short_proportion</code></strong> :&ensp;<code>float</code></dt>
+<dd>The proportion of the portfolio wealth
+invested into the short bond that expires at the next event time.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$ of the long bond. This value needs to
+be strictly greater than the last event time $t_M$ in the <code>model</code>.</dd>
+<dt><strong><code>model</code></strong> :&ensp;<code>irm.Model</code></dt>
+<dd>An interest rate model with event times
+$(t_0,\dots,t_{M})$. The last event time is the horizon of the
+investment strategy. The model has 1D path.</dd>
+<dt><strong><code>show_portfolio</code></strong> :&ensp;<code>bool</code></dt>
+<dd>The boolean controlling the output. If <code>True</code>,
+then both wealth and portfolio (family of bonds) evolutions are
+shown. If <code>False</code> (default), then only wealth evolution is shown.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.Array | tuple[ut.Array, list[Portfolio]]</code></dt>
+<dd>
+<p>If <code>show_portfolio =
+False</code>, then the function returns the portfolio values
+$(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+<code>(ntimes,)</code>.</p>
+<p>If <code>show_portfolio = True</code>, then the function also returns a list of
+<code><a title="cfl.interest_rate_portfolio.Portfolio" href="#cfl.interest_rate_portfolio.Portfolio">Portfolio</a></code> classes at times $(t_m)_{m=0,\dots,M-1}$. The
+number of elements in the list equals <code>ntimes-1</code>.</p>
+<p>The element of the list with index $m$ shows the composition of the
+portfolio, that is, the number of zero-coupon bonds <em>between</em> event
+times $t_m$ and $t_{m+1}$.</p>
+</dd>
+</dl></div>
+</dd>
+<dt id="cfl.interest_rate_portfolio.eval_strategy2"><code class="name flex">
+<span>def <span class="ident">eval_strategy2</span></span>(<span>initial_wealth: float,<br>proportions: Array,<br>model: fcpy.cfl.interest_rate_model.Model,<br>show_portfolio: bool = False) ‑> Array | tuple[Array, list[<a title="cfl.interest_rate_portfolio.Portfolio" href="#cfl.interest_rate_portfolio.Portfolio">Portfolio</a>]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_strategy2(
+    initial_wealth: float,
+    proportions: ut.Array,
+    model: irm.Model,
+    show_portfolio: bool = False,
+) -&gt; ut.Array | tuple[ut.Array, list[Portfolio]]:
+    r&#34;&#34;&#34;Evaluates a strategy with fixed proportions in zero-coupon bonds.
+
+    At every event time $t_m$, the proportion of the portfolio wealth invested
+    into zero-coupon bond with maturity $T_k$ equals $\pi_k$.
+
+    Args:
+        initial_wealth (float): The initial wealth $V(t_0)$ of the strategy.
+        proportions (ut.Array): The NumPy array of shape `(n_maturities, 2)`
+            representing the table `(maturities, proportions)`, where
+
+            - `maturities`: the column of maturities $(T_k)$. This vector is
+              strictly increasing and its first element is greater than or equal
+              to the last event time $t_M$ in the `model`.
+            - `proportions`: the column of proportions $(\pi_k)$. At event time
+              $t_m$, the value of the position in bonds for maturity $T_k$ is
+              $$
+                a(t_m,T_k) D(t_m,T_k) = \pi_k V(t_m).
+              $$
+              We have $\sum_k \pi_k = 1$.
+
+        model (irm.Model): An interest rate model with event times
+            $(t_0,\dots,t_{M})$. The model has 1D path.
+        show_portfolio (bool): The boolean controlling the output. If `True`,
+            then both wealth and portfolio (family of bonds) evolutions are
+            shown. If `False` (default), then only wealth evolution is shown.
+
+    Returns:
+        ut.Array | tuple[ut.Array, list[Portfolio]]: If `show_portfolio =
+            False`, then the function returns the portfolio values
+            $(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+            `(ntimes,)`.
+
+            If `show_portfolio = True`, then the function also returns a list of
+                `Portfolio` classes at times $(t_m)_{m=0,\dots,M-1}$. The
+            number of elements in the list equals `ntimes-1`.
+
+            The element of the list with index $m$ shows the composition of the
+            portfolio, that is, the number of zero-coupon bonds *between* event
+            times $t_m$ and $t_{m+1}$.
+
+    &#34;&#34;&#34;
+    ntimes = model.event_times.size
+    indices = np.arange(ntimes).reshape(ntimes, 1)
+    maturities = proportions[:, 0]
+    props = proportions[:, 1]
+
+    assert np.all(np.diff(maturities) &gt; 0)
+    assert maturities[0] &gt;= model.event_times[-1]
+    assert np.isclose(np.sum(props), 1.0)
+    assert initial_wealth &gt; 0
+
+    discounts = model.get_discount(indices, maturities)
+    bond_growth = discounts[1:] / discounts[:-1]
+    portfolio_growth = bond_growth @ props
+    portfolio_vals = initial_wealth * np.cumprod(
+        np.insert(portfolio_growth, 0, 1.0)
+    )
+
+    if not show_portfolio:
+        return portfolio_vals
+
+    bond_amounts = portfolio_vals[:-1, None] * props / discounts[:-1]
+
+    portfolios = [
+        Portfolio(
+            bonds=np.column_stack((maturities, bond_amount)),
+        )
+        for bond_amount in bond_amounts
+    ]
+
+    return (portfolio_vals, portfolios)</code></pre>
+</details>
+<div class="desc"><p>Evaluates a strategy with fixed proportions in zero-coupon bonds.</p>
+<p>At every event time $t_m$, the proportion of the portfolio wealth invested
+into zero-coupon bond with maturity $T_k$ equals $\pi_k$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>initial_wealth</code></strong> :&ensp;<code>float</code></dt>
+<dd>The initial wealth $V(t_0)$ of the strategy.</dd>
+<dt><strong><code>proportions</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>
+<p>The NumPy array of shape <code>(n_maturities, 2)</code>
+representing the table <code>(maturities, proportions)</code>, where</p>
+<ul>
+<li><code>maturities</code>: the column of maturities $(T_k)$. This vector is
+strictly increasing and its first element is greater than or equal
+to the last event time $t_M$ in the <code>model</code>.</li>
+<li><code>proportions</code>: the column of proportions $(\pi_k)$. At event time
+$t_m$, the value of the position in bonds for maturity $T_k$ is
+<span><span class="MathJax_Preview">
+a(t_m,T_k) D(t_m,T_k) = \pi_k V(t_m).
+</span><script type="math/tex; mode=display">
+a(t_m,T_k) D(t_m,T_k) = \pi_k V(t_m).
+</script></span>
+We have $\sum_k \pi_k = 1$.</li>
+</ul>
+</dd>
+<dt><strong><code>model</code></strong> :&ensp;<code>irm.Model</code></dt>
+<dd>An interest rate model with event times
+$(t_0,\dots,t_{M})$. The model has 1D path.</dd>
+<dt><strong><code>show_portfolio</code></strong> :&ensp;<code>bool</code></dt>
+<dd>The boolean controlling the output. If <code>True</code>,
+then both wealth and portfolio (family of bonds) evolutions are
+shown. If <code>False</code> (default), then only wealth evolution is shown.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.Array | tuple[ut.Array, list[Portfolio]]</code></dt>
+<dd>
+<p>If <code>show_portfolio =
+False</code>, then the function returns the portfolio values
+$(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+<code>(ntimes,)</code>.</p>
+<p>If <code>show_portfolio = True</code>, then the function also returns a list of
+<code><a title="cfl.interest_rate_portfolio.Portfolio" href="#cfl.interest_rate_portfolio.Portfolio">Portfolio</a></code> classes at times $(t_m)_{m=0,\dots,M-1}$. The
+number of elements in the list equals <code>ntimes-1</code>.</p>
+<p>The element of the list with index $m$ shows the composition of the
+portfolio, that is, the number of zero-coupon bonds <em>between</em> event
+times $t_m$ and $t_{m+1}$.</p>
+</dd>
+</dl></div>
+</dd>
+<dt id="cfl.interest_rate_portfolio.eval_turnover"><code class="name flex">
+<span>def <span class="ident">eval_turnover</span></span>(<span>strategy: Sequence[<a title="cfl.interest_rate_portfolio.Portfolio" href="#cfl.interest_rate_portfolio.Portfolio">Portfolio</a>],<br>model: fcpy.cfl.interest_rate_model.Model,<br>start: int = 0) ‑> float</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_turnover(
+    strategy: abc.Sequence[Portfolio], model: irm.Model, start: int = 0
+) -&gt; float:
+    r&#34;&#34;&#34;Calculates the total turnover of a trading `strategy`.
+
+    The *turnover* at rebalancing time $t_{m+1}$ is defined as
+    $$
+      \frac{1}{2} \sum_k |a(t_{m+1},T_k) - a(t_m,T_k)| D(t_{m+1}, T_k),
+    $$
+    where the sum is over all bonds held in the strategy before or after the
+    rebalance.
+
+    Args:
+        strategy (abc.Sequence[Portfolio]): A trading strategy as a sequence of
+            `Portfolio` classes. An element of the sequence with index `idx`
+            describes the positions in zero-coupon bonds between model event
+            times having indexes `start+idx` and `start+idx+1`. We should have
+
+            `start + len(strategy) &lt;= model.event_times.size`
+
+        model (irm.Model): An interest rate model. The model has 1D path.
+        start (int): The index of the event time where `strategy` starts. The
+            default is 0, in which case, the strategy starts at the initial
+            time of the `model`.
+
+    Returns:
+        float: The total turnover of the trading `strategy`, that is, the sum of
+            turnovers over all trading times.
+
+    &#34;&#34;&#34;
+    turnovers = [
+        _calc_turnover(prev, curr, start + idx + 1, model)
+        for idx, (prev, curr) in enumerate(itertools.pairwise(strategy))
+    ]
+    return float(np.sum(turnovers, axis=0))</code></pre>
+</details>
+<div class="desc"><p>Calculates the total turnover of a trading <code>strategy</code>.</p>
+<p>The <em>turnover</em> at rebalancing time $t_{m+1}$ is defined as
+<span><span class="MathJax_Preview">
+\frac{1}{2} \sum_k |a(t_{m+1},T_k) - a(t_m,T_k)| D(t_{m+1}, T_k),
+</span><script type="math/tex; mode=display">
+\frac{1}{2} \sum_k |a(t_{m+1},T_k) - a(t_m,T_k)| D(t_{m+1}, T_k),
+</script></span>
+where the sum is over all bonds held in the strategy before or after the
+rebalance.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>strategy</code></strong> :&ensp;<code>abc.Sequence[<a title="cfl.interest_rate_portfolio.Portfolio" href="#cfl.interest_rate_portfolio.Portfolio">Portfolio</a>]</code></dt>
+<dd>
+<p>A trading strategy as a sequence of
+<code><a title="cfl.interest_rate_portfolio.Portfolio" href="#cfl.interest_rate_portfolio.Portfolio">Portfolio</a></code> classes. An element of the sequence with index <code>idx</code>
+describes the positions in zero-coupon bonds between model event
+times having indexes <code>start+idx</code> and <code>start+idx+1</code>. We should have</p>
+<p><code>start + len(strategy) &lt;= model.event_times.size</code></p>
+</dd>
+<dt><strong><code>model</code></strong> :&ensp;<code>irm.Model</code></dt>
+<dd>An interest rate model. The model has 1D path.</dd>
+<dt><strong><code>start</code></strong> :&ensp;<code>int</code></dt>
+<dd>The index of the event time where <code>strategy</code> starts. The
+default is 0, in which case, the strategy starts at the initial
+time of the <code>model</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>float</code></dt>
+<dd>The total turnover of the trading <code>strategy</code>, that is, the sum of
+turnovers over all trading times.</dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="cfl.interest_rate_portfolio.Portfolio"><code class="flex name class">
+<span>class <span class="ident">Portfolio</span></span>
+<span>(</span><span>bonds: Array)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class Portfolio:
+    &#34;&#34;&#34;Portfolio of zero coupon bonds.&#34;&#34;&#34;
+
+    bonds: ut.Array
+    &#34;&#34;&#34;A 2D NumPy array of shape (n_bonds,2) describing the position
+    (maturity,quantity) in zero-coupon bonds. The column of maturities
+    `bonds[:,0]` is strictly increasing.&#34;&#34;&#34;
+
+    def eval_bonds(self, idx_event_time: int, model: irm.Model) -&gt; float:
+        r&#34;&#34;&#34;Evaluates the value of the zero-coupon bonds.
+
+        The computations are done at the event time with index `idx_event_time`
+        in the framework of `model` having 1D path.
+
+        Args:
+            idx_event_time (int): The index of event time in `model`. The
+                corresponding event time `model.event_times[idx_event_time]`
+                needs to be smaller than or equal to every maturity in `bonds`.
+            model (irm.Model): The interest rate model having a 1D path.
+
+        Returns:
+            float: The value of `bonds`.
+
+        &#34;&#34;&#34;
+        if self.bonds.size == 0:
+            return 0.0
+        maturities, amounts = self.bonds[:, 0], self.bonds[:, 1]
+        event_time = model.event_times[idx_event_time]
+
+        assert maturities[0] &gt;= event_time
+        assert np.all(np.diff(maturities) &gt; 0)
+
+        return float(model.get_discount(idx_event_time, maturities) @ amounts)</code></pre>
+</details>
+<div class="desc"><p>Portfolio of zero coupon bonds.</p></div>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.interest_rate_portfolio.Portfolio.bonds"><code class="name">var <span class="ident">bonds</span> : Array</code></dt>
+<dd>
+<div class="desc"><p>A 2D NumPy array of shape (n_bonds,2) describing the position
+(maturity,quantity) in zero-coupon bonds. The column of maturities
+<code>bonds[:,0]</code> is strictly increasing.</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="cfl.interest_rate_portfolio.Portfolio.eval_bonds"><code class="name flex">
+<span>def <span class="ident">eval_bonds</span></span>(<span>self, idx_event_time: int, model: fcpy.cfl.interest_rate_model.Model) ‑> float</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_bonds(self, idx_event_time: int, model: irm.Model) -&gt; float:
+    r&#34;&#34;&#34;Evaluates the value of the zero-coupon bonds.
+
+    The computations are done at the event time with index `idx_event_time`
+    in the framework of `model` having 1D path.
+
+    Args:
+        idx_event_time (int): The index of event time in `model`. The
+            corresponding event time `model.event_times[idx_event_time]`
+            needs to be smaller than or equal to every maturity in `bonds`.
+        model (irm.Model): The interest rate model having a 1D path.
+
+    Returns:
+        float: The value of `bonds`.
+
+    &#34;&#34;&#34;
+    if self.bonds.size == 0:
+        return 0.0
+    maturities, amounts = self.bonds[:, 0], self.bonds[:, 1]
+    event_time = model.event_times[idx_event_time]
+
+    assert maturities[0] &gt;= event_time
+    assert np.all(np.diff(maturities) &gt; 0)
+
+    return float(model.get_discount(idx_event_time, maturities) @ amounts)</code></pre>
+</details>
+<div class="desc"><p>Evaluates the value of the zero-coupon bonds.</p>
+<p>The computations are done at the event time with index <code>idx_event_time</code>
+in the framework of <code>model</code> having 1D path.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>idx_event_time</code></strong> :&ensp;<code>int</code></dt>
+<dd>The index of event time in <code>model</code>. The
+corresponding event time <code>model.event_times[idx_event_time]</code>
+needs to be smaller than or equal to every maturity in <code>bonds</code>.</dd>
+<dt><strong><code>model</code></strong> :&ensp;<code>irm.Model</code></dt>
+<dd>The interest rate model having a 1D path.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>float</code></dt>
+<dd>The value of <code>bonds</code>.</dd>
+</dl></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="cfl" href="index.html">cfl</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="cfl.interest_rate_portfolio.eval_strategy1" href="#cfl.interest_rate_portfolio.eval_strategy1">eval_strategy1</a></code></li>
+<li><code><a title="cfl.interest_rate_portfolio.eval_strategy2" href="#cfl.interest_rate_portfolio.eval_strategy2">eval_strategy2</a></code></li>
+<li><code><a title="cfl.interest_rate_portfolio.eval_turnover" href="#cfl.interest_rate_portfolio.eval_turnover">eval_turnover</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="cfl.interest_rate_portfolio.Portfolio" href="#cfl.interest_rate_portfolio.Portfolio">Portfolio</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.interest_rate_portfolio.Portfolio.bonds" href="#cfl.interest_rate_portfolio.Portfolio.bonds">bonds</a></code></li>
+<li><code><a title="cfl.interest_rate_portfolio.Portfolio.eval_bonds" href="#cfl.interest_rate_portfolio.Portfolio.eval_bonds">eval_bonds</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

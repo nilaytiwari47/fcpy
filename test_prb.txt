@@ -1,0 +1,1264 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.12, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/nilaytiwari/fcpy/fcpy
+configfile: pytest.ini
+plugins: regressions-2.10.0, datadir-1.8.0, cov-7.0.0
+collected 110 items
+
+tests/test_prb/test_asset_options.py ..FFFFFFFFFFFFFFFFFFFF..            [ 21%]
+tests/test_prb/test_asset_portfolio.py ....FFFFFFFFFF..                  [ 36%]
+tests/test_prb/test_bachelier_model.py .F..F..F.                         [ 44%]
+tests/test_prb/test_brownian_drift_ou_generator.py .FF.                  [ 48%]
+tests/test_prb/test_data_functions.py FFFFF.                             [ 53%]
+tests/test_prb/test_exp_brownian_drift_generator.py .FFF.                [ 58%]
+tests/test_prb/test_exp_brownian_generator.py .FFF.                      [ 62%]
+tests/test_prb/test_interest_rate_options.py ..FFFFFFFFFFFFFFFFFFFFFFFF. [ 87%]
+.                                                                        [ 88%]
+tests/test_prb/test_kalman_filter.py F.                                  [ 90%]
+tests/test_prb/test_multi_ou_generator.py .FF.                           [ 93%]
+tests/test_prb/test_poisson_generator.py .FFF.                           [ 98%]
+tests/test_prb/test_stats.py F.                                          [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_gen_asian_call[determ] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102cfda90>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_asian_call(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_asian_call(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:717: TypeError
+__________________________ test_gen_asian_call[black] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102d98c30>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_asian_call(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_asian_call(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:717: TypeError
+____________________________ test_gen_boost[determ] ____________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102d99220>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_boost(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_boost(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:725: TypeError
+____________________________ test_gen_boost[black] _____________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102da67b0>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_boost(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_boost(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:725: TypeError
+________________________ test_gen_capped_clique[determ] ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x1029cb570>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_capped_clique(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_capped_clique(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:733: TypeError
+________________________ test_gen_capped_clique[black] _________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x1029cbac0>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_capped_clique(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_capped_clique(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:733: TypeError
+_________________ test_gen_down_range_rebate_maturity[determ] __________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102d6e150>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_down_range_rebate_maturity(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_down_range_rebate_maturity(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:741: TypeError
+__________________ test_gen_down_range_rebate_maturity[black] __________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102d6db50>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_down_range_rebate_maturity(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_down_range_rebate_maturity(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:741: TypeError
+_______________________ test_gen_down_up_rebate[determ] ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102de18b0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_down_up_rebate(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_down_up_rebate(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:749: TypeError
+________________________ test_gen_down_up_rebate[black] ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102de1220>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_down_up_rebate(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_down_up_rebate(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:749: TypeError
+_______________________ test_gen_forward_average[determ] _______________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e61fd0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_forward_average(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_forward_average(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:757: TypeError
+_______________________ test_gen_forward_average[black] ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e611d0>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_forward_average(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_forward_average(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:757: TypeError
+_____________________________ test_gen_put[determ] _____________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102defa00>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_put(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_put(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:765: TypeError
+_____________________________ test_gen_put[black] ______________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e06210>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_put(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_put(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:765: TypeError
+__________________________ test_gen_straddle[determ] ___________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e06750>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_straddle(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_straddle(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:773: TypeError
+___________________________ test_gen_straddle[black] ___________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e545d0>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_straddle(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_straddle(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:773: TypeError
+_________________________ test_gen_up_down_out[determ] _________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e54c00>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_up_down_out(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_up_down_out(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:781: TypeError
+_________________________ test_gen_up_down_out[black] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e34f50>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_up_down_out(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_up_down_out(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:781: TypeError
+________________________ test_gen_variance_call[determ] ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e356d0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_variance_call(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_variance_call(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:789: TypeError
+________________________ test_gen_variance_call[black] _________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102db9fd0>
+model_name = 'black'
+
+    @parametrize_models
+    def test_gen_variance_call(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_variance_call(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_asset_options.py:789: TypeError
+_________________________ test_eval_strategy1[determ] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102d9fa50>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_eval_strategy1(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_eval_strategy1(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:548: TypeError
+__________________________ test_eval_strategy1[black] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e099d0>
+model_name = 'black'
+
+    @parametrize_models
+    def test_eval_strategy1(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_eval_strategy1(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:548: TypeError
+_________________________ test_eval_strategy2[determ] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e0a6d0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_eval_strategy2(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_eval_strategy2(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:556: TypeError
+__________________________ test_eval_strategy2[black] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e09bd0>
+model_name = 'black'
+
+    @parametrize_models
+    def test_eval_strategy2(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_eval_strategy2(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:556: TypeError
+____________________ test_myopic_1f_eval_strategy1[determ] _____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e0b8d0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_myopic_1f_eval_strategy1(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_myopic_1f_eval_strategy1(params)
+>       ndarrays_regression.check(
+            results[0],
+            tolerances=results[1],
+        )
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:564: TypeError
+_____________________ test_myopic_1f_eval_strategy1[black] _____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e0aad0>
+model_name = 'black'
+
+    @parametrize_models
+    def test_myopic_1f_eval_strategy1(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_myopic_1f_eval_strategy1(params)
+>       ndarrays_regression.check(
+            results[0],
+            tolerances=results[1],
+        )
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:564: TypeError
+____________________ test_myopic_1f_eval_strategy2[determ] _____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103440bd0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_myopic_1f_eval_strategy2(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_myopic_1f_eval_strategy2(params)
+>       ndarrays_regression.check(
+            results[0],
+            tolerances=results[1],
+        )
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:575: TypeError
+_____________________ test_myopic_1f_eval_strategy2[black] _____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103441750>
+model_name = 'black'
+
+    @parametrize_models
+    def test_myopic_1f_eval_strategy2(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_myopic_1f_eval_strategy2(params)
+>       ndarrays_regression.check(
+            results[0],
+            tolerances=results[1],
+        )
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:575: TypeError
+__________________________ test_eval_turnover[determ] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x1034424d0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_eval_turnover(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_eval_turnover(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:586: TypeError
+__________________________ test_eval_turnover[black] ___________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103442c50>
+model_name = 'black'
+
+    @parametrize_models
+    def test_eval_turnover(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_eval_turnover(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_asset_portfolio.py:586: TypeError
+_______________________ test_make_generator[determ_mpr] ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103442e50>
+parameters = _ParametersForTest(initial_time=0.25, spot=array([ 90. ,  92.5,  95. ,  97.5, 100. , 102.5, 105. , 107.5, 110. ]), int...375, 4.   , 4.625, 5.25 ]), output_title='spot prices at event times', model_name='determ_mpr', atol=1e-05, rtol=1e-06)
+
+    def test_make_generator(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_generator(parameters)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_bachelier_model.py:317: TypeError
+________________________ test_make_generator[generator] ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103441c50>
+parameters = _ParametersForTest(initial_time=0.25, spot=array([ 90. ,  92.5,  95. ,  97.5, 100. , 102.5, 105. , 107.5, 110. ]), int....375, 4.   , 4.625, 5.25 ]), output_title='spot prices at event times', model_name='generator', atol=1e-05, rtol=1e-06)
+
+    def test_make_generator(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_generator(parameters)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_bachelier_model.py:317: TypeError
+___________________________ test_make_generator[rn] ____________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103443ed0>
+parameters = _ParametersForTest(initial_time=0.25, spot=array([ 90. ,  92.5,  95. ,  97.5, 100. , 102.5, 105. , 107.5, 110. ]), int....75 , 3.375, 4.   , 4.625, 5.25 ]), output_title='spot prices at event times', model_name='rn', atol=1e-05, rtol=1e-06)
+
+    def test_make_generator(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_generator(parameters)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_bachelier_model.py:317: TypeError
+_________________________________ test_make_cf _________________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103441f50>
+parameters = _ParametersForTest(params=Parameters(initial_value=0.5, drift_params=Parameters(initial_time=1.5, initial_value=0.1, r...-0.6333],
+       [ 1.5778,  1.3556, -0.7889],
+       [ 1.7889,  1.5778, -0.9444],
+       [ 2.    ,  1.8   , -1.1   ]]))
+
+    def test_make_cf(
+        ndarrays_regression,
+        parameters,
+    ):
+        """Run pytest-regressions."""
+        results = _check_make_cf(parameters)
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_brownian_drift_ou_generator.py:171: TypeError
+_____________________________ test_make_generator ______________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103443250>
+parameters = _ParametersForTest(params=Parameters(initial_value=0.5, drift_params=Parameters(initial_time=1.5, initial_value=0.1, r...-0.6333],
+       [ 1.5778,  1.3556, -0.7889],
+       [ 1.7889,  1.5778, -0.9444],
+       [ 2.    ,  1.8   , -1.1   ]]))
+
+    def test_make_generator(
+        ndarrays_regression,
+        parameters,
+    ):
+        """Run pytest-regressions."""
+        results = _check_make_generator(parameters)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_brownian_drift_ou_generator.py:180: TypeError
+_____________________ test_make_average_ou_drift_function ______________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103441950>
+
+    def test_make_average_ou_drift_function(ndarrays_regression):
+        """Run pytest-regressions."""
+        results = _check_make_average_ou_drift_function()
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'average drifts' with type 'object' was given.
+
+tests/test_prb/test_data_functions.py:198: TypeError
+_______________________ test_make_multi_ou_mean_function _______________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103443750>
+
+    def test_make_multi_ou_mean_function(ndarrays_regression):
+        """Run pytest-regressions."""
+        results = _check_make_multi_ou_mean_function()
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'mean values' with type 'object' was given.
+
+tests/test_prb/test_data_functions.py:204: TypeError
+_______________________ test_make_multi_ou_var_function ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102db2ad0>
+
+    def test_make_multi_ou_var_function(ndarrays_regression):
+        """Run pytest-regressions."""
+        results = _check_make_multi_ou_var_function()
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'covariances' with type 'object' was given.
+
+tests/test_prb/test_data_functions.py:210: TypeError
+__________________________ test_make_ou_mean_function __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102d29b50>
+
+    def test_make_ou_mean_function(ndarrays_regression):
+        """Run pytest-regressions."""
+        results = _check_make_ou_mean_function()
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'mean values' with type 'object' was given.
+
+tests/test_prb/test_data_functions.py:216: TypeError
+__________________________ test_make_ou_var_function ___________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x1034403d0>
+
+    def test_make_ou_var_function(ndarrays_regression):
+        """Run pytest-regressions."""
+        results = _check_make_ou_var_function()
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'variances' with type 'object' was given.
+
+tests/test_prb/test_data_functions.py:222: TypeError
+_______________________________ test_make_cf_log _______________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103443250>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=np.float64(1.6487212707001282), average_variance_....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_cf_log(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_cf_log(
+            parameters.params, parameters.times, parameters.powers
+        )
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_exp_brownian_drift_generator.py:233: TypeError
+_____________________________ test_make_generator ______________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e0a2d0>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=np.float64(1.6487212707001282), average_variance_....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_generator(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_generator(
+            parameters.params, parameters.times, parameters.powers
+        )
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_exp_brownian_drift_generator.py:241: TypeError
+_________________________ test_make_bridges_generator __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103478650>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=np.float64(1.6487212707001282), average_variance_....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_bridges_generator(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_bridges_generator(
+            parameters.params, parameters.times, parameters.powers
+        )
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_exp_brownian_drift_generator.py:249: TypeError
+_______________________________ test_make_cf_log _______________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103478750>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=np.float64(1.6487212707001282), average_variance_....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_cf_log(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_cf_log(
+            parameters.params, parameters.times, parameters.powers
+        )
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_exp_brownian_generator.py:230: TypeError
+_____________________________ test_make_generator ______________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103478e50>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=np.float64(1.6487212707001282), average_variance_....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_generator(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_generator(
+            parameters.params, parameters.times, parameters.powers
+        )
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_exp_brownian_generator.py:238: TypeError
+_________________________ test_make_bridges_generator __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x1034796d0>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=np.float64(1.6487212707001282), average_variance_....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_bridges_generator(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_bridges_generator(
+            parameters.params, parameters.times, parameters.powers
+        )
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_exp_brownian_generator.py:246: TypeError
+______________________ test_gen_call_average_rate[determ] ______________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103479d50>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_call_average_rate(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_call_average_rate(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:922: TypeError
+____________________ test_gen_call_average_rate[hull_white] ____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103441250>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_call_average_rate(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_call_average_rate(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:922: TypeError
+_________________________ test_gen_cap_arrears[determ] _________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103441ed0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_cap_arrears(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_cap_arrears(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:930: TypeError
+_______________________ test_gen_cap_arrears[hull_white] _______________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x1034433d0>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_cap_arrears(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_cap_arrears(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:930: TypeError
+__________________________ test_gen_cash_flow[determ] __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x1034796d0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_cash_flow(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_cash_flow(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:938: TypeError
+________________________ test_gen_cash_flow[hull_white] ________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347a6d0>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_cash_flow(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_cash_flow(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:938: TypeError
+______________ test_gen_deferred_start_average_rate_swap[determ] _______________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347a750>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_deferred_start_average_rate_swap(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_deferred_start_average_rate_swap(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:946: TypeError
+____________ test_gen_deferred_start_average_rate_swap[hull_white] _____________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102d72ad0>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_deferred_start_average_rate_swap(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_deferred_start_average_rate_swap(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:946: TypeError
+______________________ test_gen_forward_start_cap[determ] ______________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347b350>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_forward_start_cap(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_forward_start_cap(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:954: TypeError
+____________________ test_gen_forward_start_cap[hull_white] ____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e0bad0>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_forward_start_cap(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_forward_start_cap(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:954: TypeError
+___________________ test_gen_forward_start_swaption[determ] ____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103441f50>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_forward_start_swaption(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_forward_start_swaption(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:962: TypeError
+_________________ test_gen_forward_start_swaption[hull_white] __________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103479ad0>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_forward_start_swaption(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_forward_start_swaption(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:962: TypeError
+________________________ test_gen_futures_rate[determ] _________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347b650>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_futures_rate(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_futures_rate(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:970: TypeError
+______________________ test_gen_futures_rate[hull_white] _______________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347bf50>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_futures_rate(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_futures_rate(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:970: TypeError
+____________________ test_gen_index_amortizing_swap[determ] ____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103442550>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_index_amortizing_swap(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_index_amortizing_swap(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:978: TypeError
+__________________ test_gen_index_amortizing_swap[hull_white] __________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103441050>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_index_amortizing_swap(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_index_amortizing_swap(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:978: TypeError
+____________________ test_gen_put_on_float_account[determ] _____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103443c50>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_put_on_float_account(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_put_on_float_account(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:986: TypeError
+__________________ test_gen_put_on_float_account[hull_white] ___________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103442fd0>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_put_on_float_account(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_put_on_float_account(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:986: TypeError
+______________________ test_gen_swap_average_rate[determ] ______________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103443ed0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_swap_average_rate(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_swap_average_rate(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:994: TypeError
+____________________ test_gen_swap_average_rate[hull_white] ____________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103479650>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_swap_average_rate(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_swap_average_rate(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:994: TypeError
+__________________________ test_gen_swaption[determ] ___________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347aa50>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_swaption(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_swaption(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:1002: TypeError
+________________________ test_gen_swaption[hull_white] _________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347a750>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_swaption(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_swaption(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:1002: TypeError
+______________ test_gen_target_redemption_inverse_floater[determ] ______________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e0a8d0>
+model_name = 'determ'
+
+    @parametrize_models
+    def test_gen_target_redemption_inverse_floater(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_target_redemption_inverse_floater(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:1010: TypeError
+____________ test_gen_target_redemption_inverse_floater[hull_white] ____________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103440150>
+model_name = 'hull_white'
+
+    @parametrize_models
+    def test_gen_target_redemption_inverse_floater(ndarrays_regression, model_name):
+        """Run pytest-regressions."""
+        params = _get_parameters(model_name)
+        results = _check_gen_target_redemption_inverse_floater(params)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'number of paths' with type 'object' was given.
+
+tests/test_prb/test_interest_rate_options.py:1010: TypeError
+_________________________ test_make_kalman_stationary __________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x103440f50>
+
+    def test_make_kalman_stationary(ndarrays_regression):
+        """Run pytest-regressions."""
+        results = _check_make_kalman_stationary()
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'filter error (std)' with type 'object' was given.
+
+tests/test_prb/test_kalman_filter.py:66: TypeError
+_________________________________ test_make_cf _________________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x102e0a0d0>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_values=array([ 0.5, -0.2,  0.1,  0.7]), rates=array([0.... 1.3556, -0.7889,  0.6111],
+       [ 1.7889,  1.5778, -0.9444,  0.7556],
+       [ 2.    ,  1.8   , -1.1   ,  0.9   ]]))
+
+    def test_make_cf(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_cf(parameters)
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_multi_ou_generator.py:168: TypeError
+_____________________________ test_make_generator ______________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x1034789d0>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_values=array([ 0.5, -0.2,  0.1,  0.7]), rates=array([0.... 1.3556, -0.7889,  0.6111],
+       [ 1.7889,  1.5778, -0.9444,  0.7556],
+       [ 2.    ,  1.8   , -1.1   ,  0.9   ]]))
+
+    def test_make_generator(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_generator(parameters)
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_multi_ou_generator.py:174: TypeError
+_________________________________ test_make_cf _________________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347ba50>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=1, average_rate_function=<function _get_parameter....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_cf(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_cf(
+            parameters.params,
+            parameters.times,
+            parameters.powers,
+        )
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_poisson_generator.py:209: TypeError
+______________________________ test_make_factory _______________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10347b550>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=1, average_rate_function=<function _get_parameter....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_factory(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_factory(
+            parameters.params,
+            parameters.times,
+            parameters.powers,
+        )
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_poisson_generator.py:219: TypeError
+__________________________ test_make_bridges_factory ___________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10354d3d0>
+parameters = _ParametersForTest(params=Parameters(initial_time=1.5, initial_value=1, average_rate_function=<function _get_parameter....3889, 2.5   ]), powers=array([0.1   , 0.3111, 0.5222, 0.7333, 0.9444, 1.1556, 1.3667, 1.5778,
+       1.7889, 2.    ]))
+
+    def test_make_bridges_factory(ndarrays_regression, parameters):
+        """Run pytest-regressions."""
+        results = _check_make_bridges_factory(
+            parameters.params,
+            parameters.times,
+            parameters.powers,
+        )
+>       ndarrays_regression.check(results[0], tolerances=results[1])
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'result' with type 'object' was given.
+
+tests/test_prb/test_poisson_generator.py:229: TypeError
+____________________________ test_eval_max_drawdown ____________________________
+
+ndarrays_regression = <pytest_regressions.ndarrays_regression.NDArraysRegressionFixture object at 0x10354ee50>
+
+    def test_eval_max_drawdown(ndarrays_regression):
+        """Run pytest-regressions."""
+        results = _check_eval_max_drawdown()
+>       ndarrays_regression.check(results)
+E       TypeError: Only numeric or unicode data is supported on ndarrays_regression fixture.
+E       Array 'maximal drawdown' with type 'object' was given.
+
+tests/test_prb/test_stats.py:51: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_prb/test_asset_options.py::test_gen_asian_call[determ] - Ty...
+FAILED tests/test_prb/test_asset_options.py::test_gen_asian_call[black] - Typ...
+FAILED tests/test_prb/test_asset_options.py::test_gen_boost[determ] - TypeErr...
+FAILED tests/test_prb/test_asset_options.py::test_gen_boost[black] - TypeErro...
+FAILED tests/test_prb/test_asset_options.py::test_gen_capped_clique[determ]
+FAILED tests/test_prb/test_asset_options.py::test_gen_capped_clique[black] - ...
+FAILED tests/test_prb/test_asset_options.py::test_gen_down_range_rebate_maturity[determ]
+FAILED tests/test_prb/test_asset_options.py::test_gen_down_range_rebate_maturity[black]
+FAILED tests/test_prb/test_asset_options.py::test_gen_down_up_rebate[determ]
+FAILED tests/test_prb/test_asset_options.py::test_gen_down_up_rebate[black]
+FAILED tests/test_prb/test_asset_options.py::test_gen_forward_average[determ]
+FAILED tests/test_prb/test_asset_options.py::test_gen_forward_average[black]
+FAILED tests/test_prb/test_asset_options.py::test_gen_put[determ] - TypeError...
+FAILED tests/test_prb/test_asset_options.py::test_gen_put[black] - TypeError:...
+FAILED tests/test_prb/test_asset_options.py::test_gen_straddle[determ] - Type...
+FAILED tests/test_prb/test_asset_options.py::test_gen_straddle[black] - TypeE...
+FAILED tests/test_prb/test_asset_options.py::test_gen_up_down_out[determ] - T...
+FAILED tests/test_prb/test_asset_options.py::test_gen_up_down_out[black] - Ty...
+FAILED tests/test_prb/test_asset_options.py::test_gen_variance_call[determ]
+FAILED tests/test_prb/test_asset_options.py::test_gen_variance_call[black] - ...
+FAILED tests/test_prb/test_asset_portfolio.py::test_eval_strategy1[determ] - ...
+FAILED tests/test_prb/test_asset_portfolio.py::test_eval_strategy1[black] - T...
+FAILED tests/test_prb/test_asset_portfolio.py::test_eval_strategy2[determ] - ...
+FAILED tests/test_prb/test_asset_portfolio.py::test_eval_strategy2[black] - T...
+FAILED tests/test_prb/test_asset_portfolio.py::test_myopic_1f_eval_strategy1[determ]
+FAILED tests/test_prb/test_asset_portfolio.py::test_myopic_1f_eval_strategy1[black]
+FAILED tests/test_prb/test_asset_portfolio.py::test_myopic_1f_eval_strategy2[determ]
+FAILED tests/test_prb/test_asset_portfolio.py::test_myopic_1f_eval_strategy2[black]
+FAILED tests/test_prb/test_asset_portfolio.py::test_eval_turnover[determ] - T...
+FAILED tests/test_prb/test_asset_portfolio.py::test_eval_turnover[black] - Ty...
+FAILED tests/test_prb/test_bachelier_model.py::test_make_generator[determ_mpr]
+FAILED tests/test_prb/test_bachelier_model.py::test_make_generator[generator]
+FAILED tests/test_prb/test_bachelier_model.py::test_make_generator[rn] - Type...
+FAILED tests/test_prb/test_brownian_drift_ou_generator.py::test_make_cf - Typ...
+FAILED tests/test_prb/test_brownian_drift_ou_generator.py::test_make_generator
+FAILED tests/test_prb/test_data_functions.py::test_make_average_ou_drift_function
+FAILED tests/test_prb/test_data_functions.py::test_make_multi_ou_mean_function
+FAILED tests/test_prb/test_data_functions.py::test_make_multi_ou_var_function
+FAILED tests/test_prb/test_data_functions.py::test_make_ou_mean_function - Ty...
+FAILED tests/test_prb/test_data_functions.py::test_make_ou_var_function - Typ...
+FAILED tests/test_prb/test_exp_brownian_drift_generator.py::test_make_cf_log
+FAILED tests/test_prb/test_exp_brownian_drift_generator.py::test_make_generator
+FAILED tests/test_prb/test_exp_brownian_drift_generator.py::test_make_bridges_generator
+FAILED tests/test_prb/test_exp_brownian_generator.py::test_make_cf_log - Type...
+FAILED tests/test_prb/test_exp_brownian_generator.py::test_make_generator - T...
+FAILED tests/test_prb/test_exp_brownian_generator.py::test_make_bridges_generator
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_call_average_rate[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_call_average_rate[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_cap_arrears[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_cap_arrears[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_cash_flow[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_cash_flow[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_deferred_start_average_rate_swap[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_deferred_start_average_rate_swap[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_forward_start_cap[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_forward_start_cap[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_forward_start_swaption[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_forward_start_swaption[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_futures_rate[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_futures_rate[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_index_amortizing_swap[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_index_amortizing_swap[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_put_on_float_account[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_put_on_float_account[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_swap_average_rate[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_swap_average_rate[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_swaption[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_swaption[hull_white]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_target_redemption_inverse_floater[determ]
+FAILED tests/test_prb/test_interest_rate_options.py::test_gen_target_redemption_inverse_floater[hull_white]
+FAILED tests/test_prb/test_kalman_filter.py::test_make_kalman_stationary - Ty...
+FAILED tests/test_prb/test_multi_ou_generator.py::test_make_cf - TypeError: O...
+FAILED tests/test_prb/test_multi_ou_generator.py::test_make_generator - TypeE...
+FAILED tests/test_prb/test_poisson_generator.py::test_make_cf - TypeError: On...
+FAILED tests/test_prb/test_poisson_generator.py::test_make_factory - TypeErro...
+FAILED tests/test_prb/test_poisson_generator.py::test_make_bridges_factory - ...
+FAILED tests/test_prb/test_stats.py::test_eval_max_drawdown - TypeError: Only...
+======================== 77 failed, 33 passed in 0.38s =========================

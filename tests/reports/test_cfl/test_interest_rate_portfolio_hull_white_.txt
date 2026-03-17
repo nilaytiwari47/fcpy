@@ -1,0 +1,171 @@
+Report on test_interest_rate_portfolio_hull_white_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.148610
+
+test_interest_rate_portfolio_hull_white_, 7 points out of 7
+
+parameters, 0 points out of 0
+portfolio_eval_bonds, 1 points out of 1
+eval_strategy1, 2 points out of 2
+eval_strategy2, 2 points out of 2
+eval_turnover, 2 points out of 2
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+interest rate: 0.05
+mean reversion: 0.05
+volatility: 0.02
+market price of risk: 0.1
+seed: 2026
+
+
+portfolio_eval_bonds, 1 points out of 1
+
+event times:
+┌                                    ┐
+│ 0.25  1.25  2.25  3.25  4.25  5.25 │
+└                                    ┘
+index of event time: 3
+event time: 3.25
+bonds:
+┌              ┐
+│ 3.25  78.43  │
+│ 3.5   99.22  │
+│ 3.75  60.62  │
+│  4    -14.25 │
+│ 4.25  -80.6  │
+│ 4.5   -98.71 │
+└              ┘
+value: 52.3605
+
+
+eval_strategy1, 2 points out of 2
+
+event times:
+┌                                    ┐
+│ 0.25  1.25  2.25  3.25  4.25  5.25 │
+└                                    ┘
+initial wealth: 100
+short proportion: 0.5
+maturity: 5.35
+Portfolio values if `show_portfolio = False`:
+┌                                      ┐
+│ 100  105  110.4  116.3  122.4  128.4 │
+└                                      ┘
+Portfolio values if `show_portfolio = True`:
+┌                                      ┐
+│ 100  105  110.4  116.3  122.4  128.4 │
+└                                      ┘
+Portfolio composition:
+┌             ┐
+│ 1.25  52.56 │
+│ 5.35  64.52 │
+└             ┘
+┌             ┐
+│ 2.25  55.22 │
+│ 5.35  64.63 │
+└             ┘
+┌             ┐
+│ 3.25  58.09 │
+│ 5.35  64.63 │
+└             ┘
+┌             ┐
+│ 4.25  61.12 │
+│ 5.35  64.55 │
+└             ┘
+┌             ┐
+│ 5.25  64.18 │
+│ 5.35  64.49 │
+└             ┘
+Is self-financing?: True
+
+
+eval_strategy2, 2 points out of 2
+
+event times:
+┌                                    ┐
+│ 0.25  1.25  2.25  3.25  4.25  5.25 │
+└                                    ┘
+initial wealth: 100
+maturities and proportions:
+┌           ┐
+│ 5.35  0.1 │
+│ 5.45  0.2 │
+│ 5.55  0.3 │
+│ 5.65  0.4 │
+└           ┘
+Portfolio values if `show_portfolio = False`:
+┌                                        ┐
+│ 100  104.8  110.2  116.3  122.5  128.4 │
+└                                        ┘
+Portfolio values if `show_portfolio = True`:
+┌                                        ┐
+│ 100  104.8  110.2  116.3  122.5  128.4 │
+└                                        ┘
+Portfolio composition:
+┌             ┐
+│ 5.35  12.9  │
+│ 5.45  25.94 │
+│ 5.55  39.1  │
+│ 5.65  52.4  │
+└             ┘
+┌             ┐
+│ 5.35  12.9  │
+│ 5.45  25.94 │
+│ 5.55  39.1  │
+│ 5.65  52.4  │
+└             ┘
+┌             ┐
+│ 5.35  12.9  │
+│ 5.45  25.94 │
+│ 5.55  39.1  │
+│ 5.65  52.4  │
+└             ┘
+┌             ┐
+│ 5.35  12.91 │
+│ 5.45  25.94 │
+│ 5.55  39.1  │
+│ 5.65  52.4  │
+└             ┘
+┌             ┐
+│ 5.35  12.91 │
+│ 5.45  25.94 │
+│ 5.55  39.1  │
+│ 5.65  52.39 │
+└             ┘
+Is self-financing?: True
+
+
+eval_turnover, 2 points out of 2
+
+event times:
+┌                                    ┐
+│ 0.25  1.25  2.25  3.25  4.25  5.25 │
+└                                    ┘
+wealth evolution:
+┌                                        ┐
+│ 100  105.1  110.6  116.4  122.3  128.3 │
+└                                        ┘
+strategy:
+┌             ┐
+│ 1.25  105.1 │
+└             ┘
+┌             ┐
+│ 2.25  110.6 │
+└             ┘
+┌             ┐
+│ 3.25  116.4 │
+└             ┘
+┌             ┐
+│ 4.25  122.3 │
+└             ┘
+┌             ┐
+│ 5.25  128.3 │
+└             ┘
+Is self-financing?: True
+turnover: 454.4271
+
+

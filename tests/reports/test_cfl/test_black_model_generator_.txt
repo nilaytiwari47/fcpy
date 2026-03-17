@@ -1,0 +1,46 @@
+Report on test_black_model_generator_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.147640
+
+test_black_model_generator_, 3 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 3 points out of 3
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+spot prices:
+┌                                                 ┐
+│ 90  92.5  95  97.5  100  102.5  105  107.5  110 │
+└                                                 ┘
+carry rate: 0.02
+interest rate: 0.07
+mean reversion: 0.05
+volatility: 0.1
+seed: 2026
+market price of risk: 0.1
+
+
+make_generator, 3 points out of 3
+
+event times:
+┌                                                      ┐
+│ 0.25  0.875  1.5  2.125  2.75  3.375  4  4.625  5.25 │
+└                                                      ┘
+spot prices at event times:
+┌                                                               ┐
+│  90    92.5    95    97.5    100   102.5   105   107.5   110  │
+│ 92.43   95    97.56  100.1  102.7  105.3  107.8  110.4   113  │
+│ 91.75  94.3   96.85  99.4   101.9  104.5   107   109.6  112.1 │
+│ 95.48  98.14  100.8  103.4  106.1  108.7  111.4  114.1  116.7 │
+│ 91.49  94.03  96.57  99.11  101.7  104.2  106.7  109.3  111.8 │
+│ 90.57  93.08  95.6   98.11  100.6  103.1  105.7  108.2  110.7 │
+│ 90.93  93.45  95.98  98.51   101   103.6  106.1  108.6  111.1 │
+│ 78.09  80.26  82.43  84.6   86.77  88.93  91.1   93.27  95.44 │
+│ 87.1   89.52  91.94  94.36  96.78  99.2   101.6   104   106.5 │
+└                                                               ┘
+
+

@@ -1,0 +1,106 @@
+Report on test_data_functions
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.195812
+
+test_data_functions, 0 points out of 12
+
+make_average_ou_drift_function, 0 points out of 2
+make_multi_ou_mean_function, 0 points out of 3
+make_multi_ou_var_function, 0 points out of 3
+make_ou_mean_function, 0 points out of 2
+make_ou_var_function, 0 points out of 2
+
+
+make_average_ou_drift_function, 0 points out of 2
+
+initial time: 0.25
+initial value: 0.16
+level: 0.3
+mean reversion rates:
+┌                             ┐
+│ 0  1e-08  0.0001  0.1  1  2 │
+└                             ┘
+times:
+┌                                                                     ┐
+│ 0.25  0.8056  1.361  1.917  2.472  3.028  3.583  4.139  4.694  5.25 │
+└                                                                     ┘
+average drifts: None
+
+
+make_multi_ou_mean_function, 0 points out of 3
+
+initial time: 0.25
+initial values:
+┌                                                   ┐
+│ -0.6421  0.2798  -0.06546  -0.259  -0.2902  0.581 │
+└                                                   ┘
+levels:
+┌                                                  ┐
+│ 0.8103  -0.6453  0.3056  -0.4034  0.9339  0.8397 │
+└                                                  ┘
+mean reversion rates:
+┌                             ┐
+│ 0  1e-08  0.0001  0.1  1  2 │
+└                             ┘
+times:
+┌                                                                     ┐
+│ 0.25  0.8056  1.361  1.917  2.472  3.028  3.583  4.139  4.694  5.25 │
+└                                                                     ┘
+mean values: None
+
+
+make_multi_ou_var_function, 0 points out of 3
+
+initial time: 0.25
+mean reversion rates:
+┌                             ┐
+│ 0  1e-08  0.0001  0.1  1  2 │
+└                             ┘
+initial covariances:
+┌                                             ┐
+│ 1.548   1.761  1.569  0.8454  1.017   2.066 │
+│ 1.761   3.147  2.037  1.417   1.472   2.251 │
+│ 1.569   2.037  2.234  1.276   1.448   2.179 │
+│ 0.8454  1.417  1.276  1.031   0.8587  1.178 │
+│ 1.017   1.472  1.448  0.8587  1.005   1.364 │
+│ 2.066   2.251  2.179  1.178   1.364   2.828 │
+└                                             ┘
+times:
+┌                                                                     ┐
+│ 0.25  0.8056  1.361  1.917  2.472  3.028  3.583  4.139  4.694  5.25 │
+└                                                                     ┘
+covariances: None
+
+
+make_ou_mean_function, 0 points out of 2
+
+initial time: 0.25
+initial value: 0.16
+level: 0.3
+mean reversion rates:
+┌                             ┐
+│ 0  1e-08  0.0001  0.1  1  2 │
+└                             ┘
+times:
+┌                                                                     ┐
+│ 0.25  0.8056  1.361  1.917  2.472  3.028  3.583  4.139  4.694  5.25 │
+└                                                                     ┘
+mean values: None
+
+
+make_ou_var_function, 0 points out of 2
+
+initial time: 0.25
+volatility: 0.16
+mean reversion rates:
+┌                             ┐
+│ 0  1e-08  0.0001  0.1  1  2 │
+└                             ┘
+times:
+┌                                                                     ┐
+│ 0.25  0.8056  1.361  1.917  2.472  3.028  3.583  4.139  4.694  5.25 │
+└                                                                     ┘
+variances: None
+
+

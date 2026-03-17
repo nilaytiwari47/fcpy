@@ -1,0 +1,22 @@
+Report on test_kalman_filter
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.196091
+
+test_kalman_filter, 0 points out of 4
+
+make_kalman_stationary, 0 points out of 4
+
+
+make_kalman_stationary, 0 points out of 4
+
+initial time: 1.5
+initial value: 0.5
+mean reversion rate: 0.05
+mean reversion level: 0.55
+volatility: 0.2
+filter error (std): None
+observations: (time,value): None
+filter estimates: None
+
+

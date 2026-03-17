@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>prb.asset_options API documentation</title>
+<meta name="description" content="Valuation of options on a single stock …">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>prb.asset_options</code></h1>
+</header>
+<section id="section-intro">
+<p>Valuation of options on a single stock.</p>
+<p>All contracts are evaluated at the their issue times. Given the vector of event
+times $(t_0,t_1,\dots,t_M)$, the model is generated under the forward martingale
+measure $\mathbb{P}^{t_M}$ corresponding to the last event time $t_M$. The
+numeraire is the trading strategy $Y^{t_M}$ that starts with the initial capital
+$Y^{t_M}(t_0)=1$ and takes a long position in the discount factor
+$D(t,t_M)$. The wealth of the numeraire evolves in time as
+<span><span class="MathJax_Preview">
+Y^{t_M}(t) = \frac{D(t,T)}{D(t_0,T)}, \; t\in [t_0,t_M].
+</span><script type="math/tex; mode=display">
+Y^{t_M}(t) = \frac{D(t,T)}{D(t_0,T)}, \; t\in [t_0,t_M].
+</script></span>
+The pricing functions generate the present value of the $Y^{t_M}$-discounted
+payoff of the option, that is, the value of the payoff expressed in terms of the
+units of $Y^{t_M}$. For instance, if option's payment takes place at $t_M$ and
+is given by $V(t_M)$, then the pricing function returns an iterator to
+<span><span class="MathJax_Preview">
+V^{t_M}(t_M) = \frac{V(t_M)}{Y^{t_M}(t_M)} = D(t_0,t_M)V(t_M).
+</span><script type="math/tex; mode=display">
+V^{t_M}(t_M) = \frac{V(t_M)}{Y^{t_M}(t_M)} = D(t_0,t_M)V(t_M).
+</script></span>
+A mean of the generated values yields an estimate for the arbitrage-free price
+of the security.</p>
+<h2 id="notations">Notations</h2>
+<ul>
+<li>$t_0$: the initial time of a model and also the issue time for every
+option. It is the attribute <code>generator.initial_time</code> of every
+<code>interest_rate_model.Generator</code>.</li>
+<li>$D(s,t)$: the discount factor computed at time $s$ for maturity $t$.</li>
+<li>$F(s,T)$: the forward price computed at time $s$ for maturity $t$.</li>
+<li>$S(t)=F(t,T)$: the spot price at time $t$.</li>
+<li>$r(s,t)$: the float rate computed at time $s$ for maturity $t$. The
+identity holds:
+<span><span class="MathJax_Preview">
+D(s,t)(1+r(s,t)(t-s)) = 1.
+</span><script type="math/tex; mode=display">
+D(s,t)(1+r(s,t)(t-s)) = 1.
+</script></span></li>
+</ul>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="prb.asset_options.gen_asian_call"><code class="name flex">
+<span>def <span class="ident">gen_asian_call</span></span>(<span>strike: float,<br>aver_times: Array,<br>maturity: float,<br>generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_asian_call(
+    strike: float,
+    aver_times: ut.Array,
+    maturity: float,
+    generator: am.Generator,
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of an **asian call** option.
+
+    The payoff at maturity $T$ is given by
+    $$
+        V(T) = \max\left(\frac1{M}\sum_{m=1}^M S(t_m) - K, 0\right),
+    $$
+    where $S(t)$ is stock&#39;s price at $t$.
+
+    Args:
+        strike (float): The strike $K$.
+        aver_times (ut.Array): The strictly increasing vector of averaging
+            times $(t_1,\dots,t_M)$. We have $t_1&gt;t_0$.
+        maturity (float): The maturity $T$. We have $T&gt;t_M$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+        abc.Iterator[ut.Array]: An iterator of the option values computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of an <strong>asian call</strong> option.</p>
+<p>The payoff at maturity $T$ is given by
+<span><span class="MathJax_Preview">
+V(T) = \max\left(\frac1{M}\sum_{m=1}^M S(t_m) - K, 0\right),
+</span><script type="math/tex; mode=display">
+V(T) = \max\left(\frac1{M}\sum_{m=1}^M S(t_m) - K, 0\right),
+</script></span>
+where $S(t)$ is stock's price at $t$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>strike</code></strong> :&ensp;<code>float</code></dt>
+<dd>The strike $K$.</dd>
+<dt><strong><code>aver_times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>The strictly increasing vector of averaging
+times $(t_1,\dots,t_M)$. We have $t_1&gt;t_0$.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$. We have $T&gt;t_M$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option values computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_boost"><code class="name flex">
+<span>def <span class="ident">gen_boost</span></span>(<span>notional: float,<br>lower_barrier: float,<br>upper_barrier: float,<br>barrier_times: Array,<br>maturity: float,<br>generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_boost(
+    notional: float,
+    lower_barrier: float,
+    upper_barrier: float,
+    barrier_times: ut.Array,
+    maturity: float,
+    generator: am.Generator,
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of a **BOOST** (Banking On Overall Stability) option.
+
+    The option terminates at the first barrier time $t_m$, when the stock price
+    $S$ is either above the upper barrier $U$ or below the lower barrier
+    $L$. The payoff at that exit time $t_m$ is proportional to the fraction of
+    barrier times that $S$ spent inside the barriers:
+    $$
+        V(t_m) =  N \frac{m-1}M.
+    $$
+    If $S$ never exits the barriers, the full notional $N$ is paid at maturity
+    $T$.
+
+    Args:
+        notional (float): The notional amount $N$.
+        lower_barrier (float): The lower barrier $L$.
+        upper_barrier (float): The upper barrier $U$.
+        barrier_times (ut.Array): The sequence of observation times
+            $(t_1,\dots,t_M)$. We have $t_1&gt;t_0$.
+        maturity (float): The maturity $T$. We have $T&gt;t_M$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+        abc.Iterator[ut.Array]: An iterator of the option values computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of a <strong>BOOST</strong> (Banking On Overall Stability) option.</p>
+<p>The option terminates at the first barrier time $t_m$, when the stock price
+$S$ is either above the upper barrier $U$ or below the lower barrier
+$L$. The payoff at that exit time $t_m$ is proportional to the fraction of
+barrier times that $S$ spent inside the barriers:
+<span><span class="MathJax_Preview">
+V(t_m) =
+N \frac{m-1}M.
+</span><script type="math/tex; mode=display">
+V(t_m) =
+N \frac{m-1}M.
+</script></span>
+If $S$ never exits the barriers, the full notional $N$ is paid at maturity
+$T$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>notional</code></strong> :&ensp;<code>float</code></dt>
+<dd>The notional amount $N$.</dd>
+<dt><strong><code>lower_barrier</code></strong> :&ensp;<code>float</code></dt>
+<dd>The lower barrier $L$.</dd>
+<dt><strong><code>upper_barrier</code></strong> :&ensp;<code>float</code></dt>
+<dd>The upper barrier $U$.</dd>
+<dt><strong><code>barrier_times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>The sequence of observation times
+$(t_1,\dots,t_M)$. We have $t_1&gt;t_0$.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$. We have $T&gt;t_M$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option values computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_capped_clique"><code class="name flex">
+<span>def <span class="ident">gen_capped_clique</span></span>(<span>params: fcpy.cfl.data_functions.CashFlow,<br>maturity: float,<br>generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_capped_clique(
+    params: df.CashFlow,
+    maturity: float,
+    generator: am.Generator,
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of a **capped clique** option.
+
+    The periodic returns of the spot price are capped at $C\delta t$ and floored
+    at zero. The payoff at maturity $T$ is given by
+    $$
+        V(T) = N  \sum_{m=1}^M \max\left(\min\left(C \delta t,
+                 \frac{S(t_m)}{S(t_{m-1})} - 1\right), 0\right),
+    $$
+    where $t_m = t_0 + m \delta t$.
+
+    Args:
+        params (df.CashFlow): The notional amount $N$, the cap rate $C$, the
+            time interval $\delta t$, and the number of periods $M$.
+        maturity (float): The maturity $T$. We have $T&gt;t_M$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+        abc.Iterator[ut.Array]: An iterator of the option values computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of a <strong>capped clique</strong> option.</p>
+<p>The periodic returns of the spot price are capped at $C\delta t$ and floored
+at zero. The payoff at maturity $T$ is given by
+<span><span class="MathJax_Preview">
+V(T) = N
+\sum_{m=1}^M \max\left(\min\left(C \delta t,
+\frac{S(t_m)}{S(t_{m-1})} - 1\right), 0\right),
+</span><script type="math/tex; mode=display">
+V(T) = N
+\sum_{m=1}^M \max\left(\min\left(C \delta t,
+\frac{S(t_m)}{S(t_{m-1})} - 1\right), 0\right),
+</script></span>
+where $t_m = t_0 + m \delta t$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code>df.CashFlow</code></dt>
+<dd>The notional amount $N$, the cap rate $C$, the
+time interval $\delta t$, and the number of periods $M$.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$. We have $T&gt;t_M$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option values computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_down_range_rebate_maturity"><code class="name flex">
+<span>def <span class="ident">gen_down_range_rebate_maturity</span></span>(<span>lower_barrier: float,<br>barrier_times: Array,<br>nrange: int,<br>rebate: float,<br>maturity: float,<br>generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_down_range_rebate_maturity(
+    lower_barrier: float,
+    barrier_times: ut.Array,
+    nrange: int,
+    rebate: float,
+    maturity: float,
+    generator: am.Generator,
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of **down over range and rebate at maturity** option.
+
+    The holder receives a fixed rebate payment $R$ at maturity $T$ if the stock
+    price has stayed below the lower barrier $L$ for at least $M$ *consecutive*
+    observation times. If no such sequence of consecutive events occurs, the
+    option expires worthless.
+
+    Args:
+        lower_barrier (float): The lower barrier $L$.
+        barrier_times (ut.Array): The strictly increasing sequence of
+            observation times $(t_1,\dots,t_N)$. We have $t_1 &gt; t_0$.
+        nrange (int): The required number of consecutive barrier events
+            $M$ to trigger the rebate ($0 &lt; M \leq N$).
+        rebate (float): The rebate amount $R$ paid at maturity $T$.
+        maturity (float): The maturity $T$ when the rebate is paid, $T&gt;t_N$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+       abc.Iterator[ut.Array]: An iterator of the option values computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of <strong>down over range and rebate at maturity</strong> option.</p>
+<p>The holder receives a fixed rebate payment $R$ at maturity $T$ if the stock
+price has stayed below the lower barrier $L$ for at least $M$ <em>consecutive</em>
+observation times. If no such sequence of consecutive events occurs, the
+option expires worthless.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>lower_barrier</code></strong> :&ensp;<code>float</code></dt>
+<dd>The lower barrier $L$.</dd>
+<dt><strong><code>barrier_times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>The strictly increasing sequence of
+observation times $(t_1,\dots,t_N)$. We have $t_1 &gt; t_0$.</dd>
+<dt><strong><code>nrange</code></strong> :&ensp;<code>int</code></dt>
+<dd>The required number of consecutive barrier events
+$M$ to trigger the rebate ($0 &lt; M \leq N$).</dd>
+<dt><strong><code>rebate</code></strong> :&ensp;<code>float</code></dt>
+<dd>The rebate amount $R$ paid at maturity $T$.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$ when the rebate is paid, $T&gt;t_N$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option values computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_down_up_rebate"><code class="name flex">
+<span>def <span class="ident">gen_down_up_rebate</span></span>(<span>notional: float,<br>lower_barrier: float,<br>upper_barrier: float,<br>barrier_times: Array,<br>generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_down_up_rebate(
+    notional: float,
+    lower_barrier: float,
+    upper_barrier: float,
+    barrier_times: ut.Array,
+    generator: am.Generator,
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of a **down-or-up-and-rebate** barrier option.
+
+    The option pays notional $N$ at the first barrier time when the spot price
+    is either below the lower barrier $L$ or above the upper barrier
+    $U$. Otherwise, the option expires worthless.
+
+    Args:
+        notional (float): The notional amount $N$.
+        lower_barrier (float): The lower barrier $L$.
+        upper_barrier (float): The upper barrier $U$. We have $U &gt; L$.
+        barrier_times (ut.Array): The strictly increasing vector of barrier
+            times $(t_1,\dots,t_M)$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+        abc.Iterator[ut.Array]: An iterator of the option values computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of a <strong>down-or-up-and-rebate</strong> barrier option.</p>
+<p>The option pays notional $N$ at the first barrier time when the spot price
+is either below the lower barrier $L$ or above the upper barrier
+$U$. Otherwise, the option expires worthless.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>notional</code></strong> :&ensp;<code>float</code></dt>
+<dd>The notional amount $N$.</dd>
+<dt><strong><code>lower_barrier</code></strong> :&ensp;<code>float</code></dt>
+<dd>The lower barrier $L$.</dd>
+<dt><strong><code>upper_barrier</code></strong> :&ensp;<code>float</code></dt>
+<dd>The upper barrier $U$. We have $U &gt; L$.</dd>
+<dt><strong><code>barrier_times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>The strictly increasing vector of barrier
+times $(t_1,\dots,t_M)$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option values computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_forward_average"><code class="name flex">
+<span>def <span class="ident">gen_forward_average</span></span>(<span>aver_times: Array, maturity: float, generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_forward_average(
+    aver_times: ut.Array, maturity: float, generator: am.Generator
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the forward price on **average spot**.
+
+    At maturity $T&gt;t_M$, the long position in forward pays
+    $$
+      A(t_M) - F(t_0,T) = \frac1{M} \sum_{m=1}^{M} S(t_m) - F(t_0,T).
+    $$
+    We generate $F(t_0,T)$ so that $F(t_0,T)D(t_0,T)$ is the value of the
+    average stock price $A(t_M)$ paid at $T$. We work in the general case of
+    stochastic interest rates.
+
+    Args:
+        aver_times (ut.Array): The strictly increasing vector of averaging
+            times $(t_1,\dots,t_M)$. We have $t_1&gt;t_0$.
+        maturity (float): The maturity $T$. We have $T&gt;t_M$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+        abc.Iterator[ut.Array]: An iterator of the forward prices
+            $F(t_0,T)$ computed along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the forward price on <strong>average spot</strong>.</p>
+<p>At maturity $T&gt;t_M$, the long position in forward pays
+<span><span class="MathJax_Preview">
+A(t_M) - F(t_0,T) = \frac1{M} \sum_{m=1}^{M} S(t_m) - F(t_0,T).
+</span><script type="math/tex; mode=display">
+A(t_M) - F(t_0,T) = \frac1{M} \sum_{m=1}^{M} S(t_m) - F(t_0,T).
+</script></span>
+We generate $F(t_0,T)$ so that $F(t_0,T)D(t_0,T)$ is the value of the
+average stock price $A(t_M)$ paid at $T$. We work in the general case of
+stochastic interest rates.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>aver_times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>The strictly increasing vector of averaging
+times $(t_1,\dots,t_M)$. We have $t_1&gt;t_0$.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$. We have $T&gt;t_M$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the forward prices
+$F(t_0,T)$ computed along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_put"><code class="name flex">
+<span>def <span class="ident">gen_put</span></span>(<span>strike: float, maturity: float, generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_put(
+    strike: float, maturity: float, generator: am.Generator
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of a **put** option.
+
+    At maturity $T$, a holder can sell the stock at the strike $K$. The payoff
+    is given by
+    $$
+        V(T) = \max\left(K - S(T),0\right),
+    $$
+    where $S(T)$ is stock&#39;s price at $T$.
+
+    Args:
+        strike (float): The strike $K$.
+        maturity (float): The maturity $T$. We have $T&gt;t_0$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+        abc.Iterator[ut.Array]: An iterator of the option values computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of a <strong>put</strong> option.</p>
+<p>At maturity $T$, a holder can sell the stock at the strike $K$. The payoff
+is given by
+<span><span class="MathJax_Preview">
+V(T) = \max\left(K - S(T),0\right),
+</span><script type="math/tex; mode=display">
+V(T) = \max\left(K - S(T),0\right),
+</script></span>
+where $S(T)$ is stock's price at $T$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>strike</code></strong> :&ensp;<code>float</code></dt>
+<dd>The strike $K$.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$. We have $T&gt;t_0$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option values computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_straddle"><code class="name flex">
+<span>def <span class="ident">gen_straddle</span></span>(<span>strike: float, maturity: float, generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_straddle(
+    strike: float, maturity: float, generator: am.Generator
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of a **straddle** option.
+
+    A straddle is a combination of put and call options with the same strike $K$
+    and maturity $T$. The payoff at maturity $T$ is given by
+    $$
+        V(T) = |S(T) - K|,
+    $$
+    where $S(T)$ is stock&#39;s price at $T$.
+
+    Args:
+        strike (float): The common strike $K$ for both the put and
+            call options.
+        maturity (float): The maturity $T$. We have $T&gt;t_0$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+        abc.Iterator[ut.Array]: An iterator of the option values computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of a <strong>straddle</strong> option.</p>
+<p>A straddle is a combination of put and call options with the same strike $K$
+and maturity $T$. The payoff at maturity $T$ is given by
+<span><span class="MathJax_Preview">
+V(T) = |S(T) - K|,
+</span><script type="math/tex; mode=display">
+V(T) = |S(T) - K|,
+</script></span>
+where $S(T)$ is stock's price at $T$.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>strike</code></strong> :&ensp;<code>float</code></dt>
+<dd>The common strike $K$ for both the put and
+call options.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$. We have $T&gt;t_0$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option values computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_up_down_out"><code class="name flex">
+<span>def <span class="ident">gen_up_down_out</span></span>(<span>notional: float,<br>lower_barrier: float,<br>upper_barrier: float,<br>barrier_times: Array,<br>maturity: float,<br>generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_up_down_out(
+    notional: float,
+    lower_barrier: float,
+    upper_barrier: float,
+    barrier_times: ut.Array,
+    maturity: float,
+    generator: am.Generator,
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of an **up-or-down-and-out** barrier option.
+
+    The option pays a notional amount $N$ at maturity $T$ if the stock price
+    stays above the lower barrier $L$ and below the upper barrier $U$ for all
+    barrier times $(t_1,\dots,t_M)$. Otherwise, the option expires worthless.
+
+    Args:
+        notional (float): The notional amount $N$.
+        lower_barrier (float): The lower barrier $L$.
+        upper_barrier (float): The upper barrier $U&gt;L$.
+        barrier_times (ut.Array): The strictly increasing vector of barrier
+            times $(t_1,\dots,t_M)$. We have $t_1&gt;t_0$.
+        maturity (float): The maturity $T$. We have $T&gt;t_M$.
+        generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+        abc.Iterator[ut.Array]: An iterator of the option values computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of an <strong>up-or-down-and-out</strong> barrier option.</p>
+<p>The option pays a notional amount $N$ at maturity $T$ if the stock price
+stays above the lower barrier $L$ and below the upper barrier $U$ for all
+barrier times $(t_1,\dots,t_M)$. Otherwise, the option expires worthless.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>notional</code></strong> :&ensp;<code>float</code></dt>
+<dd>The notional amount $N$.</dd>
+<dt><strong><code>lower_barrier</code></strong> :&ensp;<code>float</code></dt>
+<dd>The lower barrier $L$.</dd>
+<dt><strong><code>upper_barrier</code></strong> :&ensp;<code>float</code></dt>
+<dd>The upper barrier $U&gt;L$.</dd>
+<dt><strong><code>barrier_times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>The strictly increasing vector of barrier
+times $(t_1,\dots,t_M)$. We have $t_1&gt;t_0$.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T$. We have $T&gt;t_M$.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option values computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_options.gen_variance_call"><code class="name flex">
+<span>def <span class="ident">gen_variance_call</span></span>(<span>strike: float,<br>maturity: float,<br>nperiods: int,<br>generator: fcpy.cfl.asset_model.Generator) ‑> Iterator[Array]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def gen_variance_call(
+    strike: float,
+    maturity: float,
+    nperiods: int,
+    generator: am.Generator,
+) -&gt; abc.Iterator[ut.Array]:
+    r&#34;&#34;&#34;Generate the value of a **variance call**.
+
+    The payoff at maturity $T=t_M$ is given by
+    $$
+        V(T) = \max\left(\frac{1}{T - t_0} \sum_{m=1}^M
+        \left(\ln\left(\frac{S(t_m)}{S(t_{m-1})} \right)\right)^2
+        - K^2,0\right).
+    $$
+    In this formula, $S(t_m)$ is the spot price at time
+    $$
+        t_m = t_0 + m \frac{T - t_0}{M}, \quad m=0,1,\dots,M,
+    $$
+    where $t_0$ is the initial time and $M$ is the number of periods used in the
+    computation of the variance.
+
+    Args:
+         strike (float): The strike $K$ of the variance call.
+         maturity (float): The maturity $T=t_M$ of the variance swap.
+         nperiods (int): The number of periods $M$ participating in the
+             computation of the variance.
+         generator (am.Generator): A generator of an `AssetModel`.
+
+    Returns:
+       abc.Iterator[ut.Array]: An iterator of the option value computed
+            along the generated model paths.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generate the value of a <strong>variance call</strong>.</p>
+<p>The payoff at maturity $T=t_M$ is given by
+<span><span class="MathJax_Preview">
+V(T) = \max\left(\frac{1}{T - t_0} \sum_{m=1}^M
+\left(\ln\left(\frac{S(t_m)}{S(t_{m-1})} \right)\right)^2
+- K^2,0\right).
+</span><script type="math/tex; mode=display">
+V(T) = \max\left(\frac{1}{T - t_0} \sum_{m=1}^M
+\left(\ln\left(\frac{S(t_m)}{S(t_{m-1})} \right)\right)^2
+- K^2,0\right).
+</script></span>
+In this formula, $S(t_m)$ is the spot price at time
+<span><span class="MathJax_Preview">
+t_m = t_0 + m \frac{T - t_0}{M}, \quad m=0,1,\dots,M,
+</span><script type="math/tex; mode=display">
+t_m = t_0 + m \frac{T - t_0}{M}, \quad m=0,1,\dots,M,
+</script></span>
+where $t_0$ is the initial time and $M$ is the number of periods used in the
+computation of the variance.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>strike</code></strong> :&ensp;<code>float</code></dt>
+<dd>The strike $K$ of the variance call.</dd>
+<dt><strong><code>maturity</code></strong> :&ensp;<code>float</code></dt>
+<dd>The maturity $T=t_M$ of the variance swap.</dd>
+<dt><strong><code>nperiods</code></strong> :&ensp;<code>int</code></dt>
+<dd>The number of periods $M$ participating in the
+computation of the variance.</dd>
+<dt><strong><code>generator</code></strong> :&ensp;<code>am.Generator</code></dt>
+<dd>A generator of an <code>AssetModel</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>abc.Iterator[ut.Array]</code></dt>
+<dd>An iterator of the option value computed
+along the generated model paths.</dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="prb" href="index.html">prb</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="prb.asset_options.gen_asian_call" href="#prb.asset_options.gen_asian_call">gen_asian_call</a></code></li>
+<li><code><a title="prb.asset_options.gen_boost" href="#prb.asset_options.gen_boost">gen_boost</a></code></li>
+<li><code><a title="prb.asset_options.gen_capped_clique" href="#prb.asset_options.gen_capped_clique">gen_capped_clique</a></code></li>
+<li><code><a title="prb.asset_options.gen_down_range_rebate_maturity" href="#prb.asset_options.gen_down_range_rebate_maturity">gen_down_range_rebate_maturity</a></code></li>
+<li><code><a title="prb.asset_options.gen_down_up_rebate" href="#prb.asset_options.gen_down_up_rebate">gen_down_up_rebate</a></code></li>
+<li><code><a title="prb.asset_options.gen_forward_average" href="#prb.asset_options.gen_forward_average">gen_forward_average</a></code></li>
+<li><code><a title="prb.asset_options.gen_put" href="#prb.asset_options.gen_put">gen_put</a></code></li>
+<li><code><a title="prb.asset_options.gen_straddle" href="#prb.asset_options.gen_straddle">gen_straddle</a></code></li>
+<li><code><a title="prb.asset_options.gen_up_down_out" href="#prb.asset_options.gen_up_down_out">gen_up_down_out</a></code></li>
+<li><code><a title="prb.asset_options.gen_variance_call" href="#prb.asset_options.gen_variance_call">gen_variance_call</a></code></li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

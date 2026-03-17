@@ -1,0 +1,301 @@
+"""Tests for Hull-White-like models."""
+
+import dataclasses
+import pathlib
+
+import numpy as np
+import pytest
+
+from fcpy.cfl import brownian_drift_generator as bdg
+from fcpy.cfl import brownian_generator as bg
+from fcpy.cfl import data_functions as df
+from fcpy.cfl import hull_white_model as hwm
+from fcpy.cfl import interest_rate_model as irm
+from fcpy.cfl import utils as cut
+from tests import info
+from tests import utils as ut
+
+
+@dataclasses.dataclass
+class _ParametersForTest:
+    initial_time: float
+    """Initial time."""
+
+    interest_rate: cut.Array
+    """Constant interest rates for each scenario."""
+
+    mean_reversion: float
+    """Mean reversion coefficient."""
+
+    volatility: float
+    """Volatility coefficient."""
+
+    maturity: float
+    """Maturity for discount factor checks."""
+
+    alpha: float
+    """Market price of risk."""
+
+    drift: float
+    """Drift coefficient used in non-RN cases."""
+
+    seed: int
+    """Random seed."""
+
+    event_times: cut.Array
+    """Event times for generated model."""
+
+    output_title: str
+    """Result table title."""
+
+    model_name: str
+    """Model flavor identifier."""
+
+    atol: float
+    """Absolute tolerance for report checks."""
+
+    rtol: float
+    """Relative tolerance for report checks."""
+
+
+def _get_parameters(model_name: str) -> _ParametersForTest:
+    """Make parameters for testing."""
+    initial_time = 0.25
+    rate_mean = 0.05
+    rate_step = 0.01
+    interest_rate = np.linspace(
+        rate_mean - 4 * rate_step, rate_mean + 4 * rate_step, 9
+    )
+    mean_reversion = 0.05
+    volatility = 0.02
+    maturity = initial_time + 5.0
+    alpha = 0.1
+    drift = alpha * volatility
+    seed = 2026
+    event_times = np.linspace(initial_time, maturity, 9)
+    output_title = "discount factors at event times"
+    atol = 1e-5
+    rtol = 1e-6
+    return _ParametersForTest(
+        initial_time,
+        interest_rate,
+        mean_reversion,
+        volatility,
+        maturity,
+        alpha,
+        drift,
+        seed,
+        event_times,
+        output_title,
+        model_name,
+        atol,
+        rtol,
+    )
+
+
+def _check_parameters(parameters: _ParametersForTest) -> ut.Results:
+    """Get model parameters for the selected model flavor."""
+    results: ut.Results = {
+        "initial time": parameters.initial_time,
+        "interest rate": parameters.interest_rate,
+        "mean reversion": parameters.mean_reversion,
+        "volatility": parameters.volatility,
+        "seed": parameters.seed,
+    }
+    if parameters.model_name in ("determ_mpr", "generator"):
+        results["market price of risk"] = parameters.alpha
+    return results
+
+
+def _make_discount_curve(
+    parameters: _ParametersForTest,
+) -> cut.FloatArrayFunction:
+    """Make discount curve for testing."""
+    return lambda time: np.exp(
+        -np.multiply.outer(
+            np.asarray(time) - parameters.initial_time, parameters.interest_rate
+        )
+    )
+
+
+def _make_model_parameters(parameters: _ParametersForTest) -> hwm.Parameters:
+    """Get parameters of Hull-White model."""
+    return hwm.Parameters(
+        parameters.initial_time,
+        _make_discount_curve(parameters),
+        mean_reversion=parameters.mean_reversion,
+        average_variance_curve=df.make_average_variance_function(
+            parameters.initial_time,
+            parameters.mean_reversion,
+            parameters.volatility,
+        ),
+    )
+
+
+def _make_average_drift_curve(
+    parameters: _ParametersForTest,
+) -> cut.FloatArrayFunction:
+    """Average drift curve for the model."""
+    return df.make_average_drift_function(
+        parameters.initial_time,
+        parameters.mean_reversion,
+        parameters.drift,
+    )
+
+
+def _make_model_determ_mpr(parameters: _ParametersForTest) -> irm.Model:
+    """Make Hull-White model with deterministic mpr."""
+    npaths = 1
+    generator = hwm.make_generator_determ_mpr(
+        params=_make_model_parameters(parameters),
+        model_maturity=parameters.maturity,
+        average_drift_curve=_make_average_drift_curve(parameters),
+        brownian_factory=bg.make_factory(npaths, parameters.seed),
+    )
+    return next(generator.generate(parameters.event_times))
+
+
+def _make_model_generator(parameters: _ParametersForTest) -> irm.Model:
+    """Make Hull-White model with generated market price of risk."""
+    npaths = 1
+    model_params = _make_model_parameters(parameters)
+    state_params = bdg.Parameters(
+        initial_time=parameters.initial_time,
+        initial_value=0.0,
+        average_variance_function=model_params.average_variance_curve,
+        average_drift_function=_make_average_drift_curve(parameters),
+    )
+    state_generator = bdg.make_generator(
+        state_params,
+        bg.make_factory(npaths, parameters.seed),
+    )
+    generator = hwm.make_generator(
+        model_params,
+        parameters.maturity,
+        state_generator,
+    )
+    return next(generator.generate(parameters.event_times))
+
+
+def _make_model_rn(parameters: _ParametersForTest) -> irm.Model:
+    """Make Hull-White model under forward measure."""
+    npaths = 1
+    generator = hwm.make_generator_risk_neutral(
+        _make_model_parameters(parameters),
+        bg.make_factory(npaths, parameters.seed),
+    )
+    return next(generator.generate(parameters.event_times))
+
+
+def _make_model(parameters: _ParametersForTest) -> irm.Model:
+    """Build model for selected flavor."""
+    match parameters.model_name:
+        case "determ_mpr":
+            return _make_model_determ_mpr(parameters)
+        case "generator":
+            return _make_model_generator(parameters)
+        case "rn":
+            return _make_model_rn(parameters)
+        case _:
+            raise ValueError(f"Unknown model name: {parameters.model_name}")
+
+
+def _check_make_generator(
+    parameters: _ParametersForTest,
+) -> tuple[ut.Results, ut.Tolerances]:
+    """Make test results for generators."""
+    model = _make_model(parameters)
+    indices = np.arange(parameters.event_times.size)
+    discounts = model.get_discount(indices, parameters.maturity)
+    results: ut.Results = {
+        "event times": parameters.event_times,
+        "maturity of discount factor": parameters.maturity,
+        parameters.output_title: discounts,
+    }
+    tolerances: ut.Tolerances = (
+        {
+            parameters.output_title: dict(
+                atol=parameters.atol,
+                rtol=parameters.rtol,
+            )
+        }
+        if discounts is not None
+        else None
+    )
+    return (results, tolerances)
+
+
+def _make_report(
+    output_dir: pathlib.Path,
+    parameters: _ParametersForTest,
+) -> ut.Report:
+    """Collect reports from the module."""
+    module_results = [
+        (
+            (_check_parameters(parameters), None),
+            "parameters",
+            0,
+        ),
+        (
+            _check_make_generator(parameters),
+            "make_generator",
+            3,
+        ),
+    ]
+
+    module_name = "test_hull_white_model"
+    model_name = "_" + parameters.model_name + "_"
+
+    return ut.make_module_report(
+        module_results,
+        output_dir,
+        module_name,
+        parameters.atol,
+        parameters.rtol,
+        model_name,
+    )
+
+
+def make_report_determ(output_dir: pathlib.Path) -> ut.Report:
+    """Collect report for deterministic model."""
+    return _make_report(output_dir, _get_parameters("determ_mpr"))
+
+
+def make_report_generator(output_dir: pathlib.Path) -> ut.Report:
+    """Collect report for direct generator model."""
+    return _make_report(output_dir, _get_parameters("generator"))
+
+
+def make_report_rn(output_dir: pathlib.Path) -> ut.Report:
+    """Collect report for risk-neutral model."""
+    return _make_report(output_dir, _get_parameters("rn"))
+
+
+@pytest.fixture(
+    scope="module",
+    params=["determ_mpr", "generator", "rn"],
+)
+def parameters(request) -> _ParametersForTest:
+    """Parameters for testing."""
+    return _get_parameters(request.param)
+
+
+def test_make_generator(ndarrays_regression, parameters):
+    """Run pytest-regressions."""
+    results = _check_make_generator(parameters)
+    ndarrays_regression.check(results[0], tolerances=results[1])
+
+
+def test_parameters(ndarrays_regression, parameters):
+    """Run pytest-regressions."""
+    results = _check_parameters(parameters)
+    ndarrays_regression.check(results)
+
+
+def test_report(request, parameters):
+    """Make a report for the module."""
+    root_dir = request.path.parent.parent
+    output_dir = root_dir / "test_cfl" / "output"
+    report_dir = root_dir / "reports/test_cfl"
+    report = _make_report(output_dir, parameters)
+    ut.save_report(report, report_dir, info.STUDENT)

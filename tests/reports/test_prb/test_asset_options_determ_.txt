@@ -1,0 +1,133 @@
+Report on test_asset_options_determ_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.195234
+
+test_asset_options_determ_, 0 points out of 21
+
+parameters, 0 points out of 0
+gen_asian_call, 0 points out of 2
+gen_boost, 0 points out of 3
+gen_capped_clique, 0 points out of 2
+gen_down_range_rebate_maturity, 0 points out of 3
+gen_down_up_rebate, 0 points out of 3
+gen_forward_average, 0 points out of 2
+gen_put, 0 points out of 1
+gen_straddle, 0 points out of 1
+gen_up_down_out, 0 points out of 2
+gen_variance_call, 0 points out of 2
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+spot prices:
+┌                                                 ┐
+│ 90  92.5  95  97.5  100  102.5  105  107.5  110 │
+└                                                 ┘
+carry rate: 0.02
+interest rate: 0.07
+
+
+gen_asian_call, 0 points out of 2
+
+strike: 100
+averaging times:
+┌              ┐
+│ 0.5  0.75  1 │
+└              ┘
+maturity: 1.25
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_boost, 0 points out of 3
+
+notional: 100
+lower barrier: 90.
+upper barrier: 110.
+number of barrier times: 5
+maturity: 1.75
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_capped_clique, 0 points out of 2
+
+notional: 100
+cap rate: 0.08
+period: 0.25
+number of payments: 4
+maturity: 1.75
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_down_range_rebate_maturity, 0 points out of 3
+
+lower barrier: 90.
+number of barrier times: 6
+required consecutive events: 3
+rebate: 50.
+maturity: 1.75
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_down_up_rebate, 0 points out of 3
+
+notional: 100
+lower barrier: 90.
+upper barrier: 110.
+number of barrier times: 5
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_forward_average, 0 points out of 2
+
+averaging times:
+┌              ┐
+│ 0.5  0.75  1 │
+└              ┘
+maturity: 1.25
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_put, 0 points out of 1
+
+strike: 100
+maturity: 1.25
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_straddle, 0 points out of 1
+
+strike: 100
+maturity: 1.25
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_up_down_out, 0 points out of 2
+
+notional: 100
+lower barrier: 90.
+upper barrier: 110.
+number of barrier times: 5
+maturity: 1.75
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+
+gen_variance_call, 0 points out of 2
+
+strike: 0.2
+maturity: 1.25
+number of periods: 8
+number of paths: None
+row 0 = spot, row 1 = price, row 2 = std of price: None
+
+

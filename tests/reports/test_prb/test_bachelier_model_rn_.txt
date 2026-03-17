@@ -1,0 +1,30 @@
+Report on test_bachelier_model_rn_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.195571
+
+test_bachelier_model_rn_, 0 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 0 points out of 3
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+spot prices:
+┌                                                 ┐
+│ 90  92.5  95  97.5  100  102.5  105  107.5  110 │
+└                                                 ┘
+carry rate: 0.02
+interest rate: 0.07
+mean reversion: 0.05
+volatility: 0.1
+seed: 2026
+
+
+make_generator, 0 points out of 3
+
+result: None
+
+

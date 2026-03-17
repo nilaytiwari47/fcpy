@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>prb.asset_portfolio API documentation</title>
+<meta name="description" content="Trading strategies in a model for a single stock …">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>prb.asset_portfolio</code></h1>
+</header>
+<section id="section-intro">
+<p>Trading strategies in a model for a single stock.</p>
+<p>At every time $t$, a <strong>strategy</strong> is a portfolio containing two parts:</p>
+<ol>
+<li>
+<p>A family $(a(t,T_k))_{k=0,\dots,K-1}$ of zero-coupon bonds, where $a(t,T_k)$
+is the number of zero-coupon bonds expiring at $T_k$. The value of this family
+of bonds is
+<span><span class="MathJax_Preview">
+V^{\text{bonds}}(t) = \sum_{k=0}^{K-1} a(t,T_k)D(t,T_k),
+</span><script type="math/tex; mode=display">
+V^{\text{bonds}}(t) = \sum_{k=0}^{K-1} a(t,T_k)D(t,T_k),
+</script></span>
+where $D(t,T)$ denotes the price a zero-coupon bond (=discount factor) expiring
+at $T$.</p>
+</li>
+<li>
+<p>A family $(b(t,T_l))_{l=0,\dots,L-1}$ of zips, where $b(t,T_l)$ is the number
+of zips expiring at $T_l$. A zip or zippo (Zero Price Call Option) with
+maturity $T$ is a security paying one stock at time $T$. If the stock is a unit
+of foreign currency, then zip is a zero-coupon bond for foreign currency. The
+value of this family of zips is
+<span><span class="MathJax_Preview">
+V^{\text{zips}}(t) = \sum_{l=0}^{L-1} b(t,T_l) D(t,T_l) F(t, T_l),
+</span><script type="math/tex; mode=display">
+V^{\text{zips}}(t) = \sum_{l=0}^{L-1} b(t,T_l) D(t,T_l) F(t, T_l),
+</script></span>
+where $F(t,T)$ is the forward price for maturity $T$.</p>
+</li>
+</ol>
+<p>The wealth of the strategy is
+<span><span class="MathJax_Preview">
+V(t) = V^{\text{bonds}}(t) + V^{\text{zips}}(t).
+</span><script type="math/tex; mode=display">
+V(t) = V^{\text{bonds}}(t) + V^{\text{zips}}(t).
+</script></span>
+The strategy is <em>self-financing</em> if its wealth evolves in time as
+<span><span class="MathJax_Preview">
+dV(t) = \sum_{k=0}^{K-1} a(t,T_k) dD(t,T_k)
++ \sum_{l=0}^{L-1} b(t,T_l) d\left(D(t,T_l)F(t,T_l)\right).
+</span><script type="math/tex; mode=display">
+dV(t) = \sum_{k=0}^{K-1} a(t,T_k) dD(t,T_k)
++ \sum_{l=0}^{L-1} b(t,T_l) d\left(D(t,T_l)F(t,T_l)\right).
+</script></span></p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="prb.asset_portfolio.eval_strategy1"><code class="name flex">
+<span>def <span class="ident">eval_strategy1</span></span>(<span>initial_wealth: float,<br>stock_proportion: float,<br>model: fcpy.cfl.asset_model.Model,<br>show_portfolio: bool = False) ‑> Array | tuple[Array, list[<a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a>]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_strategy1(
+    initial_wealth: float,
+    stock_proportion: float,
+    model: am.Model,
+    show_portfolio: bool = False,
+) -&gt; ut.Array | tuple[ut.Array, list[Portfolio]]:
+    r&#34;&#34;&#34;Evaluates a self-financing strategy with a fixed proportion in stock.
+
+    After a trade at event time $t_m$, the portfolio contains zero-coupon bond
+    and zip expiring at the next event time. The proportion of the portfolio
+    wealth invested into zip is constant over time and equals
+    `stock_proportion`.
+
+    Args:
+        initial_wealth (float): The initial wealth $V(t_0)$ of the strategy.
+        stock_proportion (float): The proportion of the portfolio wealth
+            invested into the nearest zip.
+        model (am.Model): A single asset model with event times
+            $(t_0,\dots,t_{M})$ and 1D paths. The last event time is the
+            maturity for the investment strategy: $T=t_M$.
+        show_portfolio (bool): The boolean controlling the output. If `True`,
+            then both wealth and portfolio (families of bonds and zips)
+            evolutions are shown. If `False` (default), then only wealth
+            evolution is shown.
+
+    Returns:
+        ut.Array | tuple[ut.Array, list[Portfolio]]: If `show_portfolio =
+            False`, then the function returns the portfolio values
+            $(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+            `(ntimes,)`.
+
+            If `show_portfolio = True`, then the function also returns a list of
+                `Portfolio` classes at times $(t_m)_{m=0,\dots,M-1}$. The
+            number of elements in the list equals `ntimes-1`.
+
+            The element of the list with index $m$ shows the composition of the
+            portfolio, that is, the number of zero-coupon bonds and zips
+            *between* event times $t_m$ and $t_{m+1}$.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Evaluates a self-financing strategy with a fixed proportion in stock.</p>
+<p>After a trade at event time $t_m$, the portfolio contains zero-coupon bond
+and zip expiring at the next event time. The proportion of the portfolio
+wealth invested into zip is constant over time and equals
+<code>stock_proportion</code>.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>initial_wealth</code></strong> :&ensp;<code>float</code></dt>
+<dd>The initial wealth $V(t_0)$ of the strategy.</dd>
+<dt><strong><code>stock_proportion</code></strong> :&ensp;<code>float</code></dt>
+<dd>The proportion of the portfolio wealth
+invested into the nearest zip.</dd>
+<dt><strong><code>model</code></strong> :&ensp;<code>am.Model</code></dt>
+<dd>A single asset model with event times
+$(t_0,\dots,t_{M})$ and 1D paths. The last event time is the
+maturity for the investment strategy: $T=t_M$.</dd>
+<dt><strong><code>show_portfolio</code></strong> :&ensp;<code>bool</code></dt>
+<dd>The boolean controlling the output. If <code>True</code>,
+then both wealth and portfolio (families of bonds and zips)
+evolutions are shown. If <code>False</code> (default), then only wealth
+evolution is shown.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.Array | tuple[ut.Array, list[Portfolio]]</code></dt>
+<dd>
+<p>If <code>show_portfolio =
+False</code>, then the function returns the portfolio values
+$(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+<code>(ntimes,)</code>.</p>
+<p>If <code>show_portfolio = True</code>, then the function also returns a list of
+<code><a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a></code> classes at times $(t_m)_{m=0,\dots,M-1}$. The
+number of elements in the list equals <code>ntimes-1</code>.</p>
+<p>The element of the list with index $m$ shows the composition of the
+portfolio, that is, the number of zero-coupon bonds and zips
+<em>between</em> event times $t_m$ and $t_{m+1}$.</p>
+</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_portfolio.eval_strategy2"><code class="name flex">
+<span>def <span class="ident">eval_strategy2</span></span>(<span>initial_wealth: float,<br>proportions: Array,<br>model: fcpy.cfl.asset_model.Model,<br>show_portfolio: bool = False) ‑> Array | tuple[Array, list[<a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a>]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_strategy2(
+    initial_wealth: float,
+    proportions: ut.Array,
+    model: am.Model,
+    show_portfolio: bool = False,
+) -&gt; ut.Array | tuple[ut.Array, list[Portfolio]]:
+    r&#34;&#34;&#34;Evaluates a strategy with fixed proportions in bonds and zips.
+
+    At every event time $t_m$, the proportions of the portfolio wealth invested
+    into zero-coupon bond and stock zip with maturity $T_k$ equal
+    $\pi_k^{\text{bond}}$ and $\pi_k^{\text{zip}}$, respectively.
+
+    Args:
+        initial_wealth (float): The initial wealth $V(t_0)$ of the strategy.
+        proportions (ut.Array): The NumPy array of shape `(n_maturities, 3)`
+            representing the table
+
+            `(maturities, bond_proportions, zip_proportions)`,
+
+            where
+
+            - `maturities`: the column of maturities $(T_k)$. This vector is
+              strictly increasing and its first element is greater than or equal
+              to the last event time $t_M$ in the `model`.
+            - `bond_proportions`: the column of bonds proportions
+              $(\pi^{\text{bond}}_k)$. At event time $t_m$, the value of the
+              position in bonds for maturity $T_k$ is
+              $$
+              a(t_m,T_k) D(t_m,T_k) = \pi_k^{\text{bond}} V(t_m)
+              $$
+            - `zip_proportions`: the column of zips proportions
+              $(\pi^{\text{zip}}_k)$. At event time $t_m$, the value of the
+              position in zips for maturity $T_k$ is
+              $$
+              b(t_m,T_k) D(t_m,T_k) F(t_m,T_k) = \pi_k^{\text{zip}} V(t_m)
+              $$
+              Of course, we have
+              $$
+              \sum_k \left( \pi_k^{\text{bond}}+ \pi_k^{\text{zip}} \right) = 1
+              $$
+
+        model (am.Model): A single asset model with event times
+            $(t_0,\dots,t_{M})$ and 1D paths. The last event time is the
+            maturity for the investment strategy: $T=t_M$.
+        show_portfolio (bool): The boolean controlling the output. If `True`,
+            then both wealth and portfolio evolutions (families of bonds and
+            zips) are shown. If `False` (default), then only wealth evolution is
+            shown.
+
+    Returns:
+         ut.Array | tuple[ut.Array, list[Portfolio]]: If `show_portfolio =
+            False`, then the function returns the portfolio values
+            $(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+            `(ntimes,)`.
+
+            If `show_portfolio = True`, then the function also returns a list of
+                `Portfolio` classes at times $(t_m)_{m=0,\dots,M-1}$. The
+            number of elements in the list equals `ntimes-1`.
+
+            The element of the list with index $m$ shows the composition of the
+            portfolio, that is, the number of zero-coupon bonds and zips
+            *between* event times $t_m$ and $t_{m+1}$.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Evaluates a strategy with fixed proportions in bonds and zips.</p>
+<p>At every event time $t_m$, the proportions of the portfolio wealth invested
+into zero-coupon bond and stock zip with maturity $T_k$ equal
+$\pi_k^{\text{bond}}$ and $\pi_k^{\text{zip}}$, respectively.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>initial_wealth</code></strong> :&ensp;<code>float</code></dt>
+<dd>The initial wealth $V(t_0)$ of the strategy.</dd>
+<dt><strong><code>proportions</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>
+<p>The NumPy array of shape <code>(n_maturities, 3)</code>
+representing the table</p>
+<p><code>(maturities, bond_proportions, zip_proportions)</code>,</p>
+<p>where</p>
+<ul>
+<li><code>maturities</code>: the column of maturities $(T_k)$. This vector is
+strictly increasing and its first element is greater than or equal
+to the last event time $t_M$ in the <code>model</code>.</li>
+<li><code>bond_proportions</code>: the column of bonds proportions
+$(\pi^{\text{bond}}_k)$. At event time $t_m$, the value of the
+position in bonds for maturity $T_k$ is
+<span><span class="MathJax_Preview">
+a(t_m,T_k) D(t_m,T_k) = \pi_k^{\text{bond}} V(t_m)
+</span><script type="math/tex; mode=display">
+a(t_m,T_k) D(t_m,T_k) = \pi_k^{\text{bond}} V(t_m)
+</script></span></li>
+<li><code>zip_proportions</code>: the column of zips proportions
+$(\pi^{\text{zip}}_k)$. At event time $t_m$, the value of the
+position in zips for maturity $T_k$ is
+<span><span class="MathJax_Preview">
+b(t_m,T_k) D(t_m,T_k) F(t_m,T_k) = \pi_k^{\text{zip}} V(t_m)
+</span><script type="math/tex; mode=display">
+b(t_m,T_k) D(t_m,T_k) F(t_m,T_k) = \pi_k^{\text{zip}} V(t_m)
+</script></span>
+Of course, we have
+<span><span class="MathJax_Preview">
+\sum_k \left( \pi_k^{\text{bond}}+ \pi_k^{\text{zip}} \right) = 1
+</span><script type="math/tex; mode=display">
+\sum_k \left( \pi_k^{\text{bond}}+ \pi_k^{\text{zip}} \right) = 1
+</script></span></li>
+</ul>
+</dd>
+<dt><strong><code>model</code></strong> :&ensp;<code>am.Model</code></dt>
+<dd>A single asset model with event times
+$(t_0,\dots,t_{M})$ and 1D paths. The last event time is the
+maturity for the investment strategy: $T=t_M$.</dd>
+<dt><strong><code>show_portfolio</code></strong> :&ensp;<code>bool</code></dt>
+<dd>The boolean controlling the output. If <code>True</code>,
+then both wealth and portfolio evolutions (families of bonds and
+zips) are shown. If <code>False</code> (default), then only wealth evolution is
+shown.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.Array | tuple[ut.Array, list[Portfolio]]</code></dt>
+<dd>
+<p>If <code>show_portfolio =
+False</code>, then the function returns the portfolio values
+$(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+<code>(ntimes,)</code>.</p>
+<p>If <code>show_portfolio = True</code>, then the function also returns a list of
+<code><a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a></code> classes at times $(t_m)_{m=0,\dots,M-1}$. The
+number of elements in the list equals <code>ntimes-1</code>.</p>
+<p>The element of the list with index $m$ shows the composition of the
+portfolio, that is, the number of zero-coupon bonds and zips
+<em>between</em> event times $t_m$ and $t_{m+1}$.</p>
+</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_portfolio.eval_turnover"><code class="name flex">
+<span>def <span class="ident">eval_turnover</span></span>(<span>strategy: Sequence[<a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a>],<br>model: fcpy.cfl.asset_model.Model,<br>start: int = 0) ‑> float</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_turnover(
+    strategy: abc.Sequence[Portfolio], model: am.Model, start: int = 0
+) -&gt; float:
+    r&#34;&#34;&#34;Calculates the total turnover of a trading `strategy`.
+
+    The *turnover* at rebalancing time $t_{m+1}$ is defined as
+    $$
+     \frac{1}{2} \sum_k |a(t_{m+1},T_k) - a(t_m,T_k)| D(t_{m+1}, T_k) \\
+     + \frac{1}{2} \sum_l |b(t_{m+1},T_l) - b(t_m,T_l)|
+       D(t_{m+1}, T_l)F(t_{m+1}, T_l),
+    $$
+
+    where the sums are over all bonds and zips held in the strategy before and
+    after the rebalance.
+
+    Args:
+        strategy (abc.Sequence[Portfolio]): A trading strategy as a sequence of
+            `Portfolio` classes. An element of the sequence with index `idx`
+            describes the positions in zero-coupon bonds and zips between event
+            times of the `model` having indexes `start + idx` and `start + idx +
+            1`.
+        model (am.Model): A single asset model.
+        start (int): The index $m$ of the event time $t_m$ where `strategy`
+            starts. The default is 0, in which case, the strategy starts at the
+            initial time of the `model`.
+
+    Returns:
+        float: The total turnover of the trading `strategy`, that is, the sum of
+            turnovers at event times $t_{m+1},\dots,,t_{M+K-1}$, where $m$ is
+            the index `start` and $K$ is the number of elements in the list
+            `strategy.`
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Calculates the total turnover of a trading <code>strategy</code>.</p>
+<p>The <em>turnover</em> at rebalancing time $t_{m+1}$ is defined as
+<span><span class="MathJax_Preview">
+\frac{1}{2} \sum_k |a(t_{m+1},T_k) - a(t_m,T_k)| D(t_{m+1}, T_k) \\
++ \frac{1}{2} \sum_l |b(t_{m+1},T_l) - b(t_m,T_l)|
+D(t_{m+1}, T_l)F(t_{m+1}, T_l),
+</span><script type="math/tex; mode=display">
+\frac{1}{2} \sum_k |a(t_{m+1},T_k) - a(t_m,T_k)| D(t_{m+1}, T_k) \\
++ \frac{1}{2} \sum_l |b(t_{m+1},T_l) - b(t_m,T_l)|
+D(t_{m+1}, T_l)F(t_{m+1}, T_l),
+</script></span></p>
+<p>where the sums are over all bonds and zips held in the strategy before and
+after the rebalance.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>strategy</code></strong> :&ensp;<code>abc.Sequence[<a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a>]</code></dt>
+<dd>A trading strategy as a sequence of
+<code><a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a></code> classes. An element of the sequence with index <code>idx</code>
+describes the positions in zero-coupon bonds and zips between event
+times of the <code>model</code> having indexes <code>start + idx</code> and <code>start + idx +
+1</code>.</dd>
+<dt><strong><code>model</code></strong> :&ensp;<code>am.Model</code></dt>
+<dd>A single asset model.</dd>
+<dt><strong><code>start</code></strong> :&ensp;<code>int</code></dt>
+<dd>The index $m$ of the event time $t_m$ where <code>strategy</code>
+starts. The default is 0, in which case, the strategy starts at the
+initial time of the <code>model</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>float</code></dt>
+<dd>The total turnover of the trading <code>strategy</code>, that is, the sum of
+turnovers at event times $t_{m+1},\dots,,t_{M+K-1}$, where $m$ is
+the index <code>start</code> and $K$ is the number of elements in the list
+<code>strategy.</code></dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="prb.asset_portfolio.Myopic1F"><code class="flex name class">
+<span>class <span class="ident">Myopic1F</span></span>
+<span>(</span><span>initial_wealth: float,<br>model: fcpy.cfl.asset_model.Model,<br>mean_reversion: float,<br>volatilities: FloatOrArray,<br>market_prices_risk: FloatOrArray,<br>relative_risk_aversion: float)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class Myopic1F:
+    r&#34;&#34;&#34;Optimal myopic trading strategies for a 1-factor asset model.
+
+    In a 1-factor asset model, the interest rates are deterministic and the
+    forward prices $F(t,U)$ for a maturity $U$ evolve as
+    $$
+     dF(t,U) = F(t,U)  e^{-\lambda (U-t_0)} dX(t)
+             = F(t,U) e^{-\lambda (U-t)}\sigma(t)(\alpha(t) dt + dB(t)),
+    $$
+    where
+
+    - $t_0$ is the initial time.
+    - $\lambda\geq 0$ is the mean-reversion rate.
+    - $X$ is the state process:
+
+    $$
+    X(t) = \int_{t_0}^t e^{\lambda (s-t_0)}\sigma(s)(\alpha(s) ds + dB(s)).
+    $$
+
+    - $\sigma$ is a stochastic volatility process. If $\sigma$ is a
+      deterministic process, then we obtain a version of the Black model.
+
+    - $B$ is a standard Brownian motion.
+    - $\alpha$ is a stochastic process of the market price of risk ( = process
+      of Sharpe ratios).
+
+    The wealth of a self-financing strategy evolves as
+    $$
+    dV(t) = \Delta(t) dX(t) + r(t)V(t)dt,
+    $$
+    where $r(t)$ is deterministic short-term interest rate and $\Delta(t)$ is
+    the portfolio *delta* with respect to $X$:
+    $$
+        \Delta(t) =
+            \sum_{l=0}^{L-1} b(t,T_l) D(t,T_l)F(t,T_l) e^{-\lambda(T_l-t_0)}.
+    $$
+    The *myopic* optimal investment problem on time interval $[t_0,T]$ is to
+    maximize
+    $$
+        \lim_{\delta t \to 0} \frac1{\delta t} \mathbb{E}\left[
+            \frac{V(t+\delta t)-V(t)}{V(t)} - \frac{\beta}2
+        \left(\frac{V(t+\delta t)-V(t)}{V(t)}\right)^2\right]
+    $$
+    at every time $t$ with respect to $\Delta(t)$, where $\beta&gt;0$ is the
+    relative risk-aversion coefficient. Equivalently, we maximize with respect
+    to the process $(\Delta(t))$ the mean of the aggregate risk-return:
+    $$
+        \mathbb{E}\int_{t_0}^T \left[
+            \frac{dV(t)}{V(t)} - \frac{\beta}2
+        \left(\frac{dV(t)}{V(t)}\right)^2\right]
+    $$
+    The optimal $\widehat{\Delta}(t)$ equals
+    $$
+     \widehat{\Delta}(t) =
+         \frac{\alpha(t)}{\beta \sigma(t)} e^{-\lambda (t-t_0)} V(t).
+    $$
+    Given `model`, we trade only at its event times $(t_m)_{m=0,\dots,M-1}$. In
+    this case, we use the expression above to determine $\widehat{\Delta}(t_m)$
+    at time $t_m$.
+
+    &#34;&#34;&#34;
+
+    initial_wealth: float
+    &#34;&#34;&#34;The initial wealth $V(t_0)$ for the portfolio.&#34;&#34;&#34;
+
+    model: am.Model
+    r&#34;&#34;&#34;The asset model with event times $(t_0,\dots,t_{M})$ and 1D paths. The
+    last event time is the maturity for the investment strategy: $T=t_M$.&#34;&#34;&#34;
+
+    mean_reversion: float
+    r&#34;&#34;&#34;The mean reversion rate $\lambda\geq 0$.&#34;&#34;&#34;
+
+    volatilities: ut.FloatOrArray
+    r&#34;&#34;&#34;The 1D NumPy array of volatilities $(\sigma(t_m))_{m=0,\dots,M-1}$. If
+    volatilities are constant, then just a number.&#34;&#34;&#34;
+
+    market_prices_risk: ut.FloatOrArray
+    r&#34;&#34;&#34;The 1D NumPy array of market prices of risk (=Sharpe ratios)
+    $(\alpha(t_m))_{m=0,\dots,M-1}$. If the market prices of risk are constant,
+    then just a number.&#34;&#34;&#34;
+
+    relative_risk_aversion: float
+    r&#34;&#34;&#34;The relative risk aversion coefficient $\beta &gt; 0$.&#34;&#34;&#34;
+
+    def eval_strategy1(
+        self, show_portfolio: bool = False
+    ) -&gt; ut.Array | tuple[ut.Array, list[Portfolio]]:
+        r&#34;&#34;&#34;Evaluates the optimal myopic strategy of type 1.
+
+        At event time $t_m$, the optimal myopic strategy of type 1 contains only
+        zero-coupon bonds and zips expiring one-step later at event time
+        $t_{m+1}$. For $m=0,\dots,M-1$, the optimal number of zips
+        $b(t_m,t_{m+1})$ kept in the strategy on $[t_m,t_{m+1}]$ is determined
+        from the relation:
+
+        $$
+        \begin{align*}
+        \widehat{\Delta}(t_m)
+        &amp; = b(t_m,t_{m+1})D(t_m,t_{m+1})F(t_m,t_{m+1})
+        e^{-\lambda(t_{m+1}-t_0)}
+        \\
+        &amp; = \frac{\alpha(t_m)}{\beta \sigma(t_m)}
+        e^{-\lambda (t_m-t_0)} V(t_m).
+        \end{align*}
+        $$
+
+        Args:
+            show_portfolio (bool): The boolean controlling the output. If
+                `True`, then both wealth and portfolio evolutions are shown. If
+                `False` (default), then only wealth evolution is shown.
+
+        Returns:
+            ut.Array | tuple[ut.Array, list[Portfolio]]: If `show_portfolio =
+                False`, then the function returns the portfolio values
+                $(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+                `(ntimes,)`.
+
+                If `show_portfolio = True`, then the function also returns a
+                list of `Portfolio` classes at times
+                $(t_m)_{m=0,\dots,M-1}$. The number of elements in the list
+                equals `ntimes-1`.
+
+                The element of the list with index $m$ shows the composition of
+                the portfolio, that is, the number of zero-coupon bonds and zips
+                *between* event times $t_m$ and $t_{m+1}$.
+
+        &#34;&#34;&#34;
+
+    def eval_strategy2(
+        self, show_portfolio: bool = False
+    ) -&gt; ut.Array | tuple[ut.Array, list[Portfolio]]:
+        r&#34;&#34;&#34;Evaluates the optimal myopic strategy of type 2.
+
+        At event time $t_m$, the optimal myopic strategy of type 2 contains only
+        zero-coupon bonds and zips expiring at maturity $T=t_M$. For
+        $m=0,\dots,M-1$, the optimal number of zips $b(t_m,T)$ kept in the
+        strategy on $[t_m,t_{m+1}]$ is determined from the relation:
+
+        $$
+        \begin{align*}
+        \widehat{\Delta}(t_m)
+        &amp; = b(t_m,T)
+            D(t_m,T)F(t_m,T) e^{-\lambda(T-t_0)} \\
+         &amp; = \frac{\alpha(t_m)}{\beta \sigma(t_m)} e^{-\lambda (t_m-t_0)}
+        V(t_m).
+         \end{align*}
+        $$
+
+        Args:
+            show_portfolio (bool): The boolean controlling the output. If
+                `True`, then both wealth and portfolio evolutions are shown. If
+                `False` (default), then only wealth evolution is shown.
+
+        Returns:
+            ut.Array | tuple[ut.Array, list[Portfolio]]: If `show_portfolio =
+                False`, then the function returns the portfolio values
+                $(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+                `(ntimes,)`.
+
+                If `show_portfolio = True`, then the function also returns a
+                list of `Portfolio` classes at times
+                $(t_m)_{m=0,\dots,M-1}$. The number of elements in the list
+                equals `ntimes-1`.
+
+               The element of the list with index $m$ shows the composition of
+               the portfolio, that is, the number of zero-coupon bonds and zips
+               *between* event times $t_m$ and $t_{m+1}$.
+
+        &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Optimal myopic trading strategies for a 1-factor asset model.</p>
+<p>In a 1-factor asset model, the interest rates are deterministic and the
+forward prices $F(t,U)$ for a maturity $U$ evolve as
+<span><span class="MathJax_Preview">
+dF(t,U) = F(t,U)
+e^{-\lambda (U-t_0)} dX(t)
+= F(t,U) e^{-\lambda (U-t)}\sigma(t)(\alpha(t) dt + dB(t)),
+</span><script type="math/tex; mode=display">
+dF(t,U) = F(t,U)
+e^{-\lambda (U-t_0)} dX(t)
+= F(t,U) e^{-\lambda (U-t)}\sigma(t)(\alpha(t) dt + dB(t)),
+</script></span>
+where</p>
+<ul>
+<li>$t_0$ is the initial time.</li>
+<li>$\lambda\geq 0$ is the mean-reversion rate.</li>
+<li>$X$ is the state process:</li>
+</ul>
+<p><span><span class="MathJax_Preview">
+X(t) = \int_{t_0}^t e^{\lambda (s-t_0)}\sigma(s)(\alpha(s) ds + dB(s)).
+</span><script type="math/tex; mode=display">
+X(t) = \int_{t_0}^t e^{\lambda (s-t_0)}\sigma(s)(\alpha(s) ds + dB(s)).
+</script></span></p>
+<ul>
+<li>
+<p>$\sigma$ is a stochastic volatility process. If $\sigma$ is a
+deterministic process, then we obtain a version of the Black model.</p>
+</li>
+<li>
+<p>$B$ is a standard Brownian motion.</p>
+</li>
+<li>$\alpha$ is a stochastic process of the market price of risk ( = process
+of Sharpe ratios).</li>
+</ul>
+<p>The wealth of a self-financing strategy evolves as
+<span><span class="MathJax_Preview">
+dV(t) = \Delta(t) dX(t) + r(t)V(t)dt,
+</span><script type="math/tex; mode=display">
+dV(t) = \Delta(t) dX(t) + r(t)V(t)dt,
+</script></span>
+where $r(t)$ is deterministic short-term interest rate and $\Delta(t)$ is
+the portfolio <em>delta</em> with respect to $X$:
+<span><span class="MathJax_Preview">
+\Delta(t) =
+\sum_{l=0}^{L-1} b(t,T_l) D(t,T_l)F(t,T_l) e^{-\lambda(T_l-t_0)}.
+</span><script type="math/tex; mode=display">
+\Delta(t) =
+\sum_{l=0}^{L-1} b(t,T_l) D(t,T_l)F(t,T_l) e^{-\lambda(T_l-t_0)}.
+</script></span>
+The <em>myopic</em> optimal investment problem on time interval $[t_0,T]$ is to
+maximize
+<span><span class="MathJax_Preview">
+\lim_{\delta t \to 0} \frac1{\delta t} \mathbb{E}\left[
+\frac{V(t+\delta t)-V(t)}{V(t)} - \frac{\beta}2
+\left(\frac{V(t+\delta t)-V(t)}{V(t)}\right)^2\right]
+</span><script type="math/tex; mode=display">
+\lim_{\delta t \to 0} \frac1{\delta t} \mathbb{E}\left[
+\frac{V(t+\delta t)-V(t)}{V(t)} - \frac{\beta}2
+\left(\frac{V(t+\delta t)-V(t)}{V(t)}\right)^2\right]
+</script></span>
+at every time $t$ with respect to $\Delta(t)$, where $\beta&gt;0$ is the
+relative risk-aversion coefficient. Equivalently, we maximize with respect
+to the process $(\Delta(t))$ the mean of the aggregate risk-return:
+<span><span class="MathJax_Preview">
+\mathbb{E}\int_{t_0}^T \left[
+\frac{dV(t)}{V(t)} - \frac{\beta}2
+\left(\frac{dV(t)}{V(t)}\right)^2\right]
+</span><script type="math/tex; mode=display">
+\mathbb{E}\int_{t_0}^T \left[
+\frac{dV(t)}{V(t)} - \frac{\beta}2
+\left(\frac{dV(t)}{V(t)}\right)^2\right]
+</script></span>
+The optimal $\widehat{\Delta}(t)$ equals
+<span><span class="MathJax_Preview">
+\widehat{\Delta}(t) =
+\frac{\alpha(t)}{\beta \sigma(t)} e^{-\lambda (t-t_0)} V(t).
+</span><script type="math/tex; mode=display">
+\widehat{\Delta}(t) =
+\frac{\alpha(t)}{\beta \sigma(t)} e^{-\lambda (t-t_0)} V(t).
+</script></span>
+Given <code>model</code>, we trade only at its event times $(t_m)_{m=0,\dots,M-1}$. In
+this case, we use the expression above to determine $\widehat{\Delta}(t_m)$
+at time $t_m$.</p></div>
+<h3>Instance variables</h3>
+<dl>
+<dt id="prb.asset_portfolio.Myopic1F.initial_wealth"><code class="name">var <span class="ident">initial_wealth</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The initial wealth $V(t_0)$ for the portfolio.</p></div>
+</dd>
+<dt id="prb.asset_portfolio.Myopic1F.market_prices_risk"><code class="name">var <span class="ident">market_prices_risk</span> : FloatOrArray</code></dt>
+<dd>
+<div class="desc"><p>The 1D NumPy array of market prices of risk (=Sharpe ratios)
+$(\alpha(t_m))_{m=0,\dots,M-1}$. If the market prices of risk are constant,
+then just a number.</p></div>
+</dd>
+<dt id="prb.asset_portfolio.Myopic1F.mean_reversion"><code class="name">var <span class="ident">mean_reversion</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The mean reversion rate $\lambda\geq 0$.</p></div>
+</dd>
+<dt id="prb.asset_portfolio.Myopic1F.model"><code class="name">var <span class="ident">model</span> : fcpy.cfl.asset_model.Model</code></dt>
+<dd>
+<div class="desc"><p>The asset model with event times $(t_0,\dots,t_{M})$ and 1D paths. The
+last event time is the maturity for the investment strategy: $T=t_M$.</p></div>
+</dd>
+<dt id="prb.asset_portfolio.Myopic1F.relative_risk_aversion"><code class="name">var <span class="ident">relative_risk_aversion</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The relative risk aversion coefficient $\beta &gt; 0$.</p></div>
+</dd>
+<dt id="prb.asset_portfolio.Myopic1F.volatilities"><code class="name">var <span class="ident">volatilities</span> : FloatOrArray</code></dt>
+<dd>
+<div class="desc"><p>The 1D NumPy array of volatilities $(\sigma(t_m))_{m=0,\dots,M-1}$. If
+volatilities are constant, then just a number.</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="prb.asset_portfolio.Myopic1F.eval_strategy1"><code class="name flex">
+<span>def <span class="ident">eval_strategy1</span></span>(<span>self, show_portfolio: bool = False) ‑> Array | tuple[Array, list[<a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a>]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_strategy1(
+    self, show_portfolio: bool = False
+) -&gt; ut.Array | tuple[ut.Array, list[Portfolio]]:
+    r&#34;&#34;&#34;Evaluates the optimal myopic strategy of type 1.
+
+    At event time $t_m$, the optimal myopic strategy of type 1 contains only
+    zero-coupon bonds and zips expiring one-step later at event time
+    $t_{m+1}$. For $m=0,\dots,M-1$, the optimal number of zips
+    $b(t_m,t_{m+1})$ kept in the strategy on $[t_m,t_{m+1}]$ is determined
+    from the relation:
+
+    $$
+    \begin{align*}
+    \widehat{\Delta}(t_m)
+    &amp; = b(t_m,t_{m+1})D(t_m,t_{m+1})F(t_m,t_{m+1})
+    e^{-\lambda(t_{m+1}-t_0)}
+    \\
+    &amp; = \frac{\alpha(t_m)}{\beta \sigma(t_m)}
+    e^{-\lambda (t_m-t_0)} V(t_m).
+    \end{align*}
+    $$
+
+    Args:
+        show_portfolio (bool): The boolean controlling the output. If
+            `True`, then both wealth and portfolio evolutions are shown. If
+            `False` (default), then only wealth evolution is shown.
+
+    Returns:
+        ut.Array | tuple[ut.Array, list[Portfolio]]: If `show_portfolio =
+            False`, then the function returns the portfolio values
+            $(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+            `(ntimes,)`.
+
+            If `show_portfolio = True`, then the function also returns a
+            list of `Portfolio` classes at times
+            $(t_m)_{m=0,\dots,M-1}$. The number of elements in the list
+            equals `ntimes-1`.
+
+            The element of the list with index $m$ shows the composition of
+            the portfolio, that is, the number of zero-coupon bonds and zips
+            *between* event times $t_m$ and $t_{m+1}$.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Evaluates the optimal myopic strategy of type 1.</p>
+<p>At event time $t_m$, the optimal myopic strategy of type 1 contains only
+zero-coupon bonds and zips expiring one-step later at event time
+$t_{m+1}$. For $m=0,\dots,M-1$, the optimal number of zips
+$b(t_m,t_{m+1})$ kept in the strategy on $[t_m,t_{m+1}]$ is determined
+from the relation:</p>
+<p><span><span class="MathJax_Preview">
+\begin{align*}
+\widehat{\Delta}(t_m)
+&amp; = b(t_m,t_{m+1})D(t_m,t_{m+1})F(t_m,t_{m+1})
+e^{-\lambda(t_{m+1}-t_0)}
+\\
+&amp; = \frac{\alpha(t_m)}{\beta \sigma(t_m)}
+e^{-\lambda (t_m-t_0)} V(t_m).
+\end{align*}
+</span><script type="math/tex; mode=display">
+\begin{align*}
+\widehat{\Delta}(t_m)
+& = b(t_m,t_{m+1})D(t_m,t_{m+1})F(t_m,t_{m+1})
+e^{-\lambda(t_{m+1}-t_0)}
+\\
+& = \frac{\alpha(t_m)}{\beta \sigma(t_m)}
+e^{-\lambda (t_m-t_0)} V(t_m).
+\end{align*}
+</script></span></p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>show_portfolio</code></strong> :&ensp;<code>bool</code></dt>
+<dd>The boolean controlling the output. If
+<code>True</code>, then both wealth and portfolio evolutions are shown. If
+<code>False</code> (default), then only wealth evolution is shown.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.Array | tuple[ut.Array, list[Portfolio]]</code></dt>
+<dd>
+<p>If <code>show_portfolio =
+False</code>, then the function returns the portfolio values
+$(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+<code>(ntimes,)</code>.</p>
+<p>If <code>show_portfolio = True</code>, then the function also returns a
+list of <code><a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a></code> classes at times
+$(t_m)_{m=0,\dots,M-1}$. The number of elements in the list
+equals <code>ntimes-1</code>.</p>
+<p>The element of the list with index $m$ shows the composition of
+the portfolio, that is, the number of zero-coupon bonds and zips
+<em>between</em> event times $t_m$ and $t_{m+1}$.</p>
+</dd>
+</dl></div>
+</dd>
+<dt id="prb.asset_portfolio.Myopic1F.eval_strategy2"><code class="name flex">
+<span>def <span class="ident">eval_strategy2</span></span>(<span>self, show_portfolio: bool = False) ‑> Array | tuple[Array, list[<a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a>]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_strategy2(
+    self, show_portfolio: bool = False
+) -&gt; ut.Array | tuple[ut.Array, list[Portfolio]]:
+    r&#34;&#34;&#34;Evaluates the optimal myopic strategy of type 2.
+
+    At event time $t_m$, the optimal myopic strategy of type 2 contains only
+    zero-coupon bonds and zips expiring at maturity $T=t_M$. For
+    $m=0,\dots,M-1$, the optimal number of zips $b(t_m,T)$ kept in the
+    strategy on $[t_m,t_{m+1}]$ is determined from the relation:
+
+    $$
+    \begin{align*}
+    \widehat{\Delta}(t_m)
+    &amp; = b(t_m,T)
+        D(t_m,T)F(t_m,T) e^{-\lambda(T-t_0)} \\
+     &amp; = \frac{\alpha(t_m)}{\beta \sigma(t_m)} e^{-\lambda (t_m-t_0)}
+    V(t_m).
+     \end{align*}
+    $$
+
+    Args:
+        show_portfolio (bool): The boolean controlling the output. If
+            `True`, then both wealth and portfolio evolutions are shown. If
+            `False` (default), then only wealth evolution is shown.
+
+    Returns:
+        ut.Array | tuple[ut.Array, list[Portfolio]]: If `show_portfolio =
+            False`, then the function returns the portfolio values
+            $(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+            `(ntimes,)`.
+
+            If `show_portfolio = True`, then the function also returns a
+            list of `Portfolio` classes at times
+            $(t_m)_{m=0,\dots,M-1}$. The number of elements in the list
+            equals `ntimes-1`.
+
+           The element of the list with index $m$ shows the composition of
+           the portfolio, that is, the number of zero-coupon bonds and zips
+           *between* event times $t_m$ and $t_{m+1}$.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Evaluates the optimal myopic strategy of type 2.</p>
+<p>At event time $t_m$, the optimal myopic strategy of type 2 contains only
+zero-coupon bonds and zips expiring at maturity $T=t_M$. For
+$m=0,\dots,M-1$, the optimal number of zips $b(t_m,T)$ kept in the
+strategy on $[t_m,t_{m+1}]$ is determined from the relation:</p>
+<p><span><span class="MathJax_Preview">
+\begin{align*}
+\widehat{\Delta}(t_m)
+&amp; = b(t_m,T)
+D(t_m,T)F(t_m,T) e^{-\lambda(T-t_0)} \\
+&amp; = \frac{\alpha(t_m)}{\beta \sigma(t_m)} e^{-\lambda (t_m-t_0)}
+V(t_m).
+\end{align*}
+</span><script type="math/tex; mode=display">
+\begin{align*}
+\widehat{\Delta}(t_m)
+& = b(t_m,T)
+D(t_m,T)F(t_m,T) e^{-\lambda(T-t_0)} \\
+& = \frac{\alpha(t_m)}{\beta \sigma(t_m)} e^{-\lambda (t_m-t_0)}
+V(t_m).
+\end{align*}
+</script></span></p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>show_portfolio</code></strong> :&ensp;<code>bool</code></dt>
+<dd>The boolean controlling the output. If
+<code>True</code>, then both wealth and portfolio evolutions are shown. If
+<code>False</code> (default), then only wealth evolution is shown.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.Array | tuple[ut.Array, list[Portfolio]]</code></dt>
+<dd>
+<p>If <code>show_portfolio =
+False</code>, then the function returns the portfolio values
+$(V(t_m))_{m=0,\dots,M}$, as a 1D NumPy array with shape
+<code>(ntimes,)</code>.</p>
+<p>If <code>show_portfolio = True</code>, then the function also returns a
+list of <code><a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a></code> classes at times
+$(t_m)_{m=0,\dots,M-1}$. The number of elements in the list
+equals <code>ntimes-1</code>.</p>
+<p>The element of the list with index $m$ shows the composition of
+the portfolio, that is, the number of zero-coupon bonds and zips
+<em>between</em> event times $t_m$ and $t_{m+1}$.</p>
+</dd>
+</dl></div>
+</dd>
+</dl>
+</dd>
+<dt id="prb.asset_portfolio.Portfolio"><code class="flex name class">
+<span>class <span class="ident">Portfolio</span></span>
+<span>(</span><span>bonds: Array, zips: Array)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class Portfolio(irp.Portfolio):
+    &#34;&#34;&#34;Portfolio of zero-coupon bonds and stock zips.&#34;&#34;&#34;
+
+    zips: ut.Array
+    &#34;&#34;&#34;A 2D NumPy array of shape `(npayments,2)` describing the position
+    (maturity,quantity) in zips. The column of maturities is strictly
+    increasing. &#34;&#34;&#34;
+
+    def eval_zips(self, idx_event_time: int, model: am.Model) -&gt; float:
+        r&#34;&#34;&#34;Evaluates the value of zips.
+
+        The computations are done at the event time with index `idx_event_time`
+        in the framework of `model`.
+
+        Args:
+            idx_event_time (int): The index of event time in `model`. The
+                corresponding event time `model.event_times[idx_event_time]`
+                needs to be smaller than or equal to every maturity in `zips`.
+            model (am.Model): A single asset model.
+
+        Returns:
+            float: The value of the `zips`.
+
+        &#34;&#34;&#34;
+        if self.zips.size == 0:
+            return 0.0
+        maturities = self.zips[:, 0]
+        amounts = self.zips[:, 1]
+        event_time = model.event_times[idx_event_time]
+        assert maturities[0] &gt;= event_time
+        assert np.all(np.diff(maturities) &gt; 0)
+        zip_values = model.get_discount(
+            idx_event_time, maturities
+        ) * model.get_forward(idx_event_time, maturities)
+        return float(zip_values @ amounts)</code></pre>
+</details>
+<div class="desc"><p>Portfolio of zero-coupon bonds and stock zips.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>fcpy.cfl.interest_rate_portfolio.Portfolio</li>
+</ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="prb.asset_portfolio.Portfolio.zips"><code class="name">var <span class="ident">zips</span> : Array</code></dt>
+<dd>
+<div class="desc"><p>A 2D NumPy array of shape <code>(npayments,2)</code> describing the position
+(maturity,quantity) in zips. The column of maturities is strictly
+increasing.</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="prb.asset_portfolio.Portfolio.eval_zips"><code class="name flex">
+<span>def <span class="ident">eval_zips</span></span>(<span>self, idx_event_time: int, model: fcpy.cfl.asset_model.Model) ‑> float</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def eval_zips(self, idx_event_time: int, model: am.Model) -&gt; float:
+    r&#34;&#34;&#34;Evaluates the value of zips.
+
+    The computations are done at the event time with index `idx_event_time`
+    in the framework of `model`.
+
+    Args:
+        idx_event_time (int): The index of event time in `model`. The
+            corresponding event time `model.event_times[idx_event_time]`
+            needs to be smaller than or equal to every maturity in `zips`.
+        model (am.Model): A single asset model.
+
+    Returns:
+        float: The value of the `zips`.
+
+    &#34;&#34;&#34;
+    if self.zips.size == 0:
+        return 0.0
+    maturities = self.zips[:, 0]
+    amounts = self.zips[:, 1]
+    event_time = model.event_times[idx_event_time]
+    assert maturities[0] &gt;= event_time
+    assert np.all(np.diff(maturities) &gt; 0)
+    zip_values = model.get_discount(
+        idx_event_time, maturities
+    ) * model.get_forward(idx_event_time, maturities)
+    return float(zip_values @ amounts)</code></pre>
+</details>
+<div class="desc"><p>Evaluates the value of zips.</p>
+<p>The computations are done at the event time with index <code>idx_event_time</code>
+in the framework of <code>model</code>.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>idx_event_time</code></strong> :&ensp;<code>int</code></dt>
+<dd>The index of event time in <code>model</code>. The
+corresponding event time <code>model.event_times[idx_event_time]</code>
+needs to be smaller than or equal to every maturity in <code>zips</code>.</dd>
+<dt><strong><code>model</code></strong> :&ensp;<code>am.Model</code></dt>
+<dd>A single asset model.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>float</code></dt>
+<dd>The value of the <code>zips</code>.</dd>
+</dl></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="prb" href="index.html">prb</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="prb.asset_portfolio.eval_strategy1" href="#prb.asset_portfolio.eval_strategy1">eval_strategy1</a></code></li>
+<li><code><a title="prb.asset_portfolio.eval_strategy2" href="#prb.asset_portfolio.eval_strategy2">eval_strategy2</a></code></li>
+<li><code><a title="prb.asset_portfolio.eval_turnover" href="#prb.asset_portfolio.eval_turnover">eval_turnover</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="prb.asset_portfolio.Myopic1F" href="#prb.asset_portfolio.Myopic1F">Myopic1F</a></code></h4>
+<ul class="">
+<li><code><a title="prb.asset_portfolio.Myopic1F.eval_strategy1" href="#prb.asset_portfolio.Myopic1F.eval_strategy1">eval_strategy1</a></code></li>
+<li><code><a title="prb.asset_portfolio.Myopic1F.eval_strategy2" href="#prb.asset_portfolio.Myopic1F.eval_strategy2">eval_strategy2</a></code></li>
+<li><code><a title="prb.asset_portfolio.Myopic1F.initial_wealth" href="#prb.asset_portfolio.Myopic1F.initial_wealth">initial_wealth</a></code></li>
+<li><code><a title="prb.asset_portfolio.Myopic1F.market_prices_risk" href="#prb.asset_portfolio.Myopic1F.market_prices_risk">market_prices_risk</a></code></li>
+<li><code><a title="prb.asset_portfolio.Myopic1F.mean_reversion" href="#prb.asset_portfolio.Myopic1F.mean_reversion">mean_reversion</a></code></li>
+<li><code><a title="prb.asset_portfolio.Myopic1F.model" href="#prb.asset_portfolio.Myopic1F.model">model</a></code></li>
+<li><code><a title="prb.asset_portfolio.Myopic1F.relative_risk_aversion" href="#prb.asset_portfolio.Myopic1F.relative_risk_aversion">relative_risk_aversion</a></code></li>
+<li><code><a title="prb.asset_portfolio.Myopic1F.volatilities" href="#prb.asset_portfolio.Myopic1F.volatilities">volatilities</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="prb.asset_portfolio.Portfolio" href="#prb.asset_portfolio.Portfolio">Portfolio</a></code></h4>
+<ul class="">
+<li><code><a title="prb.asset_portfolio.Portfolio.eval_zips" href="#prb.asset_portfolio.Portfolio.eval_zips">eval_zips</a></code></li>
+<li><code><a title="prb.asset_portfolio.Portfolio.zips" href="#prb.asset_portfolio.Portfolio.zips">zips</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

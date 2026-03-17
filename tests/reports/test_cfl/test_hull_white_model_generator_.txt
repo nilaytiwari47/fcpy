@@ -1,0 +1,45 @@
+Report on test_hull_white_model_generator_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.148124
+
+test_hull_white_model_generator_, 3 points out of 3
+
+parameters, 0 points out of 0
+make_generator, 3 points out of 3
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+interest rate:
+┌                                                      ┐
+│ 0.01  0.02  0.03  0.04  0.05  0.06  0.07  0.08  0.09 │
+└                                                      ┘
+mean reversion: 0.05
+volatility: 0.02
+seed: 2026
+market price of risk: 0.1
+
+
+make_generator, 3 points out of 3
+
+event times:
+┌                                                      ┐
+│ 0.25  0.875  1.5  2.125  2.75  3.375  4  4.625  5.25 │
+└                                                      ┘
+maturity of discount factor: 5.25
+discount factors at event times:
+┌                                                                        ┐
+│ 0.9512  0.9048  0.8607  0.8187  0.7788  0.7408  0.7047  0.6703  0.6376 │
+│ 0.9566  0.9156  0.8764  0.8389  0.803   0.7686  0.7357  0.7042  0.6741 │
+│ 0.9632  0.9277  0.8936  0.8607  0.829   0.7985  0.7691  0.7408  0.7136 │
+│ 0.9684  0.9386  0.9097  0.8817  0.8546  0.8283  0.8028  0.7781  0.7542 │
+│ 0.9758  0.9517  0.9282  0.9053  0.883   0.8612  0.8399  0.8192  0.7989 │
+│ 0.9822  0.9639  0.946   0.9285  0.9112  0.8943  0.8777  0.8614  0.8454 │
+│ 0.9882  0.9759  0.9638  0.9518   0.94   0.9283  0.9168  0.9054  0.8941 │
+│ 0.9951  0.9889  0.9827  0.9766  0.9705  0.9645  0.9584  0.9525  0.9465 │
+│   1       1       1       1       1       1       1       1       1    │
+└                                                                        ┘
+
+

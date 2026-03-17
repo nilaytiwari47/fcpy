@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>cfl.multi_brownian_generator API documentation</title>
+<meta name="description" content="Generators for multi-dimensional Brownian motion …">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>cfl.multi_brownian_generator</code></h1>
+</header>
+<section id="section-intro">
+<p>Generators for multi-dimensional Brownian motion.</p>
+<p>This module provides factory functions to construct generators for
+multi-dimensional Brownian motion with independent and correlated
+components. A $d$-dimensional Brownian motion $X$ evolves as
+<span><span class="MathJax_Preview">
+X(t) = X(t_0) + \int_{t_0}^t \Sigma(s) dB(s),
+</span><script type="math/tex; mode=display">
+X(t) = X(t_0) + \int_{t_0}^t \Sigma(s) dB(s),
+</script></span>
+where $B$ is a $d$-dimensional standard Brownian motion and $\Sigma(t)$ is
+a $d \times d$ volatility matrix.</p>
+<p>The module contains the following type aliases:</p>
+<p><code>type Factory = abc.Callable[[Parameters], pg.Generator]</code>: A factory of
+generators for a multi-dimensional Brownian motion with correlated components.</p>
+<ul>
+<li>
+<p><code><a title="cfl.multi_brownian_generator.Parameters" href="#cfl.multi_brownian_generator.Parameters">Parameters</a></code>: The parameters of a multi-dimensional Brownian motion with
+correlated components.</p>
+</li>
+<li>
+<p><code>pg.Generator</code>: A generator for a multi-dimensional Brownian motion with
+correlated components.</p>
+</li>
+</ul>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="cfl.multi_brownian_generator.make_cf"><code class="name flex">
+<span>def <span class="ident">make_cf</span></span>(<span>params: <a title="cfl.multi_brownian_generator.Parameters" href="#cfl.multi_brownian_generator.Parameters">Parameters</a>) ‑> ChFunction</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_cf(
+    params: Parameters,
+) -&gt; ut.ChFunction:
+    r&#34;&#34;&#34;Make the CF for a multi-dimensional Brownian motion.
+
+    Args:
+        params (mbg.Parameters): The parameters of a
+            multi-dimensional Brownian motion with correlated components.
+
+    Returns:
+        ut.ChFunction: The characteristic function $\phi$ for a
+            $d$ Brownian motion $X$:
+            $$
+            \phi((t_n), (\lambda_n)) = \mathbb{E}\left[
+            \exp\left(i \sum_n \langle \lambda_n, X(t_n)\rangle \right)\right],
+            \quad t_n\geq t_0, \; \lambda_n \in \mathbb{R}^d,
+            $$
+            where $\langle x, y\rangle$ is the scalar product on $\mathbb{R}^d$.
+
+    &#34;&#34;&#34;
+    return functools.partial(_compute_cf, params=params)</code></pre>
+</details>
+<div class="desc"><p>Make the CF for a multi-dimensional Brownian motion.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code>mbg.Parameters</code></dt>
+<dd>The parameters of a
+multi-dimensional Brownian motion with correlated components.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.ChFunction</code></dt>
+<dd>The characteristic function $\phi$ for a
+$d$ Brownian motion $X$:
+<span><span class="MathJax_Preview">
+\phi((t_n), (\lambda_n)) = \mathbb{E}\left[
+\exp\left(i \sum_n \langle \lambda_n, X(t_n)\rangle \right)\right],
+\quad t_n\geq t_0, \; \lambda_n \in \mathbb{R}^d,
+</span><script type="math/tex; mode=display">
+\phi((t_n), (\lambda_n)) = \mathbb{E}\left[
+\exp\left(i \sum_n \langle \lambda_n, X(t_n)\rangle \right)\right],
+\quad t_n\geq t_0, \; \lambda_n \in \mathbb{R}^d,
+</script></span>
+where $\langle x, y\rangle$ is the scalar product on $\mathbb{R}^d$.</dd>
+</dl></div>
+</dd>
+<dt id="cfl.multi_brownian_generator.make_factory"><code class="name flex">
+<span>def <span class="ident">make_factory</span></span>(<span>brownian_factory: Factory) ‑> Factory</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_factory(brownian_factory: bg.Factory) -&gt; Factory:
+    &#34;&#34;&#34;Make a factory of generators for a correlated Brownian motions.
+
+    Given a NumPy vector of event times, the generator is constructed from
+    independent Brownian motions using rotations of increments between event
+    times.
+
+    Args:
+        brownian_factory (bg.Factory): Factory for 1D Brownian motion used in
+            the construction.
+
+    Returns:
+        Factory: A factory of generators for a multi-dimensional Brownian motion
+            with correlated components.
+
+    &#34;&#34;&#34;
+    return functools.partial(
+        _build_generator, brownian_factory=brownian_factory
+    )</code></pre>
+</details>
+<div class="desc"><p>Make a factory of generators for a correlated Brownian motions.</p>
+<p>Given a NumPy vector of event times, the generator is constructed from
+independent Brownian motions using rotations of increments between event
+times.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>brownian_factory</code></strong> :&ensp;<code>bg.Factory</code></dt>
+<dd>Factory for 1D Brownian motion used in
+the construction.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>Factory</code></dt>
+<dd>A factory of generators for a multi-dimensional Brownian motion
+with correlated components.</dd>
+</dl></div>
+</dd>
+<dt id="cfl.multi_brownian_generator.make_independent_generator"><code class="name flex">
+<span>def <span class="ident">make_independent_generator</span></span>(<span>initial_time: float,<br>initial_values: Array,<br>average_variance_functions: Sequence[FloatArrayFunction],<br>brownian_factory: Factory) ‑> fcpy.cfl.process_generator.Generator</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_independent_generator(
+    initial_time: float,
+    initial_values: ut.Array,
+    average_variance_functions: abc.Sequence[ut.FloatArrayFunction],
+    brownian_factory: bg.Factory,
+) -&gt; pg.Generator:
+    &#34;&#34;&#34;Construct a generator for Brownian motion with independent components.
+
+    Each component is produced by calling the provided brownian generator
+    with its own `Parameters`.
+
+    Args:
+        initial_time (float): Common initial time for all components.
+        initial_values (ut.Array): Initial values for each component;
+            its length defines the dimension.
+        average_variance_functions (abc.Sequence[ut.FloatArrayFunction]): Per
+            component average variance functions; must have the same length as
+            `initial_values`.
+        brownian_factory (bg.Factory): Factory for 1D Brownian
+            motion.
+
+    Returns:
+        pg.Generator: A generator that produces paths of Brownian
+            motion with independent components.
+
+    &#34;&#34;&#34;
+    if len(initial_values) != len(average_variance_functions):
+        raise ValueError(&#34;&#34;&#34;Initial values and variance functions have different
+        sizes&#34;&#34;&#34;)
+
+    generators = [
+        brownian_factory(
+            bg.Parameters(
+                initial_time, initial_value, average_variance_function
+            )
+        )
+        for initial_value, average_variance_function in zip(
+            initial_values, average_variance_functions
+        )
+    ]
+
+    return pg.transform(
+        generators, inner_time_func=None, outer_ufunc=lambda path: path
+    )</code></pre>
+</details>
+<div class="desc"><p>Construct a generator for Brownian motion with independent components.</p>
+<p>Each component is produced by calling the provided brownian generator
+with its own <code><a title="cfl.multi_brownian_generator.Parameters" href="#cfl.multi_brownian_generator.Parameters">Parameters</a></code>.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>initial_time</code></strong> :&ensp;<code>float</code></dt>
+<dd>Common initial time for all components.</dd>
+<dt><strong><code>initial_values</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>Initial values for each component;
+its length defines the dimension.</dd>
+<dt><strong><code>average_variance_functions</code></strong> :&ensp;<code>abc.Sequence[ut.FloatArrayFunction]</code></dt>
+<dd>Per
+component average variance functions; must have the same length as
+<code>initial_values</code>.</dd>
+<dt><strong><code>brownian_factory</code></strong> :&ensp;<code>bg.Factory</code></dt>
+<dd>Factory for 1D Brownian
+motion.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>pg.Generator</code></dt>
+<dd>A generator that produces paths of Brownian
+motion with independent components.</dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="cfl.multi_brownian_generator.Parameters"><code class="flex name class">
+<span>class <span class="ident">Parameters</span></span>
+<span>(</span><span>initial_time: float,<br>initial_values: Array,<br>average_covariance_function: FloatArrayFunction)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class Parameters:
+    r&#34;&#34;&#34;Parameters of a $d$-dimensional correlated Brownian motion.
+
+    A $d$-dimensional Brownian motion $X$ evolves as
+    $$
+        X(t) = X(t_0) + \int_{t_0}^t \Sigma(s) dB(s),
+    $$
+    where $B$ is a $d$-dimensional standard Brownian motion and $\Sigma(t)$ is
+    a $d \times d$ volatility matrix. The spot covariance matrix is
+    $C(t) = \Sigma(t) \Sigma(t)^T$.
+    &#34;&#34;&#34;
+
+    initial_time: float
+    &#34;&#34;&#34;The initial time $t_0$.&#34;&#34;&#34;
+    initial_values: ut.Array
+    &#34;&#34;&#34;The vector of initial values $X(t_0)$ is a 1D NumPy array of shape
+       $(d,)$.
+    &#34;&#34;&#34;
+    average_covariance_function: ut.FloatArrayFunction
+    r&#34;&#34;&#34;The average covariance function $V$.
+
+    For a 1D array of times $t_1, \dots, t_n$, this callable returns a 3D
+    array of shape $(n, d, d)$ containing the average covariance matrices
+    $$
+        V(t_k) = \frac{1}{t_k-t_0} \int_{t_0}^{t_k} C(s) ds
+    $$
+    for each time $t_k$.
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Parameters of a $d$-dimensional correlated Brownian motion.</p>
+<p>A $d$-dimensional Brownian motion $X$ evolves as
+<span><span class="MathJax_Preview">
+X(t) = X(t_0) + \int_{t_0}^t \Sigma(s) dB(s),
+</span><script type="math/tex; mode=display">
+X(t) = X(t_0) + \int_{t_0}^t \Sigma(s) dB(s),
+</script></span>
+where $B$ is a $d$-dimensional standard Brownian motion and $\Sigma(t)$ is
+a $d \times d$ volatility matrix. The spot covariance matrix is
+$C(t) = \Sigma(t) \Sigma(t)^T$.</p></div>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.multi_brownian_generator.Parameters.average_covariance_function"><code class="name">var <span class="ident">average_covariance_function</span> : FloatArrayFunction</code></dt>
+<dd>
+<div class="desc"><p>The average covariance function $V$.</p>
+<p>For a 1D array of times $t_1, \dots, t_n$, this callable returns a 3D
+array of shape $(n, d, d)$ containing the average covariance matrices
+<span><span class="MathJax_Preview">
+V(t_k) = \frac{1}{t_k-t_0} \int_{t_0}^{t_k} C(s) ds
+</span><script type="math/tex; mode=display">
+V(t_k) = \frac{1}{t_k-t_0} \int_{t_0}^{t_k} C(s) ds
+</script></span>
+for each time $t_k$.</p></div>
+</dd>
+<dt id="cfl.multi_brownian_generator.Parameters.initial_time"><code class="name">var <span class="ident">initial_time</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The initial time $t_0$.</p></div>
+</dd>
+<dt id="cfl.multi_brownian_generator.Parameters.initial_values"><code class="name">var <span class="ident">initial_values</span> : Array</code></dt>
+<dd>
+<div class="desc"><p>The vector of initial values $X(t_0)$ is a 1D NumPy array of shape
+$(d,)$.</p></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="cfl" href="index.html">cfl</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="cfl.multi_brownian_generator.make_cf" href="#cfl.multi_brownian_generator.make_cf">make_cf</a></code></li>
+<li><code><a title="cfl.multi_brownian_generator.make_factory" href="#cfl.multi_brownian_generator.make_factory">make_factory</a></code></li>
+<li><code><a title="cfl.multi_brownian_generator.make_independent_generator" href="#cfl.multi_brownian_generator.make_independent_generator">make_independent_generator</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="cfl.multi_brownian_generator.Parameters" href="#cfl.multi_brownian_generator.Parameters">Parameters</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.multi_brownian_generator.Parameters.average_covariance_function" href="#cfl.multi_brownian_generator.Parameters.average_covariance_function">average_covariance_function</a></code></li>
+<li><code><a title="cfl.multi_brownian_generator.Parameters.initial_time" href="#cfl.multi_brownian_generator.Parameters.initial_time">initial_time</a></code></li>
+<li><code><a title="cfl.multi_brownian_generator.Parameters.initial_values" href="#cfl.multi_brownian_generator.Parameters.initial_values">initial_values</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

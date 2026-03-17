@@ -1,0 +1,33 @@
+Report on test_stats
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.148763
+
+test_stats, 4 points out of 4
+
+eval_mean, 2 points out of 2
+eval_mean_var, 2 points out of 2
+
+
+eval_mean, 2 points out of 2
+
+exact mean: 0.
+exact std of mean: 0.01
+estimated mean: -0.0044
+estimated std of mean: 0.01
+mean error in its stds: 0.4398
+std relative error: 0.0014
+number of paths:: 10000
+
+
+eval_mean_var, 2 points out of 2
+
+exact mean: 0.
+exact var: 1.
+estimated mean: -0.0222
+estimated var: 1.0124
+mean error in its stds: 2.224
+var error in its stds: 0.8745
+number of paths:: 10000
+
+

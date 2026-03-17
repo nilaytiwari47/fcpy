@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>cfl.ou_generator API documentation</title>
+<meta name="description" content="Generators for the Ornstein-Uhlenbeck process …">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>cfl.ou_generator</code></h1>
+</header>
+<section id="section-intro">
+<p>Generators for the Ornstein-Uhlenbeck process.</p>
+<p>This module provides factory functions for generating sample paths of the
+Ornstein-Uhlenbeck (OU) process, its drift and martingale components, and its
+bridges.</p>
+<p>The OU process $X$ solves the linear stochastic differential equation:
+<span><span class="MathJax_Preview">
+dX(t) = \lambda (L - X(t)) dt + \sigma dB(t),
+</span><script type="math/tex; mode=display">
+dX(t) = \lambda (L - X(t)) dt + \sigma dB(t),
+</script></span>
+where $\lambda \geq 0$ is the mean reversion rate, $L$ is the long-term mean
+(level), $\sigma &gt; 0$ is the spot volatility, and $B$ is a standard Brownian
+motion.</p>
+<p>This module provides three types of generators:</p>
+<ol>
+<li>Standard OU generator: produces the process $X$.</li>
+<li>
+<p>Full OU generator: produces $X$, the drift term $A$, and
+the
+martingale term $M$:
+<span><span class="MathJax_Preview">
+A(t) = \lambda \int_{t_0}^t (L-X(s)) ds, \quad M(t) = \sigma B(t).
+</span><script type="math/tex; mode=display">
+A(t) = \lambda \int_{t_0}^t (L-X(s)) ds, \quad M(t) = \sigma B(t).
+</script></span></p>
+</li>
+<li>
+<p>OU bridges generator: produces conditioned paths with fixed values at
+specified times.</p>
+</li>
+</ol>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="cfl.ou_generator.make_bridges_generator"><code class="name flex">
+<span>def <span class="ident">make_bridges_generator</span></span>(<span>params: <a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a>,<br>bridges: Array,<br>brownian_bridges_factory: BridgesFactory) ‑> fcpy.cfl.process_generator.Generator</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_bridges_generator(
+    params: Parameters,
+    bridges: ut.Array,
+    brownian_bridges_factory: bg.BridgesFactory,
+) -&gt; pg.Generator:
+    r&#34;&#34;&#34;Creates a generator of bridges for a 1D OU process.
+
+    Constructs a generator for OU process paths that are constrained to pass
+    through specified values at specified times. This is the OU analogue of
+    a Brownian bridge.
+
+    Args:
+        params (Parameters): Parameters of a 1D OU process: initial time,
+            initial value, mean-reverting rate, long term mean, and volatility.
+        bridges (ut.Array): A table `(bridge_times, bridge_values)`. The first
+            column contains strictly increasing vector of bridge times. The
+            second column contains the corresponding bridge values. The first
+            bridge time must be strictly greater than the initial time.
+        brownian_bridges_factory (bg.BridgesFactory): Factory for
+            Brownian bridge generators. It is used to generate the process of
+            Brownian bridges:
+            $$
+              Y(t) = e^{\lambda (t-t_0)} (X(t) - L)
+                   = X(t_0) - L + \sigma \int_{t_0}^t e^{-\lambda(t - s)} dB(s)
+            $$
+            taking values $Y(t_k) = e^{\lambda (t_k-t_0)}(X(t_k)-L)$ at
+            bridge times $t_k$.
+
+    Returns:
+        Generator: A process generator that yields OU bridge paths.
+            Each path is guaranteed to pass through the specified bridge
+            values at the bridge times.
+
+    &#34;&#34;&#34;
+    average_variance_function = df.make_average_variance_function(
+        initial_time=params.initial_time,
+        rate=params.rate,
+        volatility=params.volatility,
+    )
+    brownian_parameters = bg.Parameters(
+        initial_time=params.initial_time,
+        initial_value=params.initial_value - params.level,
+        average_variance_function=average_variance_function,
+    )
+    brownian_bridges = bridges.copy()
+    # bridges[:,0]: times, bridges[:,1]: values
+    brownian_bridges[:, 1] = np.exp(
+        params.rate * (bridges[:, 0] - params.initial_time)
+    ) * (bridges[:, 1] - params.level)
+    generator = brownian_bridges_factory(brownian_parameters, brownian_bridges)
+    inner_time_func = functools.partial(_inner_time_func, params)
+    outer_ufunc = functools.partial(_outer_ufunc, params)
+    return pg.transform([generator], inner_time_func, outer_ufunc)</code></pre>
+</details>
+<div class="desc"><p>Creates a generator of bridges for a 1D OU process.</p>
+<p>Constructs a generator for OU process paths that are constrained to pass
+through specified values at specified times. This is the OU analogue of
+a Brownian bridge.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code><a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a></code></dt>
+<dd>Parameters of a 1D OU process: initial time,
+initial value, mean-reverting rate, long term mean, and volatility.</dd>
+<dt><strong><code>bridges</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>A table <code>(bridge_times, bridge_values)</code>. The first
+column contains strictly increasing vector of bridge times. The
+second column contains the corresponding bridge values. The first
+bridge time must be strictly greater than the initial time.</dd>
+<dt><strong><code>brownian_bridges_factory</code></strong> :&ensp;<code>bg.BridgesFactory</code></dt>
+<dd>Factory for
+Brownian bridge generators. It is used to generate the process of
+Brownian bridges:
+<span><span class="MathJax_Preview">
+Y(t) = e^{\lambda (t-t_0)} (X(t) - L)
+= X(t_0) - L + \sigma \int_{t_0}^t e^{-\lambda(t - s)} dB(s)
+</span><script type="math/tex; mode=display">
+Y(t) = e^{\lambda (t-t_0)} (X(t) - L)
+= X(t_0) - L + \sigma \int_{t_0}^t e^{-\lambda(t - s)} dB(s)
+</script></span>
+taking values $Y(t_k) = e^{\lambda (t_k-t_0)}(X(t_k)-L)$ at
+bridge times $t_k$.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>Generator</code></dt>
+<dd>A process generator that yields OU bridge paths.
+Each path is guaranteed to pass through the specified bridge
+values at the bridge times.</dd>
+</dl></div>
+</dd>
+<dt id="cfl.ou_generator.make_cf"><code class="name flex">
+<span>def <span class="ident">make_cf</span></span>(<span>params: <a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a>) ‑> ChFunction</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_cf(params: Parameters) -&gt; ut.ChFunction:
+    r&#34;&#34;&#34;Make the characteristic function for a 1D Ornstein-Uhlenbeck process.
+
+    Args:
+        params (Parameters): The parameters of a 1D Ornstein-Uhlenbeck
+            process.
+
+    Returns:
+        ut.ChFunction: The characteristic function of a 1D Ornstein-Uhlenbeck
+            process $X$:
+            $$
+            \phi((t_n), (\lambda_n)) = \mathbb{E}\left[
+            \exp\left(i \sum_n \lambda_n X(t_n)\right)\right]
+            $$
+
+    &#34;&#34;&#34;
+    return functools.partial(_compute_cf, params=params)</code></pre>
+</details>
+<div class="desc"><p>Make the characteristic function for a 1D Ornstein-Uhlenbeck process.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code><a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a></code></dt>
+<dd>The parameters of a 1D Ornstein-Uhlenbeck
+process.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.ChFunction</code></dt>
+<dd>The characteristic function of a 1D Ornstein-Uhlenbeck
+process $X$:
+<span><span class="MathJax_Preview">
+\phi((t_n), (\lambda_n)) = \mathbb{E}\left[
+\exp\left(i \sum_n \lambda_n X(t_n)\right)\right]
+</span><script type="math/tex; mode=display">
+\phi((t_n), (\lambda_n)) = \mathbb{E}\left[
+\exp\left(i \sum_n \lambda_n X(t_n)\right)\right]
+</script></span></dd>
+</dl></div>
+</dd>
+<dt id="cfl.ou_generator.make_full_generator"><code class="name flex">
+<span>def <span class="ident">make_full_generator</span></span>(<span>params: <a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a>,<br>multi_brownian_factory: Factory) ‑> fcpy.cfl.process_generator.Generator</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_full_generator(
+    params: Parameters,
+    multi_brownian_factory: mbg.Factory,
+) -&gt; pg.Generator:
+    r&#34;&#34;&#34;Creates a generator for OU and its drift and martingale terms.
+
+    Produces the OU process $X$ together with its decomposition into drift and
+    martingale components:
+    $$
+      X(t) - X(t_0) = A(t) + M(t)
+      = \lambda \int_{t_0}^t (L - X(s)) ds + \sigma B(t),
+    $$
+    where $A(t) = \lambda \int_{t_0}^t (L - X(s)) ds$ is the drift and
+        $M(t) = \sigma B(t)$ is the martingale.
+
+    Args:
+        params (Parameters): OU process parameters (initial conditions,
+            rate, level, and volatility).
+        multi_brownian_factory (mbg.Factory): Factory of generators for
+            multi-dimensional Brownian motions. It is used to generate the
+            2-dimensional Brownian motion $(Y,M)$:
+            $$
+            Y(t) = X(t_0) - L + \sigma \int_{t_0}^t e^{\lambda(s - t_0)} dB(s)
+            \quad \text{and} \quad M(t) = \sigma B(t)
+            $$
+
+    Returns:
+        Generator: A process generator that yields paths with three
+            columns:
+
+            - Column 0: The OU process $X$.
+            - Column 1: Drift component
+              $A(t) = \lambda \int_{t_0}^t (L - X(s)) ds$.
+            - Column 2: Martingale component $M(t) = \sigma B(t)$.
+
+            Each path is a 2D array with shape `(ntimes, 3)`.
+    &#34;&#34;&#34;
+    rates = np.array([params.rate, 0.0])
+    covariances = pow(params.volatility, 2) * np.ones((2, 2))
+    average_covariance_function = df.make_average_covariance_function(
+        initial_time=params.initial_time, rates=rates, covariances=covariances
+    )
+    initial_values = np.array([params.initial_value - params.level, 0.0])
+    multi_brownian_parameters = mbg.Parameters(
+        initial_time=params.initial_time,
+        initial_values=initial_values,
+        average_covariance_function=average_covariance_function,
+    )
+    generator = multi_brownian_factory(multi_brownian_parameters)
+    inner_time_func = functools.partial(_inner_time_func, params)
+
+    def outer_ufunc(in_path: ut.Array) -&gt; ut.Array:
+        assert in_path.shape[1] == 3
+        # in_path[:,0] = e^{-\lambda(t-t_0)}
+        # in_path[:,1] = Y(t) = e^{\lambda(t-t_)}(X(t) - L)
+        # in_path[:,2] = M(t) = \sigma B(t)
+        # out_path[:,0] = X(t) = e^{\lambda (t-t_0)}Y(t) + L
+        # out_path[:,2] = M(t)
+        # out_path[:,1] = X(t) - M(t) - X(t_0)
+        out_path = np.empty_like(in_path)
+        out_path[:, 0] = in_path[:, 0] * in_path[:, 1] + params.level
+        out_path[:, 2] = in_path[:, 2]
+        out_path[:, 1] = out_path[:, 0] - out_path[:, 2] - params.initial_value
+        return out_path
+
+    return pg.transform([generator], inner_time_func, outer_ufunc)</code></pre>
+</details>
+<div class="desc"><p>Creates a generator for OU and its drift and martingale terms.</p>
+<p>Produces the OU process $X$ together with its decomposition into drift and
+martingale components:
+<span><span class="MathJax_Preview">
+X(t) - X(t_0) = A(t) + M(t)
+= \lambda \int_{t_0}^t (L - X(s)) ds + \sigma B(t),
+</span><script type="math/tex; mode=display">
+X(t) - X(t_0) = A(t) + M(t)
+= \lambda \int_{t_0}^t (L - X(s)) ds + \sigma B(t),
+</script></span>
+where $A(t) = \lambda \int_{t_0}^t (L - X(s)) ds$ is the drift and
+$M(t) = \sigma B(t)$ is the martingale.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code><a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a></code></dt>
+<dd>OU process parameters (initial conditions,
+rate, level, and volatility).</dd>
+<dt><strong><code>multi_brownian_factory</code></strong> :&ensp;<code>mbg.Factory</code></dt>
+<dd>Factory of generators for
+multi-dimensional Brownian motions. It is used to generate the
+2-dimensional Brownian motion $(Y,M)$:
+<span><span class="MathJax_Preview">
+Y(t) = X(t_0) - L + \sigma \int_{t_0}^t e^{\lambda(s - t_0)} dB(s)
+\quad \text{and} \quad M(t) = \sigma B(t)
+</span><script type="math/tex; mode=display">
+Y(t) = X(t_0) - L + \sigma \int_{t_0}^t e^{\lambda(s - t_0)} dB(s)
+\quad \text{and} \quad M(t) = \sigma B(t)
+</script></span></dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>Generator</code></dt>
+<dd>
+<p>A process generator that yields paths with three
+columns:</p>
+<ul>
+<li>Column 0: The OU process $X$.</li>
+<li>Column 1: Drift component
+$A(t) = \lambda \int_{t_0}^t (L - X(s)) ds$.</li>
+<li>Column 2: Martingale component $M(t) = \sigma B(t)$.</li>
+</ul>
+<p>Each path is a 2D array with shape <code>(ntimes, 3)</code>.</p>
+</dd>
+</dl></div>
+</dd>
+<dt id="cfl.ou_generator.make_generator"><code class="name flex">
+<span>def <span class="ident">make_generator</span></span>(<span>params: <a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a>,<br>brownian_factory: Factory) ‑> fcpy.cfl.process_generator.Generator</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_generator(
+    params: Parameters,
+    brownian_factory: bg.Factory,
+) -&gt; pg.Generator:
+    r&#34;&#34;&#34;Creates a generator for Ornstein-Uhlenbeck process paths.
+
+    Constructs a process generator that produces sample paths of the OU
+    process by transforming a Brownian motion.
+
+    Args:
+        params (Parameters): OU process parameters (initial conditions,
+            rate, level, and volatility).
+        brownian_factory (bg.Factory): Factory function that creates
+            Brownian motion generators. It is used to generate the Brownian
+            motion
+            $$
+                Y(t) = e^{\lambda (t-t_0)} (X(t) - L)
+                    = X(t_0) - L + \sigma \int_{t_0}^t e^{\lambda(s-t_0)} dB(s)
+            $$
+            The OU process $X$ is then constructed from $Y$ as
+            $$
+                X(t) = L + e^{-\lambda (t-t_0)} Y(t)
+            $$
+    Returns:
+        Generator: A generator yielding OU process paths.  Each path is a
+            2D array with shape `(ntimes,1)`, where `ntimes` is the number of
+            event times.
+    &#34;&#34;&#34;
+    average_variance_function = df.make_average_variance_function(
+        params.initial_time, params.rate, params.volatility
+    )
+    brownian_parameters = bg.Parameters(
+        initial_time=params.initial_time,
+        initial_value=params.initial_value - params.level,
+        average_variance_function=average_variance_function,
+    )
+    generator = brownian_factory(brownian_parameters)
+    inner_time_func = functools.partial(_inner_time_func, params)
+    outer_ufunc = functools.partial(_outer_ufunc, params)
+    return pg.transform([generator], inner_time_func, outer_ufunc)</code></pre>
+</details>
+<div class="desc"><p>Creates a generator for Ornstein-Uhlenbeck process paths.</p>
+<p>Constructs a process generator that produces sample paths of the OU
+process by transforming a Brownian motion.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code><a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a></code></dt>
+<dd>OU process parameters (initial conditions,
+rate, level, and volatility).</dd>
+<dt><strong><code>brownian_factory</code></strong> :&ensp;<code>bg.Factory</code></dt>
+<dd>Factory function that creates
+Brownian motion generators. It is used to generate the Brownian
+motion
+<span><span class="MathJax_Preview">
+Y(t) = e^{\lambda (t-t_0)} (X(t) - L)
+= X(t_0) - L + \sigma \int_{t_0}^t e^{\lambda(s-t_0)} dB(s)
+</span><script type="math/tex; mode=display">
+Y(t) = e^{\lambda (t-t_0)} (X(t) - L)
+= X(t_0) - L + \sigma \int_{t_0}^t e^{\lambda(s-t_0)} dB(s)
+</script></span>
+The OU process $X$ is then constructed from $Y$ as
+<span><span class="MathJax_Preview">
+X(t) = L + e^{-\lambda (t-t_0)} Y(t)
+</span><script type="math/tex; mode=display">
+X(t) = L + e^{-\lambda (t-t_0)} Y(t)
+</script></span></dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>Generator</code></dt>
+<dd>A generator yielding OU process paths.
+Each path is a
+2D array with shape <code>(ntimes,1)</code>, where <code>ntimes</code> is the number of
+event times.</dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="cfl.ou_generator.Parameters"><code class="flex name class">
+<span>class <span class="ident">Parameters</span></span>
+<span>(</span><span>initial_time: float,<br>initial_value: float,<br>rate: float,<br>level: float,<br>volatility: float)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class Parameters:
+    r&#34;&#34;&#34;Parameters defining an Ornstein-Uhlenbeck process $X$.
+
+    The OU process $X$ solves the linear SDE:
+    $$
+        dX(t) = \lambda (L - X(t)) dt + \sigma dB(t)
+    $$
+    &#34;&#34;&#34;
+
+    initial_time: float
+    r&#34;&#34;&#34;Starting time $t_0$ of the process.&#34;&#34;&#34;
+    initial_value: float
+    r&#34;&#34;&#34;Initial value $X(t_0)$.&#34;&#34;&#34;
+    rate: float
+    r&#34;&#34;&#34;Mean reversion rate $\lambda \geq 0$.&#34;&#34;&#34;
+    level: float
+    r&#34;&#34;&#34;Long-term mean $L$.&#34;&#34;&#34;
+    volatility: float
+    r&#34;&#34;&#34;Diffusion coefficient $\sigma &gt; 0$.&#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Parameters defining an Ornstein-Uhlenbeck process $X$.</p>
+<p>The OU process $X$ solves the linear SDE:
+<span><span class="MathJax_Preview">
+dX(t) = \lambda (L - X(t)) dt + \sigma dB(t)
+</span><script type="math/tex; mode=display">
+dX(t) = \lambda (L - X(t)) dt + \sigma dB(t)
+</script></span></p></div>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.ou_generator.Parameters.initial_time"><code class="name">var <span class="ident">initial_time</span> : float</code></dt>
+<dd>
+<div class="desc"><p>Starting time $t_0$ of the process.</p></div>
+</dd>
+<dt id="cfl.ou_generator.Parameters.initial_value"><code class="name">var <span class="ident">initial_value</span> : float</code></dt>
+<dd>
+<div class="desc"><p>Initial value $X(t_0)$.</p></div>
+</dd>
+<dt id="cfl.ou_generator.Parameters.level"><code class="name">var <span class="ident">level</span> : float</code></dt>
+<dd>
+<div class="desc"><p>Long-term mean $L$.</p></div>
+</dd>
+<dt id="cfl.ou_generator.Parameters.rate"><code class="name">var <span class="ident">rate</span> : float</code></dt>
+<dd>
+<div class="desc"><p>Mean reversion rate $\lambda \geq 0$.</p></div>
+</dd>
+<dt id="cfl.ou_generator.Parameters.volatility"><code class="name">var <span class="ident">volatility</span> : float</code></dt>
+<dd>
+<div class="desc"><p>Diffusion coefficient $\sigma &gt; 0$.</p></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="cfl" href="index.html">cfl</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="cfl.ou_generator.make_bridges_generator" href="#cfl.ou_generator.make_bridges_generator">make_bridges_generator</a></code></li>
+<li><code><a title="cfl.ou_generator.make_cf" href="#cfl.ou_generator.make_cf">make_cf</a></code></li>
+<li><code><a title="cfl.ou_generator.make_full_generator" href="#cfl.ou_generator.make_full_generator">make_full_generator</a></code></li>
+<li><code><a title="cfl.ou_generator.make_generator" href="#cfl.ou_generator.make_generator">make_generator</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="cfl.ou_generator.Parameters" href="#cfl.ou_generator.Parameters">Parameters</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.ou_generator.Parameters.initial_time" href="#cfl.ou_generator.Parameters.initial_time">initial_time</a></code></li>
+<li><code><a title="cfl.ou_generator.Parameters.initial_value" href="#cfl.ou_generator.Parameters.initial_value">initial_value</a></code></li>
+<li><code><a title="cfl.ou_generator.Parameters.level" href="#cfl.ou_generator.Parameters.level">level</a></code></li>
+<li><code><a title="cfl.ou_generator.Parameters.rate" href="#cfl.ou_generator.Parameters.rate">rate</a></code></li>
+<li><code><a title="cfl.ou_generator.Parameters.volatility" href="#cfl.ou_generator.Parameters.volatility">volatility</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

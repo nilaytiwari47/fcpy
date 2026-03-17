@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>cfl.interest_rate_model API documentation</title>
+<meta name="description" content="Interface for a generator of an interest-rate model.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script type="text/x-mathjax-config">MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } });</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML" integrity="sha256-kZafAc6mZvK3W3v1pHOcUix30OHQN6pU/NO2oFkqZVw=" crossorigin></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>cfl.interest_rate_model</code></h1>
+</header>
+<section id="section-intro">
+<p>Interface for a generator of an interest-rate model.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="cfl.interest_rate_model.make_determ_generator"><code class="name flex">
+<span>def <span class="ident">make_determ_generator</span></span>(<span>params: <a title="cfl.interest_rate_model.Parameters" href="#cfl.interest_rate_model.Parameters">Parameters</a>,<br>npaths: int = 2) ‑> <a title="cfl.interest_rate_model.Generator" href="#cfl.interest_rate_model.Generator">Generator</a></span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def make_determ_generator(params: Parameters, npaths: int = 2) -&gt; Generator:
+    r&#34;&#34;&#34;Creates a generator for a deterministic interest rate model.
+
+    In a deterministic model, interest rates are not random. The discount factor
+    at event time $t$ for maturity $T$ is given by
+    $$
+        D(t,T) = \frac{D(t_0,T)}{D(t_0,t)},
+    $$
+    where $t_0$ is the initial time.
+
+    Args:
+        params (Parameters): The parameters of a model with deterministic
+            interest rates.
+        npaths (int): The number of identical paths produced be the model
+              generator. The default number is 2 to avoid division by zero in
+              the computation of sample variances.
+
+    Returns:
+        Generator: A generator that produces model instances for a
+            deterministic interest rate model.
+
+    &#34;&#34;&#34;
+    return _DetermGenerator(
+        initial_time=params.initial_time,
+        discount_curve=params.discount_curve,
+        npaths=npaths,
+    )</code></pre>
+</details>
+<div class="desc"><p>Creates a generator for a deterministic interest rate model.</p>
+<p>In a deterministic model, interest rates are not random. The discount factor
+at event time $t$ for maturity $T$ is given by
+<span><span class="MathJax_Preview">
+D(t,T) = \frac{D(t_0,T)}{D(t_0,t)},
+</span><script type="math/tex; mode=display">
+D(t,T) = \frac{D(t_0,T)}{D(t_0,t)},
+</script></span>
+where $t_0$ is the initial time.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>params</code></strong> :&ensp;<code><a title="cfl.interest_rate_model.Parameters" href="#cfl.interest_rate_model.Parameters">Parameters</a></code></dt>
+<dd>The parameters of a model with deterministic
+interest rates.</dd>
+<dt><strong><code>npaths</code></strong> :&ensp;<code>int</code></dt>
+<dd>The number of identical paths produced be the model
+generator. The default number is 2 to avoid division by zero in
+the computation of sample variances.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code><a title="cfl.interest_rate_model.Generator" href="#cfl.interest_rate_model.Generator">Generator</a></code></dt>
+<dd>A generator that produces model instances for a
+deterministic interest rate model.</dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="cfl.interest_rate_model.Generator"><code class="flex name class">
+<span>class <span class="ident">Generator</span></span>
+<span>(</span><span>initial_time: float)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass(frozen=True)
+class Generator(abc.ABC):
+    &#34;&#34;&#34;An abstract factory for generating paths of an interest rate model.
+
+    Subclasses should implement the `generate` method to produce an iterator
+    over instances of interest rate `Model`.
+
+    &#34;&#34;&#34;
+
+    initial_time: float
+    &#34;&#34;&#34; The initial time of the model. It has to match the first element of
+    any vector of `event_times` passed to the `generate` function.  &#34;&#34;&#34;
+
+    @abc.abstractmethod
+    def generate(
+        self, event_times: ut.Array
+    ) -&gt; collections.abc.Iterator[Model]:
+        &#34;&#34;&#34;Generates paths of an interest rate model.
+
+        Args:
+            event_times (ut.Array): A strictly increasing sequence of times
+                for which model instances should be produced. The first element
+                must be equal to the `initial_time`.
+
+        Yields:
+            collections.abc.Iterator[Model]: An iterator that yields instances
+                of interest rate `Model`. Each instance represents a simulated
+                path of the model over `event_times`.
+
+        &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>An abstract factory for generating paths of an interest rate model.</p>
+<p>Subclasses should implement the <code>generate</code> method to produce an iterator
+over instances of interest rate <code><a title="cfl.interest_rate_model.Model" href="#cfl.interest_rate_model.Model">Model</a></code>.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>abc.ABC</li>
+</ul>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li>cfl.interest_rate_model._DetermGenerator</li>
+</ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.interest_rate_model.Generator.initial_time"><code class="name">var <span class="ident">initial_time</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The initial time of the model. It has to match the first element of
+any vector of <code>event_times</code> passed to the <code>generate</code> function.</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="cfl.interest_rate_model.Generator.generate"><code class="name flex">
+<span>def <span class="ident">generate</span></span>(<span>self, event_times: Array) ‑> Iterator[<a title="cfl.interest_rate_model.Model" href="#cfl.interest_rate_model.Model">Model</a>]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abc.abstractmethod
+def generate(
+    self, event_times: ut.Array
+) -&gt; collections.abc.Iterator[Model]:
+    &#34;&#34;&#34;Generates paths of an interest rate model.
+
+    Args:
+        event_times (ut.Array): A strictly increasing sequence of times
+            for which model instances should be produced. The first element
+            must be equal to the `initial_time`.
+
+    Yields:
+        collections.abc.Iterator[Model]: An iterator that yields instances
+            of interest rate `Model`. Each instance represents a simulated
+            path of the model over `event_times`.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Generates paths of an interest rate model.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>event_times</code></strong> :&ensp;<code>ut.Array</code></dt>
+<dd>A strictly increasing sequence of times
+for which model instances should be produced. The first element
+must be equal to the <code>initial_time</code>.</dd>
+</dl>
+<h2 id="yields">Yields</h2>
+<dl>
+<dt><code>collections.abc.Iterator[<a title="cfl.interest_rate_model.Model" href="#cfl.interest_rate_model.Model">Model</a>]</code></dt>
+<dd>An iterator that yields instances
+of interest rate <code><a title="cfl.interest_rate_model.Model" href="#cfl.interest_rate_model.Model">Model</a></code>. Each instance represents a simulated
+path of the model over <code>event_times</code>.</dd>
+</dl></div>
+</dd>
+</dl>
+</dd>
+<dt id="cfl.interest_rate_model.Model"><code class="flex name class">
+<span>class <span class="ident">Model</span></span>
+<span>(</span><span>event_times: Array)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass(frozen=True)
+class Model(abc.ABC):
+    &#34;&#34;&#34;Represents a path of an interest rate model.
+
+    This abstract base class defines the interface for a single simulated path
+    of an interest rate model over a discrete set of event times.
+
+    &#34;&#34;&#34;
+
+    event_times: ut.Array
+    &#34;&#34;&#34;A strictly increasing vector of event times.
+
+       The first element is the initial time.
+    &#34;&#34;&#34;
+
+    @abc.abstractmethod
+    def get_discount(
+        self, indices_event_times: ut.IntOrArray, maturities: ut.FloatOrArray
+    ) -&gt; ut.Array:
+        &#34;&#34;&#34;Computes discount factors.
+
+        The discount factors are computed at event times with
+        `indices_event_times` for `maturities`. If `indices_event_times` and
+        `maturities` have identical shapes, then the forward prices are computed
+        element-wise. If not, then `indices_event_times` and `maturities` are
+        first broadcasted into common shape.
+
+        Args:
+            indices_event_times (ut.IntOrArray): An index or an array of
+                indices of event times.
+            maturities (ut.FloatOrArray): A float or an array of floats
+                representing maturities for discount factors computed at event
+                times with indexes from `indices_event_times`. It has to be
+                broadcast-compatible with `indices_event_times`.
+
+        Returns:
+            ut.Array: The computed discount factors. The shape of this NumPy
+                array starts with the broadcasted shape of `indices_event_times`
+                and `maturities` and then is followed by the optional (maybe
+                empty) shape of initial conditions.
+
+        &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Represents a path of an interest rate model.</p>
+<p>This abstract base class defines the interface for a single simulated path
+of an interest rate model over a discrete set of event times.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>abc.ABC</li>
+</ul>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li>cfl.interest_rate_model._DetermModel</li>
+</ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.interest_rate_model.Model.event_times"><code class="name">var <span class="ident">event_times</span> : Array</code></dt>
+<dd>
+<div class="desc"><p>A strictly increasing vector of event times.</p>
+<p>The first element is the initial time.</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="cfl.interest_rate_model.Model.get_discount"><code class="name flex">
+<span>def <span class="ident">get_discount</span></span>(<span>self, indices_event_times: IntOrArray, maturities: FloatOrArray) ‑> Array</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abc.abstractmethod
+def get_discount(
+    self, indices_event_times: ut.IntOrArray, maturities: ut.FloatOrArray
+) -&gt; ut.Array:
+    &#34;&#34;&#34;Computes discount factors.
+
+    The discount factors are computed at event times with
+    `indices_event_times` for `maturities`. If `indices_event_times` and
+    `maturities` have identical shapes, then the forward prices are computed
+    element-wise. If not, then `indices_event_times` and `maturities` are
+    first broadcasted into common shape.
+
+    Args:
+        indices_event_times (ut.IntOrArray): An index or an array of
+            indices of event times.
+        maturities (ut.FloatOrArray): A float or an array of floats
+            representing maturities for discount factors computed at event
+            times with indexes from `indices_event_times`. It has to be
+            broadcast-compatible with `indices_event_times`.
+
+    Returns:
+        ut.Array: The computed discount factors. The shape of this NumPy
+            array starts with the broadcasted shape of `indices_event_times`
+            and `maturities` and then is followed by the optional (maybe
+            empty) shape of initial conditions.
+
+    &#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Computes discount factors.</p>
+<p>The discount factors are computed at event times with
+<code>indices_event_times</code> for <code>maturities</code>. If <code>indices_event_times</code> and
+<code>maturities</code> have identical shapes, then the forward prices are computed
+element-wise. If not, then <code>indices_event_times</code> and <code>maturities</code> are
+first broadcasted into common shape.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>indices_event_times</code></strong> :&ensp;<code>ut.IntOrArray</code></dt>
+<dd>An index or an array of
+indices of event times.</dd>
+<dt><strong><code>maturities</code></strong> :&ensp;<code>ut.FloatOrArray</code></dt>
+<dd>A float or an array of floats
+representing maturities for discount factors computed at event
+times with indexes from <code>indices_event_times</code>. It has to be
+broadcast-compatible with <code>indices_event_times</code>.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>ut.Array</code></dt>
+<dd>The computed discount factors. The shape of this NumPy
+array starts with the broadcasted shape of <code>indices_event_times</code>
+and <code>maturities</code> and then is followed by the optional (maybe
+empty) shape of initial conditions.</dd>
+</dl></div>
+</dd>
+</dl>
+</dd>
+<dt id="cfl.interest_rate_model.Parameters"><code class="flex name class">
+<span>class <span class="ident">Parameters</span></span>
+<span>(</span><span>initial_time: float, discount_curve: FloatArrayFunction)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclasses.dataclass
+class Parameters:
+    &#34;&#34;&#34;Common parameters of interest rate models.&#34;&#34;&#34;
+
+    initial_time: float
+    &#34;&#34;&#34;The initial time $t_0$.&#34;&#34;&#34;
+
+    discount_curve: ut.FloatArrayFunction
+    r&#34;&#34;&#34;The initial discount curve $D(t_0,T)$, $T\geq t_0$.&#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Common parameters of interest rate models.</p></div>
+<h3>Instance variables</h3>
+<dl>
+<dt id="cfl.interest_rate_model.Parameters.discount_curve"><code class="name">var <span class="ident">discount_curve</span> : FloatArrayFunction</code></dt>
+<dd>
+<div class="desc"><p>The initial discount curve $D(t_0,T)$, $T\geq t_0$.</p></div>
+</dd>
+<dt id="cfl.interest_rate_model.Parameters.initial_time"><code class="name">var <span class="ident">initial_time</span> : float</code></dt>
+<dd>
+<div class="desc"><p>The initial time $t_0$.</p></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="cfl" href="index.html">cfl</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="cfl.interest_rate_model.make_determ_generator" href="#cfl.interest_rate_model.make_determ_generator">make_determ_generator</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="cfl.interest_rate_model.Generator" href="#cfl.interest_rate_model.Generator">Generator</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.interest_rate_model.Generator.generate" href="#cfl.interest_rate_model.Generator.generate">generate</a></code></li>
+<li><code><a title="cfl.interest_rate_model.Generator.initial_time" href="#cfl.interest_rate_model.Generator.initial_time">initial_time</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="cfl.interest_rate_model.Model" href="#cfl.interest_rate_model.Model">Model</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.interest_rate_model.Model.event_times" href="#cfl.interest_rate_model.Model.event_times">event_times</a></code></li>
+<li><code><a title="cfl.interest_rate_model.Model.get_discount" href="#cfl.interest_rate_model.Model.get_discount">get_discount</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="cfl.interest_rate_model.Parameters" href="#cfl.interest_rate_model.Parameters">Parameters</a></code></h4>
+<ul class="">
+<li><code><a title="cfl.interest_rate_model.Parameters.discount_curve" href="#cfl.interest_rate_model.Parameters.discount_curve">discount_curve</a></code></li>
+<li><code><a title="cfl.interest_rate_model.Parameters.initial_time" href="#cfl.interest_rate_model.Parameters.initial_time">initial_time</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

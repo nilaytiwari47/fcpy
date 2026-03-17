@@ -1,0 +1,203 @@
+Report on test_interest_rate_options_determ_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.148279
+
+test_interest_rate_options_determ_, 23 points out of 23
+
+parameters, 0 points out of 0
+gen_cap, 2 points out of 2
+gen_cap_average_rate, 3 points out of 3
+gen_cash_flow_diff, 2 points out of 2
+gen_coupon_bond, 2 points out of 2
+gen_coupon_bond_diff, 2 points out of 2
+gen_futures_average_rate, 2 points out of 2
+gen_ratchet_inverse_floater, 3 points out of 3
+gen_reset_cap, 3 points out of 3
+gen_swap, 2 points out of 2
+gen_swap_diff, 2 points out of 2
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+interest rates:
+┌                                                      ┐
+│ 0.01  0.02  0.03  0.04  0.05  0.06  0.07  0.08  0.09 │
+└                                                      ┘
+
+
+gen_cap, 2 points out of 2
+
+notional: 100.
+period: 0.25
+number of payments: 6
+cap rate: 0.07
+number of paths: 2
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                           ┐
+│ 0.01  0.02  0.03  0.04  0.05  0.06   0.07    0.08   0.09  │
+│  0     0     0     0     0     0    0.08696  1.512  2.916 │
+│  0     0     0     0     0     0       0       0      0   │
+└                                                           ┘
+
+
+gen_cap_average_rate, 3 points out of 3
+
+notional: 100.
+period: 0.25
+number of payments: 6
+cap rate: 0.07
+number of averaging times: 3
+number of paths: 2
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                           ┐
+│ 0.01  0.02  0.03  0.04  0.05  0.06   0.07    0.08   0.09  │
+│  0     0     0     0     0     0    0.02887  1.437  2.822 │
+│  0     0     0     0     0     0       0       0      0   │
+└                                                           ┘
+
+
+gen_cash_flow_diff, 2 points out of 2
+
+maturities:
+┌                       ┐
+│ 0.5  0.75  1.25  1.75 │
+└                       ┘
+amounts:
+┌               ┐
+│ 10  20  15  5 │
+└               ┘
+number of paths: 2
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                                                        ┐
+│   0.01     0.02  0.03     0.04        0.05       0.06        0.07        0.08     0.09 │
+│ 7.105e-15   0     0    -7.105e-15  -7.105e-15  7.105e-15  -7.105e-15  -7.105e-15   0   │
+│     0       0     0        0           0           0          0           0        0   │
+└                                                                                        ┘
+
+
+gen_coupon_bond, 2 points out of 2
+
+notional: 100.
+period: 0.25
+number of payments: 6
+coupon rate: 0.07
+number of paths: 2
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                               ┐
+│ 0.01   0.02   0.03   0.04   0.05   0.06   0.07   0.08   0.09  │
+│ 108.9  107.4  105.8  104.3  102.8  101.4  99.91  98.49  97.08 │
+│   0      0      0      0      0      0      0      0      0   │
+└                                                               ┘
+
+
+gen_coupon_bond_diff, 2 points out of 2
+
+notional: 100.
+coupon_rate: 0.05
+period: 0.25
+npayments: 6
+number of paths: 2
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                                                 ┐
+│    0.01     0.02  0.03    0.04     0.05    0.06     0.07    0.08        0.09    │
+│ -1.421e-14   0     0    1.421e-14   0    1.421e-14   0    1.421e-14  -1.421e-14 │
+│     0        0     0        0       0        0       0        0          0      │
+└                                                                                 ┘
+
+
+gen_futures_average_rate, 2 points out of 2
+
+maturity: 2.25
+number of times: 8
+number of paths: 2
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                                     ┐
+│ 0.01   0.02    0.03    0.04    0.05    0.06    0.07    0.08   0.09  │
+│ 0.99  0.9799  0.9699  0.9598  0.9497  0.9395  0.9294  0.9192  0.909 │
+│  0      0       0       0       0       0       0       0       0   │
+└                                                                     ┘
+
+
+gen_ratchet_inverse_floater, 3 points out of 3
+
+notional: 100.
+period: 0.25
+number of payments: 6
+fixed rate: 0.07
+initial rate: 0.05
+leverage: 2.
+number of paths: 2
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                             ┐
+│ 0.01  0.02   0.03   0.04   0.05   0.06  0.07   0.08   0.09  │
+│ 51.9  43.97  36.19  28.58  21.11  13.8  6.632  2.067  1.412 │
+│  0      0      0      0      0     0      0      0      0   │
+└                                                             ┘
+
+
+gen_reset_cap, 3 points out of 3
+
+notional: 100.
+period: 0.25
+number of payments: 6
+cap rate: 0.07
+spread: 0.01
+number of reset times: 2
+number of paths: 2
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                             ┐
+│ 0.01  0.02  0.03  0.04  0.05  0.06   0.07     0.08    0.09  │
+│  0     0     0     0     0     0    0.01514  0.2648  0.5138 │
+│  0     0     0     0     0     0       0       0       0    │
+└                                                             ┘
+
+
+gen_swap, 2 points out of 2
+
+notional: 100.
+period: 0.25
+number of payments: 6
+fixed rate: 0.07
+number of paths: 2
+We pay float rate
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                                   ┐
+│ 0.01  0.02   0.03   0.04   0.05   0.06     0.07     0.08    0.09  │
+│ 8.92  7.363  5.829  4.317  2.827  1.359  -0.08696  -1.512  -2.916 │
+│  0      0      0      0      0      0       0        0       0    │
+└                                                                   ┘
+We pay fixed rate
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                                      ┐
+│ 0.01    0.02    0.03    0.04    0.05    0.06    0.07    0.08   0.09  │
+│ -8.92  -7.363  -5.829  -4.317  -2.827  -1.359  0.08696  1.512  2.916 │
+│   0      0       0       0       0       0        0       0      0   │
+└                                                                      ┘
+
+
+gen_swap_diff, 2 points out of 2
+
+notional: 100.
+fixed_rate: 0.06
+period: 0.25
+npayments: 8
+number of paths: 2
+pay_float: True
+We pay float rate
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                                                                      ┐
+│    0.01       0.02       0.03       0.04        0.05       0.06       0.07       0.08        0.09    │
+│ -7.105e-15  7.194e-14  2.132e-14  1.688e-14  -1.665e-14  4.177e-14  1.577e-14  2.975e-14  -1.243e-14 │
+│     0           0          0          0          0           0          0          0          0      │
+└                                                                                                      ┘
+We pay fixed rate
+row 0 = rate, row 1 = price, row 2 = std of price:
+┌                                                                                                         ┐
+│   0.01        0.02        0.03        0.04       0.05        0.06        0.07        0.08       0.09    │
+│ 7.105e-15  -7.194e-14  -2.132e-14  -1.688e-14  1.665e-14  -4.177e-14  -1.577e-14  -2.975e-14  1.243e-14 │
+│     0          0           0           0           0          0           0           0           0     │
+└                                                                                                         ┘
+
+

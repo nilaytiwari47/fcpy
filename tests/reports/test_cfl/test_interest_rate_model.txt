@@ -1,0 +1,41 @@
+Report on test_interest_rate_model
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.148228
+
+test_interest_rate_model, 3 points out of 3
+
+determ_parameters, 0 points out of 0
+make_determ_generator, 3 points out of 3
+
+
+determ_parameters, 0 points out of 0
+
+initial time: 0.25
+interest rate:
+┌                                                      ┐
+│ 0.01  0.02  0.03  0.04  0.05  0.06  0.07  0.08  0.09 │
+└                                                      ┘
+
+
+make_determ_generator, 3 points out of 3
+
+event times:
+┌                                                      ┐
+│ 0.25  0.875  1.5  2.125  2.75  3.375  4  4.625  5.25 │
+└                                                      ┘
+maturity of discount factor: 5.25
+discount factors at event times:
+┌                                                                        ┐
+│ 0.9512  0.9048  0.8607  0.8187  0.7788  0.7408  0.7047  0.6703  0.6376 │
+│ 0.9572  0.9162  0.877   0.8395  0.8035  0.7691  0.7362  0.7047  0.6745 │
+│ 0.9632  0.9277  0.8936  0.8607  0.829   0.7985  0.7691  0.7408  0.7136 │
+│ 0.9692  0.9394  0.9105  0.8825  0.8553  0.829   0.8035  0.7788  0.7548 │
+│ 0.9753  0.9512  0.9277  0.9048  0.8825  0.8607  0.8395  0.8187  0.7985 │
+│ 0.9814  0.9632  0.9453  0.9277  0.9105  0.8936  0.877   0.8607  0.8447 │
+│ 0.9876  0.9753  0.9632  0.9512  0.9394  0.9277  0.9162  0.9048  0.8936 │
+│ 0.9938  0.9876  0.9814  0.9753  0.9692  0.9632  0.9572  0.9512  0.9453 │
+│   1       1       1       1       1       1       1       1       1    │
+└                                                                        ┘
+
+

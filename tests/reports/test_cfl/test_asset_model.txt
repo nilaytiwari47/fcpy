@@ -1,0 +1,42 @@
+Report on test_asset_model
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.146751
+
+test_asset_model, 3 points out of 3
+
+determ_parameters, 0 points out of 0
+make_determ_generator, 3 points out of 3
+
+
+determ_parameters, 0 points out of 0
+
+initial time: 0.25
+spot prices:
+┌                                                 ┐
+│ 90  92.5  95  97.5  100  102.5  105  107.5  110 │
+└                                                 ┘
+carry rate: 0.02
+interest rate: 0.07
+
+
+make_determ_generator, 3 points out of 3
+
+event times:
+┌                                                      ┐
+│ 0.25  0.875  1.5  2.125  2.75  3.375  4  4.625  5.25 │
+└                                                      ┘
+spot prices at event times:
+┌                                                               ┐
+│  90    92.5    95    97.5    100   102.5   105   107.5   110  │
+│ 91.13  93.66  96.19  98.73  101.3  103.8  106.3  108.9  111.4 │
+│ 92.28  94.84  97.4   99.97  102.5  105.1  107.7  110.2  112.8 │
+│ 93.44  96.03  98.63  101.2  103.8  106.4   109   111.6  114.2 │
+│ 94.61  97.24  99.87  102.5  105.1  107.8  110.4   113   115.6 │
+│ 95.8   98.47  101.1  103.8  106.4  109.1  111.8  114.4  117.1 │
+│ 97.01  99.7   102.4  105.1  107.8  110.5  113.2  115.9  118.6 │
+│ 98.23   101   103.7  106.4  109.1  111.9  114.6  117.3  120.1 │
+│ 99.47  102.2   105   107.8  110.5  113.3   116   118.8  121.6 │
+└                                                               ┘
+
+

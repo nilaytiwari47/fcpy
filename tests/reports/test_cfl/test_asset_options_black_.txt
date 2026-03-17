@@ -1,0 +1,128 @@
+Report on test_asset_options_black_
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.146941
+
+test_asset_options_black_, 15 points out of 15
+
+parameters, 0 points out of 0
+gen_asset_flow, 2 points out of 2
+gen_call, 1 points out of 1
+gen_clique, 3 points out of 3
+gen_down_range_rebate, 2 points out of 2
+gen_lookback_call, 2 points out of 2
+gen_ratchet, 3 points out of 3
+gen_square_strike_variance_swap, 2 points out of 2
+
+
+parameters, 0 points out of 0
+
+initial time: 0.25
+spot prices:
+┌                                                 ┐
+│ 90  92.5  95  97.5  100  102.5  105  107.5  110 │
+└                                                 ┘
+carry rate: 0.02
+interest rate: 0.07
+mean reversion rate: 0.05
+volatility: 0.1
+
+
+gen_asset_flow, 2 points out of 2
+
+number of flows: 2
+total quantity: 1.5
+number of paths: 10000
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                               ┐
+│  90    92.5    95    97.5    100   102.5   105   107.5   110  │
+│ 130.6  134.2  137.8  141.5  145.1  148.7  152.3   156   159.6 │
+│   0      0      0      0      0      0      0      0      0   │
+└                                                               ┘
+
+
+gen_call, 1 points out of 1
+
+strike: 100
+maturity: 1.25
+number of paths: 10000
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                                             ┐
+│   90     92.5     95     97.5     100     102.5     105     107.5     110   │
+│ 0.887    1.468   2.277   3.336   4.649    6.195    7.945    9.869    11.93  │
+│ 0.0265  0.03489  0.044  0.05342  0.0627  0.07148  0.07949  0.08655  0.09263 │
+└                                                                             ┘
+
+
+gen_clique, 3 points out of 3
+
+strike: 100
+number of reset times: 2
+number of averaging times: 4
+maturity: 1.75
+number of paths: 10000
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                                                 ┐
+│   90      92.5      95      97.5      100     102.5     105     107.5     110   │
+│  1.258    1.319    1.428    1.617    1.913    2.318    2.811    3.362    3.943  │
+│ 0.01188  0.01232  0.01294  0.01389  0.01515  0.01648  0.01765  0.01855  0.01923 │
+└                                                                                 ┘
+
+
+gen_down_range_rebate, 2 points out of 2
+
+lower barrier: 90.
+number of barrier times: 6
+required consecutive events: 3
+rebate: 50.
+number of paths: 10000
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                                            ┐
+│   90     92.5     95     97.5    100     102.5     105     107.5     110   │
+│ 21.14   14.04   8.248   4.599   2.533    1.288    0.549   0.2435   0.07952 │
+│ 0.2377  0.2173  0.1799  0.1402  0.1063  0.07677  0.05046  0.03369  0.01927 │
+└                                                                            ┘
+
+
+gen_lookback_call, 2 points out of 2
+
+strike: 100
+number of reset times: 3
+maturity: 1.25
+number of paths: 10000
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                                              ┐
+│   90      92.5      95      97.5     100    102.5     105     107.5    110   │
+│ 0.6338    1.213    2.113    3.384   5.031   7.014    9.219    11.55   13.95  │
+│ 0.01997  0.02804  0.03701  0.04599  0.054  0.06024  0.06478  0.06793  0.0702 │
+└                                                                              ┘
+
+
+gen_ratchet, 3 points out of 3
+
+strike: 100
+strike spread: 2.
+number of reset times: 2
+number of payment times: 4
+number of paths: 10000
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                                                 ┐
+│   90      92.5      95      97.5      100     102.5     105     107.5     110   │
+│  2.811    3.045    3.474    4.249    5.488    7.223    9.346    11.73    14.24  │
+│ 0.03722  0.03921  0.04237  0.04717  0.05349  0.06005  0.06563  0.06982  0.07287 │
+└                                                                                 ┘
+
+
+gen_square_strike_variance_swap, 2 points out of 2
+
+maturity: 1.25
+number of periods: 8
+number of paths: 10000
+row 0 = spot, row 1 = price, row 2 = std of price:
+┌                                                                                                   ┐
+│    90        92.5        95        97.5        100       102.5       105       107.5       110    │
+│  0.01001    0.01001    0.01001    0.01001    0.01001    0.01001    0.01001    0.01001    0.01001  │
+│ 5.014e-05  5.014e-05  5.014e-05  5.014e-05  5.014e-05  5.014e-05  5.014e-05  5.014e-05  5.014e-05 │
+└                                                                                                   ┘
+
+

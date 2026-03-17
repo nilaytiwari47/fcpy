@@ -1,0 +1,35 @@
+Report on test_poisson_generator
+
+Nilay Tiwari, nilayt@andrew.cmu.edu
+2026-03-12 12:26:17.196197
+
+test_poisson_generator, 0 points out of 11
+
+parameters, 0 points out of 0
+make_cf, 0 points out of 3
+make_factory, 0 points out of 4
+make_bridges_factory, 0 points out of 4
+
+
+parameters, 0 points out of 0
+
+initial time: 1.5
+initial value: 1
+intensity: 0.75
+
+
+make_cf, 0 points out of 3
+
+result: None
+
+
+make_factory, 0 points out of 4
+
+result: None
+
+
+make_bridges_factory, 0 points out of 4
+
+result: None
+
+
